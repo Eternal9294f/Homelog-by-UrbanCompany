@@ -5,51 +5,34 @@
 @layer base {
   html,
   body {
-    background-color: #F6F4EF;
-    color: #182026;
+    background-color: #FFFFFF;
+    color: #0F0F0F;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
-  }
-
-  h1,
-  h2,
-  h3,
-  .font-display {
-    font-family: 'Newsreader', Georgia, serif;
-  }
-
-  code,
-  pre,
-  .font-mono-tabular {
-    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
     font-variant-numeric: tabular-nums;
   }
 }
 
-/* Modern Field Dispatch hairline discipline: zero shadows, 4px corners */
-.dispatch-card {
-  background-color: #FCFBF9;
-  border: 1px solid #D6CFC2;
-  border-radius: 4px;
-  box-shadow: none;
+.uc-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 14px;
 }
 
-.dispatch-panel {
-  background-color: #EAE5DC;
-  border: 1px solid #D6CFC2;
-  border-radius: 4px;
-  box-shadow: none;
+.uc-surface {
+  background-color: #F5F5F7;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
 }
 
-.dispatch-input {
-  background-color: #FCFBF9;
-  border: 1px solid #D6CFC2;
-  border-radius: 4px;
-  color: #182026;
-  box-shadow: none;
+.uc-input {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  color: #0F0F0F;
 }
 
-.dispatch-input:focus {
-  outline: 2px solid #1B4D3E;
+.uc-input:focus {
+  outline: 2px solid #6E42E5;
   outline-offset: -1px;
 }

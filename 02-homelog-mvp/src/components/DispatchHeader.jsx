@@ -1,103 +1,100 @@
 import React from 'react';
-import { ShieldCheck, Lock, Ban, CalendarOff, Sparkles, BookOpen } from 'lucide-react';
+import { ShieldCheck, Lock, Ban, CalendarOff } from 'lucide-react';
 
-const GUARDRAIL_PILLS = [
-  {
-    icon: Lock,
-    label: 'Zero UC Scraping or Logins',
-    detail: 'No phone numbers, addresses, or invoices',
-  },
-  {
-    icon: Ban,
-    label: 'Zero Discounts or Pricing',
-    detail: 'No coupons, promos, or memberships',
-  },
-  {
-    icon: CalendarOff,
-    label: 'Zero Auto-Booking',
-    detail: 'Never books or messages pros',
-  },
-  {
-    icon: ShieldCheck,
-    label: 'Anti-Nudge Guarantee',
-    detail: 'Blocks reminders when healthy',
-  },
+const GUARDRAIL_BADGES = [
+  { icon: Lock, label: 'Zero UC Scraping or Logins' },
+  { icon: Ban, label: 'Zero Discounts or Promos' },
+  { icon: CalendarOff, label: 'Zero Auto-Booking' },
+  { icon: ShieldCheck, label: 'Anti-Nudge Guarantee' },
 ];
 
-export default function DispatchHeader({ engineMode, isRunning, householdTag }) {
-  const modeLabel =
-    engineMode === 'gemini-api-with-guardrails'
-      ? 'POST /api/homelog-agent • Gemini + Guardrails'
-      : engineMode === 'openai-api-with-guardrails'
-        ? 'POST /api/homelog-agent • OpenAI + Guardrails'
-        : engineMode === 'client-fallback'
-          ? 'Deterministic Local Fallback Engine'
-          : 'POST /api/homelog-agent • Deterministic Lifecycle Engine';
-
+export default function DispatchHeader({ isRunning, householdTag }) {
   return (
-    <header className="border-b border-[#D6CFC2] bg-[#FCFBF9]">
-      <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <div className="mb-1.5 flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#D6CFC2] bg-[#EAE5DC] px-2 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wider text-[#182026]">
-                <Sparkles className="h-3 w-3 text-[#1B4D3E]" />
-                Field Dispatch • Primary Research N=17 + 4 Interviews
-              </span>
-              {householdTag && (
-                <span className="rounded-[4px] border border-[#D6CFC2] bg-[#F6F4EF] px-2 py-0.5 font-mono text-[11px] text-[#182026]">
-                  Active Profile: {householdTag}
-                </span>
-              )}
-            </div>
-            <h1 className="font-serif text-3xl font-semibold tracking-tight text-[#182026] sm:text-4xl">
-              HomeLog by UC
-            </h1>
-            <p className="mt-1 text-sm text-[#182026]/85">
-              Consumer Growth APM Prototype • Post-Service Upkeep &amp; Household Recall Ledger
-            </p>
-          </div>
+    <header className="w-full border-b border-[#E5E7EB] bg-[#FFFFFF]">
+      <div className="mx-auto flex max-w-2xl flex-col items-center px-4 py-8 text-center sm:px-6">
+        {/* UC-Inspired Logo Lockup */}
+        <div className="flex items-center justify-center gap-3">
+          <svg
+            width="40"
+            height="40"
+            viewBox="0 0 40 40"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-label="HomeLog by UC mark"
+            className="shrink-0"
+          >
+            <rect width="40" height="40" rx="10" fill="#0F0F0F" />
+            {/* Architectural Roofline */}
+            <path
+              d="M9.5 16.5L20 8.5L30.5 16.5"
+              stroke="#FFFFFF"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            {/* Geometric "H" */}
+            <path
+              d="M12 19.5V30.5M18.5 19.5V30.5M12 25H18.5"
+              stroke="#FFFFFF"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            {/* Geometric "L" ledger stroke */}
+            <path
+              d="M23 19.5V30.5H29"
+              stroke="#FFFFFF"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
 
-          <div className="flex flex-col items-start gap-1.5 md:items-end">
-            <div className="inline-flex items-center gap-2 rounded-[4px] border border-[#D6CFC2] bg-[#F6F4EF] px-3 py-1.5 font-mono text-xs text-[#182026]">
-              <span
-                className={`h-2 w-2 rounded-full ${
-                  isRunning ? 'bg-[#C85A32]' : 'bg-[#1B4D3E]'
-                }`}
-              />
-              <span>{isRunning ? 'Agent Evaluating Household…' : modeLabel}</span>
-            </div>
-            <span className="font-mono text-[11px] text-[#182026]/65">
-              Customer-owned memory • Strictly non-promotional
+          <div className="flex items-center gap-2">
+            <span className="text-[24px] font-extrabold leading-none tracking-tight text-[#0F0F0F]">
+              HomeLog
+            </span>
+            <span className="rounded-full border border-[#E5E7EB] bg-[#F5F5F7] px-2.5 py-1 text-xs font-bold leading-none text-[#0F0F0F]">
+              by UC
             </span>
           </div>
         </div>
 
-        {/* Core Problem Framing Strip (Primary Research Insight) */}
-        <div className="mt-4 flex items-start gap-2.5 rounded-[4px] border border-[#D6CFC2] bg-[#EAE5DC]/70 px-3.5 py-2.5">
-          <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-[#1B4D3E]" />
-          <p className="text-xs leading-relaxed text-[#182026]/90">
-            <span className="font-semibold text-[#182026]">
-              Eliminating the &ldquo;Done-and-Dusted&rdquo; Post-Service Memory Gap:
-            </span>{' '}
-            Grounded in N=17 Tally survey responses and 4 WhatsApp Round-2 interviews, HomeLog gives households a zero-spam record of past services, <span className="font-semibold">30-day UC service warranty visibility</span>, and preventive upkeep windows (AC filter cleaning, RO purifier maintenance, pre-summer/monsoon checks) without discounts or auto-booking.
-          </p>
+        {/* Concise 1-line Subtitle */}
+        <p className="mt-3 text-sm font-medium text-[#0F0F0F]/80">
+          Your private home service, warranty &amp; upkeep ledger — zero spam, zero discounts.
+        </p>
+
+        {/* Primary Research Framing + Status */}
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E7EB] bg-[#F5F5F7] px-3 py-1 text-xs font-semibold text-[#0F0F0F]">
+            <span
+              className={`h-2 w-2 rounded-full ${
+                isRunning ? 'bg-[#6E42E5]' : 'bg-[#16A34A]'
+              }`}
+            />
+            {isRunning
+              ? 'Checking your home ledger…'
+              : householdTag || 'Eliminating the "Done-and-Dusted" Memory Gap'}
+          </span>
+          <span className="rounded-full border border-[#E5E7EB] bg-[#FFFFFF] px-3 py-1 text-xs font-medium text-[#0F0F0F]/70">
+            30-Day Warranty Visibility • N=17 + 4 Interviews
+          </span>
         </div>
 
-        {/* Enforced Product Guardrails Strip */}
-        <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
-          {GUARDRAIL_PILLS.map((item) => {
+        {/* Symmetrical Guardrail Pills */}
+        <div className="mt-4 grid w-full grid-cols-2 gap-2 sm:grid-cols-4">
+          {GUARDRAIL_BADGES.map((item) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.label}
-                className="flex items-start gap-2.5 rounded-[4px] border border-[#D6CFC2] bg-[#F6F4EF] px-3 py-2"
+                className="flex items-center justify-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-[#F5F5F7] px-2.5 py-2 text-center"
               >
-                <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[#1B4D3E]" />
-                <div className="min-w-0">
-                  <div className="text-xs font-semibold text-[#182026]">{item.label}</div>
-                  <div className="text-[11px] leading-snug text-[#182026]/70">{item.detail}</div>
-                </div>
+                <Icon className="h-3.5 w-3.5 shrink-0 text-[#6E42E5]" />
+                <span className="text-[11px] font-semibold leading-tight text-[#0F0F0F]">
+                  {item.label}
+                </span>
               </div>
             );
           })}

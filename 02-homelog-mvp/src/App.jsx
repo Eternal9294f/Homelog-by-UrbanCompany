@@ -242,14 +242,13 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F6F4EF] text-[#182026]">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#0F0F0F]">
       <DispatchHeader
-        engineMode={latestResult?.engineMode}
         isRunning={isRunning}
         householdTag={latestResult?.householdContext?.householdTag}
       />
 
-      <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
+      <main className="mx-auto flex max-w-2xl flex-col items-center gap-6 px-4 py-8 sm:px-6">
         <PresetAndLoggerPanel
           activePresetId={activePresetId}
           householdSetup={householdSetup}

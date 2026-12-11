@@ -1,5 +1,13 @@
-import React from 'react';
-import { Play, Plus, Trash2, RotateCcw, Home, MapPin, ClipboardList } from 'lucide-react';
+import React, { useState } from 'react';
+import {
+  ShieldCheck,
+  Wrench,
+  Plus,
+  Trash2,
+  RotateCcw,
+  ChevronDown,
+  ChevronUp,
+} from 'lucide-react';
 import {
   DEMO_PRESETS,
   HOUSEHOLD_SETUPS,
@@ -22,165 +30,184 @@ export default function PresetAndLoggerPanel({
   onRunAgent,
   onResetManual,
 }) {
+  const [isLoggerOpen, setIsLoggerOpen] = useState(false);
+
   return (
-    <section aria-labelledby="step-1-heading" className="dispatch-card p-5 sm:p-6">
-      <div className="flex flex-col gap-2 border-b border-[#D6CFC2] pb-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#1B4D3E]">
-            Step 1 of 3 • Household Input &amp; Recall Setup
-          </div>
-          <h2 id="step-1-heading" className="mt-0.5 font-serif text-2xl font-medium text-[#182026]">
-            Demo Presets &amp; Manual Service Logger
-          </h2>
-        </div>
-        <span className="font-mono text-xs text-[#182026]/70">
-          Log 1–3 services • Zero PII required
+    <section aria-labelledby="step-1-heading" className="uc-card w-full p-6">
+      {/* Centered Section Title */}
+      <div className="text-center">
+        <span className="inline-block rounded-full bg-[#F5F5F7] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#6E42E5]">
+          Step 1 • Quick Scenarios
         </span>
+        <h2 id="step-1-heading" className="mt-2 text-xl font-extrabold tracking-tight text-[#0F0F0F]">
+          Choose a Household Scenario or Log a Past Service
+        </h2>
+        <p className="mt-1 text-sm font-medium text-[#0F0F0F]/70">
+          Tap a preset to run the ledger check instantly, or log your own visits below.
+        </p>
       </div>
 
-      {/* One-Click Demo Presets */}
-      <div className="mt-4">
-        <div className="mb-2 flex items-center justify-between">
-          <span className="text-xs font-semibold uppercase tracking-wide text-[#182026]/75">
-            One-Click Demo Presets
-          </span>
-          <span className="font-mono text-[11px] text-[#182026]/65">
-            Click to load &amp; invoke agent
-          </span>
-        </div>
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-          {DEMO_PRESETS.map((preset) => {
-            const isSelected = activePresetId === preset.id;
-            return (
-              <button
-                key={preset.id}
-                type="button"
-                onClick={() => onSelectPreset(preset)}
-                disabled={isRunning}
-                className={`group flex flex-col justify-between rounded-[4px] border p-3.5 text-left transition-colors ${
-                  isSelected
-                    ? 'border-[#1B4D3E] bg-[#EAE5DC]'
-                    : 'border-[#D6CFC2] bg-[#F6F4EF] hover:border-[#1B4D3E]/60 hover:bg-[#EAE5DC]/60'
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-block rounded-[4px] border border-[#D6CFC2] bg-[#FCFBF9] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#1B4D3E]">
-                      {preset.label}
-                    </span>
-                    <span className="font-mono text-[11px] text-[#182026]/70">
-                      {preset.householdSetup} • {preset.cityTier}
-                    </span>
-                  </div>
-                  <div className="mt-2 font-serif text-lg font-medium leading-snug text-[#182026]">
-                    {preset.title}
-                  </div>
-                  <p className="mt-1 text-xs leading-relaxed text-[#182026]/75">
-                    {preset.subtitle}
-                  </p>
+      {/* Symmetrical 2-Column Equal-Height Preset Grid */}
+      <div className="mt-5 grid w-full grid-cols-1 gap-4 sm:grid-cols-2">
+        {DEMO_PRESETS.map((preset, idx) => {
+          const isSelected = activePresetId === preset.id;
+          const Icon = idx === 0 ? ShieldCheck : Wrench;
+
+          return (
+            <button
+              key={preset.id}
+              type="button"
+              onClick={() => onSelectPreset(preset)}
+              disabled={isRunning}
+              className={`flex h-full flex-col items-center justify-between rounded-xl p-5 text-center transition-colors ${
+                isSelected
+                  ? 'border-2 border-[#6E42E5] bg-[#F5F5F7]'
+                  : 'border border-[#E5E7EB] bg-[#FFFFFF] hover:border-[#6E42E5]/60 hover:bg-[#F5F5F7]/60'
+              }`}
+            >
+              <div className="flex flex-col items-center">
+                <div
+                  className={`flex h-10 w-10 items-center justify-center rounded-xl ${
+                    isSelected
+                      ? 'bg-[#6E42E5] text-[#FFFFFF]'
+                      : 'border border-[#E5E7EB] bg-[#F5F5F7] text-[#6E42E5]'
+                  }`}
+                >
+                  <Icon className="h-5 w-5" />
                 </div>
-                <div className="mt-3 flex items-center justify-between border-t border-[#D6CFC2] pt-2 font-mono text-[11px]">
-                  <span className="text-[#182026]/70">
-                    {preset.services.length} logged service{preset.services.length > 1 ? 's' : ''}
-                  </span>
-                  <span className="font-semibold text-[#1B4D3E] group-hover:underline">
-                    {isSelected ? 'Active Preset →' : 'Load & Run →'}
-                  </span>
+
+                <span className="mt-3 text-xs font-bold uppercase tracking-wider text-[#6E42E5]">
+                  {preset.label} • {preset.householdSetup}
+                </span>
+
+                <div className="mt-1.5 text-sm font-bold leading-snug text-[#0F0F0F]">
+                  {preset.title}
                 </div>
-              </button>
-            );
-          })}
-        </div>
+
+                <p className="mt-1.5 text-xs font-medium leading-relaxed text-[#0F0F0F]/70">
+                  {preset.subtitle}
+                </p>
+              </div>
+
+              <div className="mt-4 w-full border-t border-[#E5E7EB] pt-3 text-xs font-bold text-[#6E42E5]">
+                {isSelected ? 'Selected Scenario' : 'Run This Scenario'}
+              </div>
+            </button>
+          );
+        })}
       </div>
 
-      {/* Manual Household Context */}
-      <div className="mt-6 border-t border-[#D6CFC2] pt-5">
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <div>
-            <label className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[#182026]/80">
-              <Home className="h-3.5 w-3.5 text-[#1B4D3E]" />
-              Household Setup
-            </label>
-            <div className="grid grid-cols-3 gap-2">
-              {HOUSEHOLD_SETUPS.map((setup) => {
-                const active = householdSetup === setup;
-                return (
-                  <button
-                    key={setup}
-                    type="button"
-                    onClick={() => onChangeHouseholdSetup(setup)}
-                    className={`rounded-[4px] border px-2.5 py-2 text-xs font-medium transition-colors ${
-                      active
-                        ? 'border-[#1B4D3E] bg-[#1B4D3E] text-[#FCFBF9]'
-                        : 'border-[#D6CFC2] bg-[#F6F4EF] text-[#182026] hover:bg-[#EAE5DC]'
-                    }`}
-                  >
-                    {setup}
-                  </button>
-                );
-              })}
+      {/* Centered Full-Width Toggle Button in #0F0F0F Jet Black */}
+      <div className="mt-5 w-full">
+        <button
+          type="button"
+          onClick={() => setIsLoggerOpen((prev) => !prev)}
+          aria-expanded={isLoggerOpen}
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0F0F0F] px-5 py-3.5 text-sm font-bold text-[#FFFFFF] transition-opacity hover:opacity-90"
+        >
+          <span>+ Log a Past Household Service</span>
+          {isLoggerOpen ? (
+            <ChevronUp className="h-4 w-4" />
+          ) : (
+            <ChevronDown className="h-4 w-4" />
+          )}
+        </button>
+      </div>
+
+      {/* Collapsible Manual Service Logger */}
+      {isLoggerOpen && (
+        <div className="uc-surface mt-4 w-full p-5">
+          <div className="text-center">
+            <h3 className="text-base font-bold text-[#0F0F0F]">
+              Manual Service Logger (1–3 Services)
+            </h3>
+            <p className="mt-0.5 text-xs font-medium text-[#0F0F0F]/65">
+              Zero logins or personal details required — never enter phone numbers or addresses.
+            </p>
+          </div>
+
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label className="mb-1.5 block text-center text-xs font-bold text-[#0F0F0F]">
+                Household Setup
+              </label>
+              <div className="grid grid-cols-3 gap-1.5">
+                {HOUSEHOLD_SETUPS.map((setup) => {
+                  const active = householdSetup === setup;
+                  return (
+                    <button
+                      key={setup}
+                      type="button"
+                      onClick={() => onChangeHouseholdSetup(setup)}
+                      className={`rounded-lg border px-2 py-2 text-center text-[11px] font-semibold transition-colors ${
+                        active
+                          ? 'border-[#0F0F0F] bg-[#0F0F0F] text-[#FFFFFF]'
+                          : 'border-[#E5E7EB] bg-[#FFFFFF] text-[#0F0F0F] hover:bg-[#F5F5F7]'
+                      }`}
+                    >
+                      {setup}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div>
+              <label className="mb-1.5 block text-center text-xs font-bold text-[#0F0F0F]">
+                City Tier
+              </label>
+              <div className="grid grid-cols-2 gap-1.5">
+                {CITY_TIERS.map((tier) => {
+                  const active = cityTier === tier;
+                  return (
+                    <button
+                      key={tier}
+                      type="button"
+                      onClick={() => onChangeCityTier(tier)}
+                      className={`rounded-lg border px-3 py-2 text-center text-xs font-semibold transition-colors ${
+                        active
+                          ? 'border-[#0F0F0F] bg-[#0F0F0F] text-[#FFFFFF]'
+                          : 'border-[#E5E7EB] bg-[#FFFFFF] text-[#0F0F0F] hover:bg-[#F5F5F7]'
+                      }`}
+                    >
+                      {tier}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
-          <div>
-            <label className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[#182026]/80">
-              <MapPin className="h-3.5 w-3.5 text-[#1B4D3E]" />
-              City Tier
-            </label>
-            <div className="grid grid-cols-2 gap-2">
-              {CITY_TIERS.map((tier) => {
-                const active = cityTier === tier;
-                return (
-                  <button
-                    key={tier}
-                    type="button"
-                    onClick={() => onChangeCityTier(tier)}
-                    className={`rounded-[4px] border px-3 py-2 text-xs font-medium transition-colors ${
-                      active
-                        ? 'border-[#1B4D3E] bg-[#1B4D3E] text-[#FCFBF9]'
-                        : 'border-[#D6CFC2] bg-[#F6F4EF] text-[#182026] hover:bg-[#EAE5DC]'
-                    }`}
-                  >
-                    {tier}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-
-        {/* Service Logs (1–3) */}
-        <div className="mt-5">
-          <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[#182026]/80">
-              <ClipboardList className="h-3.5 w-3.5 text-[#1B4D3E]" />
-              Recently Completed Services ({services.length}/3)
-            </div>
-            {services.length < 3 && (
-              <button
-                type="button"
-                onClick={onAddService}
-                className="inline-flex items-center gap-1 rounded-[4px] border border-[#1B4D3E] bg-[#FCFBF9] px-2.5 py-1 text-xs font-medium text-[#1B4D3E] hover:bg-[#EAE5DC]"
-              >
-                <Plus className="h-3.5 w-3.5" />
-                Add Service Log
-              </button>
-            )}
-          </div>
-
-          <div className="space-y-3">
+          <div className="mt-4 space-y-3">
             {services.map((entry, idx) => (
               <div
                 key={entry.id}
-                className="dispatch-panel p-3.5"
+                className="rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] p-4"
               >
-                <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
-                  <div className="md:col-span-4">
+                <div className="mb-2 flex items-center justify-between">
+                  <span className="text-xs font-bold text-[#6E42E5]">
+                    Service #{idx + 1}
+                  </span>
+                  {services.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => onRemoveService(entry.id)}
+                      aria-label={`Remove service ${idx + 1}`}
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] bg-[#F5F5F7] px-2 py-1 text-[11px] font-semibold text-[#0F0F0F]/75 hover:text-[#0F0F0F]"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                      Remove
+                    </button>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div>
                     <label
                       htmlFor={`service-select-${entry.id}`}
-                      className="mb-1 block font-mono text-[11px] font-medium text-[#182026]/75"
+                      className="mb-1 block text-xs font-semibold text-[#0F0F0F]/80"
                     >
-                      Service #{idx + 1}
+                      Service Category
                     </label>
                     <select
                       id={`service-select-${entry.id}`}
@@ -188,7 +215,7 @@ export default function PresetAndLoggerPanel({
                       onChange={(e) =>
                         onUpdateService(entry.id, { serviceName: e.target.value })
                       }
-                      className="dispatch-input w-full px-2.5 py-2 text-sm font-medium"
+                      className="uc-input w-full px-3 py-2 text-sm font-semibold"
                     >
                       {SERVICE_NAMES.map((name) => (
                         <option key={name} value={name}>
@@ -198,14 +225,14 @@ export default function PresetAndLoggerPanel({
                     </select>
                   </div>
 
-                  <div className="md:col-span-3">
+                  <div>
                     <label
                       htmlFor={`elapsed-val-${entry.id}`}
-                      className="mb-1 block font-mono text-[11px] font-medium text-[#182026]/75"
+                      className="mb-1 block text-xs font-semibold text-[#0F0F0F]/80"
                     >
-                      Time Elapsed Since Service
+                      Time Since Last Service
                     </label>
-                    <div className="flex gap-1.5">
+                    <div className="flex gap-2">
                       <input
                         id={`elapsed-val-${entry.id}`}
                         type="number"
@@ -217,7 +244,7 @@ export default function PresetAndLoggerPanel({
                             elapsedValue: Math.max(0, Number(e.target.value) || 0),
                           })
                         }
-                        className="dispatch-input w-20 px-2.5 py-2 font-mono text-sm"
+                        className="uc-input w-20 px-3 py-2 text-center text-sm font-bold"
                       />
                       <select
                         aria-label={`Elapsed unit for service ${idx + 1}`}
@@ -225,61 +252,59 @@ export default function PresetAndLoggerPanel({
                         onChange={(e) =>
                           onUpdateService(entry.id, { elapsedUnit: e.target.value })
                         }
-                        className="dispatch-input flex-1 px-2 py-2 text-sm"
+                        className="uc-input flex-1 px-3 py-2 text-sm font-medium"
                       >
                         <option value="weeks">Weeks ago</option>
                         <option value="months">Months ago</option>
                       </select>
                     </div>
                   </div>
+                </div>
 
-                  <div className="md:col-span-4">
-                    <label
-                      htmlFor={`notes-${entry.id}`}
-                      className="mb-1 block font-mono text-[11px] font-medium text-[#182026]/75"
-                    >
-                      Optional User / Warranty Notes
-                    </label>
-                    <input
-                      id={`notes-${entry.id}`}
-                      type="text"
-                      value={entry.notes}
-                      onChange={(e) =>
-                        onUpdateService(entry.id, { notes: e.target.value })
-                      }
-                      placeholder="e.g. 1-yr compressor warranty, raw TDS ~680 ppm"
-                      className="dispatch-input w-full px-2.5 py-2 text-sm placeholder:text-[#182026]/40"
-                    />
-                  </div>
-
-                  <div className="flex items-end justify-end md:col-span-1">
-                    {services.length > 1 && (
-                      <button
-                        type="button"
-                        onClick={() => onRemoveService(entry.id)}
-                        title="Remove service row"
-                        aria-label={`Remove service ${idx + 1}`}
-                        className="inline-flex h-[38px] w-[38px] items-center justify-center rounded-[4px] border border-[#D6CFC2] bg-[#FCFBF9] text-[#182026]/70 hover:border-[#C85A32] hover:text-[#C85A32]"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
-                    )}
-                  </div>
+                <div className="mt-3">
+                  <label
+                    htmlFor={`notes-${entry.id}`}
+                    className="mb-1 block text-xs font-semibold text-[#0F0F0F]/80"
+                  >
+                    Optional Warranty or Technician Notes
+                  </label>
+                  <input
+                    id={`notes-${entry.id}`}
+                    type="text"
+                    value={entry.notes}
+                    onChange={(e) =>
+                      onUpdateService(entry.id, { notes: e.target.value })
+                    }
+                    placeholder="e.g. 30-day warranty active, raw TDS ~680 ppm"
+                    className="uc-input w-full px-3 py-2 text-sm placeholder:text-[#0F0F0F]/40"
+                  />
                 </div>
               </div>
             ))}
           </div>
 
-          <div className="mt-4 flex flex-col gap-3 border-t border-[#D6CFC2] pt-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="font-mono text-[11px] text-[#182026]/70">
-              Privacy reminder: never enter UC logins, phone numbers, home addresses, or invoices.
-            </p>
-            <div className="flex items-center gap-2.5">
+          <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            {services.length < 3 ? (
+              <button
+                type="button"
+                onClick={onAddService}
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] px-4 py-2.5 text-xs font-bold text-[#6E42E5] hover:border-[#6E42E5]"
+              >
+                <Plus className="h-4 w-4" />
+                Add Another Service ({services.length}/3)
+              </button>
+            ) : (
+              <span className="text-center text-xs font-medium text-[#0F0F0F]/65">
+                Maximum 3 services logged
+              </span>
+            )}
+
+            <div className="flex items-center justify-center gap-2">
               <button
                 type="button"
                 onClick={onResetManual}
                 disabled={isRunning}
-                className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#D6CFC2] bg-[#F6F4EF] px-3.5 py-2 text-xs font-semibold text-[#182026] hover:bg-[#EAE5DC]"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] px-4 py-2.5 text-xs font-bold text-[#0F0F0F] hover:bg-[#F5F5F7]"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Reset
@@ -288,15 +313,14 @@ export default function PresetAndLoggerPanel({
                 type="button"
                 onClick={onRunAgent}
                 disabled={isRunning || services.length === 0}
-                className="inline-flex items-center gap-2 rounded-[4px] border border-[#1B4D3E] bg-[#1B4D3E] px-4 py-2 text-xs font-semibold uppercase tracking-wide text-[#FCFBF9] hover:bg-[#153D31] disabled:opacity-60"
+                className="inline-flex items-center justify-center rounded-xl bg-[#0F0F0F] px-5 py-2.5 text-xs font-bold text-[#FFFFFF] hover:opacity-90 disabled:opacity-60"
               >
-                <Play className="h-3.5 w-3.5 fill-current" />
-                {isRunning ? 'Running Upkeep Agent…' : 'Run Upkeep Agent'}
+                {isRunning ? 'Evaluating…' : 'Update My Ledger'}
               </button>
             </div>
           </div>
         </div>
-      </div>
+      )}
     </section>
   );
 }
