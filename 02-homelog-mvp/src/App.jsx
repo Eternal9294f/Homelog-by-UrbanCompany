@@ -42,7 +42,6 @@ export default function App() {
   );
   const [sessionRuns, setSessionRuns] = useState([]);
   const [selectedUpcomingItem, setSelectedUpcomingItem] = useState(null);
-  const [isLogOpen, setIsLogOpen] = useState(false);
   const didAutoInit = useRef(false);
 
   async function executeAgent(payload) {
@@ -241,7 +240,7 @@ export default function App() {
     <div className="min-h-screen bg-[#FFFFFF] text-[#0F0F0F]">
       <DispatchHeader />
 
-      <main className="mx-auto flex w-full max-w-[640px] flex-col items-center gap-6 px-5 py-10">
+      <main className="mx-auto flex w-full max-w-[720px] flex-col items-center gap-6 px-5 py-10">
         <PresetAndLoggerPanel
           activePresetId={activePresetId}
           householdSetup={householdSetup}
@@ -271,8 +270,6 @@ export default function App() {
         />
 
         <AgentToolLogDrawer
-          isOpen={isLogOpen}
-          onToggle={() => setIsLogOpen((v) => !v)}
           sessionRuns={sessionRuns}
           latestResult={latestResult}
           onExportCsv={handleExportCsv}
@@ -280,7 +277,7 @@ export default function App() {
       </main>
 
       <footer className="border-t border-[#EBEBED] bg-[#F7F7F8]">
-        <div className="mx-auto flex max-w-[640px] flex-col items-center gap-1 px-5 py-6 text-center text-xs font-medium text-[#0F0F0F]/60">
+        <div className="mx-auto flex max-w-[720px] flex-col items-center gap-1 px-5 py-6 text-center text-xs font-medium text-[#0F0F0F]/60">
           <span>Built for peaceful year-end hosting &amp; borderless living.</span>
           <span>No UC login · No discounts or promo spam · No auto-booking</span>
         </div>

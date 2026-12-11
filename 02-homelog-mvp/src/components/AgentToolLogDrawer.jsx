@@ -1,13 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ShieldCheck, ChevronDown, ChevronUp, Download } from 'lucide-react';
 
 export default function AgentToolLogDrawer({
-  isOpen,
-  onToggle,
   sessionRuns,
   latestResult,
   onExportCsv,
 }) {
+  const [isOpen, setIsOpen] = useState(false);
   const totalExecutions = sessionRuns.reduce(
     (sum, run) => sum + (run.toolExecutions?.length || 0),
     0
@@ -25,7 +24,7 @@ export default function AgentToolLogDrawer({
     >
       <button
         type="button"
-        onClick={onToggle}
+        onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}
         className="flex w-full flex-col items-center justify-between gap-3 bg-[#F7F7F8] px-6 py-4 text-center transition-colors hover:bg-[#F7F7F8]/80 sm:flex-row sm:text-left"
       >

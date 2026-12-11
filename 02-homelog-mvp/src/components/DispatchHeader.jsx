@@ -4,7 +4,7 @@ import { Snowflake } from 'lucide-react';
 export default function DispatchHeader() {
   return (
     <header className="w-full border-b border-[#EBEBED] bg-[#FFFFFF]">
-      <div className="mx-auto flex max-w-[640px] flex-col items-center px-5 pt-10 pb-8 text-center">
+      <div className="mx-auto flex max-w-[720px] flex-col items-center px-5 pt-10 pb-8 text-center">
         {/* Centered Urban Company Consumer Lockup */}
         <div className="mb-8 flex flex-col items-center text-center">
           <div className="flex items-center justify-center gap-3">

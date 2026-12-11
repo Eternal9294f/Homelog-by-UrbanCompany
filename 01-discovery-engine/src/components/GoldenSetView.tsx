@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Check, CheckCircle2, Copy, Play, Webhook, XCircle } from 'lucide-react';
+import { Check, CheckCircle2, ChevronLeft, ChevronRight, Copy, Play, Webhook, XCircle } from 'lucide-react';
 import goldenSetData from '../data/golden_set_20.json';
 import { runAnalysisRequest } from '../engine/clientApi';
 import type { AnalysisResponse, GoldenSetItem, ThemeLabel } from '../engine/types';
 
 type EvaluatorBackend = 'builtin' | 'n8n';
+const PAGE_SIZE = 5;
 
 interface AuditRow {
   item: GoldenSetItem;
@@ -38,6 +39,7 @@ export function GoldenSetView() {
   const [n8nUrl, setN8nUrl] = useState<string>('');
   const [isRunning, setIsRunning] = useState<boolean>(false);
   const [copied, setCopied] = useState<boolean>(false);
+  const [currentPage, setCurrentPage] = useState<number>(1);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [analysis, setAnalysis] = useState<AnalysisResponse | null>(null);
 
@@ -45,6 +47,7 @@ export function GoldenSetView() {
     async (mode: EvaluatorBackend, webhookUrl: string) => {
       setIsRunning(true);
       setErrorMsg(null);
+      setCurrentPage(1);
       try {
         if (mode === 'n8n' && !webhookUrl.trim()) {
           setErrorMsg(
@@ -104,6 +107,15 @@ export function GoldenSetView() {
   const scopeMatches = auditRows.filter(
     (r) => r.inScopePredicted === r.item.in_scope_human
   ).length;
+
+  const totalPages = Math.max(1, Math.ceil(auditRows.length / PAGE_SIZE));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginatedRows = useMemo(() => {
+    const start = (safePage - 1) * PAGE_SIZE;
+    return auditRows.slice(start, start + PAGE_SIZE);
+  }, [auditRows, safePage]);
+  const rangeStart = auditRows.length === 0 ? 0 : (safePage - 1) * PAGE_SIZE + 1;
+  const rangeEnd = Math.min(safePage * PAGE_SIZE, auditRows.length);
 
   const handleCopyMarkdown = async () => {
     if (auditRows.length === 0) return;
@@ -299,7 +311,7 @@ export function GoldenSetView() {
               </tr>
             </thead>
             <tbody className="divide-y divide-uchairline">
-              {auditRows.map(({ item, predictedLabel, match, failureReason, confidence }) => (
+              {paginatedRows.map(({ item, predictedLabel, match, failureReason, confidence }) => (
                 <tr key={item.id} className="align-top hover:bg-surface/60">
                   <td className="max-w-md px-4 py-4">
                     <div className="mb-1 flex items-center gap-2 font-mono text-[11px]">
@@ -355,6 +367,39 @@ export function GoldenSetView() {
               ))}
             </tbody>
           </table>
+        </div>
+
+        {/* 5-Item Pagination Bar */}
+        <div className="flex flex-col gap-3 border-t border-uchairline bg-surface px-6 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="font-mono text-[11px] text-mutedink tabular-nums">
+            Showing {rangeStart}–{rangeEnd} of {auditRows.length} items
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              disabled={safePage <= 1}
+              onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+              className="inline-flex items-center gap-1 rounded-lg border border-uchairline bg-canvas px-3 py-1.5 text-xs font-semibold text-jet hover:bg-surface disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <ChevronLeft className="h-3.5 w-3.5" />
+              <span>Previous</span>
+            </button>
+
+            <span className="px-2 font-mono text-xs font-medium text-jet tabular-nums">
+              Page {safePage} of {totalPages}
+            </span>
+
+            <button
+              type="button"
+              disabled={safePage >= totalPages}
+              onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+              className="inline-flex items-center gap-1 rounded-lg border border-uchairline bg-canvas px-3 py-1.5 text-xs font-semibold text-jet hover:bg-surface disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <span>Next</span>
+              <ChevronRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
         </div>
       </section>
     </div>
