@@ -1,17 +1,18 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
-        canvas: '#FFFFFF',
-        surface: '#F7F7F8',
-        uchairline: '#EBEBED',
-        jet: '#0F0F0F',
+        canvas: 'var(--bg-canvas)',
+        surface: 'var(--bg-surface)',
+        uchairline: 'var(--border-hairline)',
+        jet: 'var(--ink-primary)',
         ucindigo: '#6E42E5',
-        emeraldmatch: '#16A34A',
-        mutedink: '#5A5A66',
-        alertcoral: '#D9482B',
+        emeraldmatch: 'var(--emerald-text)',
+        mutedink: 'var(--ink-muted)',
+        alertcoral: 'var(--alert-coral)',
       },
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],

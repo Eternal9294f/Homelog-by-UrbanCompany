@@ -4,6 +4,7 @@ import PresetAndLoggerPanel from './components/PresetAndLoggerPanel.jsx';
 import UpkeepRecallLedger from './components/UpkeepRecallLedger.jsx';
 import PreVisitPreparationCard from './components/PreVisitPreparationCard.jsx';
 import AgentToolLogDrawer from './components/AgentToolLogDrawer.jsx';
+import { WinterSnowOverlay } from './components/WinterSnowOverlay.jsx';
 import {
   DEMO_PRESETS,
   SERVICE_NAMES,
@@ -22,8 +23,28 @@ function escapeCsvCell(value) {
   return str;
 }
 
+function readInitialTheme() {
+  try {
+    return localStorage.getItem('homelog-theme') === 'dark' ? 'dark' : 'light';
+  } catch {
+    return 'light';
+  }
+}
+
+function readInitialSnow() {
+  try {
+    const saved = localStorage.getItem('homelog-show-snow');
+    return saved === null ? true : saved === 'true';
+  } catch {
+    return true;
+  }
+}
+
 export default function App() {
   const initialPreset = DEMO_PRESETS[0];
+
+  const [theme, setTheme] = useState(readInitialTheme);
+  const [showSnow, setShowSnow] = useState(readInitialSnow);
 
   const [activePresetId, setActivePresetId] = useState(initialPreset.id);
   const [householdSetup, setHouseholdSetup] = useState(initialPreset.householdSetup);
@@ -43,6 +64,23 @@ export default function App() {
   const [sessionRuns, setSessionRuns] = useState([]);
   const [selectedUpcomingItem, setSelectedUpcomingItem] = useState(null);
   const didAutoInit = useRef(false);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    try {
+      localStorage.setItem('homelog-theme', theme);
+    } catch {
+      // ignore storage errors
+    }
+  }, [theme]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('homelog-show-snow', String(showSnow));
+    } catch {
+      // ignore storage errors
+    }
+  }, [showSnow]);
 
   async function executeAgent(payload) {
     setIsRunning(true);
@@ -237,8 +275,15 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#0F0F0F]">
-      <DispatchHeader />
+    <div className="min-h-screen bg-[#FFFFFF] text-[#0F0F0F] dark:bg-[#0F0F0F] dark:text-[#FFFFFF]">
+      <WinterSnowOverlay showSnow={showSnow} theme={theme} />
+
+      <DispatchHeader
+        theme={theme}
+        onChangeTheme={setTheme}
+        showSnow={showSnow}
+        onToggleSnow={() => setShowSnow((prev) => !prev)}
+      />
 
       <main className="mx-auto flex w-full max-w-[720px] flex-col items-center gap-6 px-5 py-10">
         <PresetAndLoggerPanel
@@ -247,6 +292,8 @@ export default function App() {
           cityTier={cityTier}
           services={services}
           isRunning={isRunning}
+          showSnow={showSnow}
+          theme={theme}
           onSelectPreset={handleSelectPreset}
           onChangeHouseholdSetup={handleChangeHouseholdSetup}
           onChangeCityTier={handleChangeCityTier}
@@ -276,8 +323,8 @@ export default function App() {
         />
       </main>
 
-      <footer className="border-t border-[#EBEBED] bg-[#F7F7F8]">
-        <div className="mx-auto flex max-w-[720px] flex-col items-center gap-1 px-5 py-6 text-center text-xs font-medium text-[#0F0F0F]/60">
+      <footer className="border-t border-[#EBEBED] bg-[#F7F7F8] dark:border-[#27272A] dark:bg-[#17171A]">
+        <div className="mx-auto flex max-w-[720px] flex-col items-center gap-1 px-5 py-6 text-center text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
           <span>Built for peaceful year-end hosting &amp; borderless living.</span>
           <span>No UC login · No discounts or promo spam · No auto-booking</span>
         </div>

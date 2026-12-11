@@ -2,11 +2,32 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg-canvas: #FFFFFF;
+  --bg-surface: #F7F7F8;
+  --border-hairline: #EBEBED;
+  --ink-primary: #0F0F0F;
+  --ink-muted: #5A5A66;
+  --emerald-text: #16A34A;
+  --alert-coral: #D9482B;
+}
+
+html.dark {
+  --bg-canvas: #0F0F0F;
+  --bg-surface: #17171A;
+  --border-hairline: #27272A;
+  --ink-primary: #FFFFFF;
+  --ink-muted: #A1A1AA;
+  --emerald-text: #4ADE80;
+  --alert-coral: #F87171;
+}
+
 @layer base {
   html {
-    background-color: #FFFFFF;
-    color: #0F0F0F;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    transition: background-color 180ms ease, color 180ms ease;
   }
 
   .tabular-nums {
@@ -16,4 +37,20 @@
 
 * {
   box-shadow: none !important;
+}
+
+@keyframes snowRidgeBuild {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.15);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+.snow-ridge-cap {
+  transform-origin: bottom center;
+  animation: snowRidgeBuild 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }

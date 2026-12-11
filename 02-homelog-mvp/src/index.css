@@ -2,13 +2,40 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg-canvas: #FFFFFF;
+  --bg-surface: #F7F7F8;
+  --border-hairline: #EBEBED;
+  --ink-primary: #0F0F0F;
+  --ink-muted: #52525B;
+  --cta-bg: #0F0F0F;
+  --cta-text: #FFFFFF;
+  --emerald-bg: #ECFDF5;
+  --emerald-border: #BBF7D0;
+  --emerald-text: #16A34A;
+}
+
+html.dark {
+  --bg-canvas: #0F0F0F;
+  --bg-surface: #17171A;
+  --border-hairline: #27272A;
+  --ink-primary: #FFFFFF;
+  --ink-muted: #A1A1AA;
+  --cta-bg: #FFFFFF;
+  --cta-text: #0F0F0F;
+  --emerald-bg: #052E16;
+  --emerald-border: #16A34A;
+  --emerald-text: #4ADE80;
+}
+
 @layer base {
   html,
   body {
-    background-color: #FFFFFF;
-    color: #0F0F0F;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
+    transition: background-color 180ms ease, color 180ms ease;
   }
 
   .tabular-nums {
@@ -17,28 +44,46 @@
 }
 
 .uc-card {
-  background-color: #FFFFFF;
-  border: 1px solid #EBEBED;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
   border-radius: 14px;
   box-shadow: none;
+  transition: background-color 180ms ease, border-color 180ms ease;
 }
 
 .uc-surface {
-  background-color: #F7F7F8;
-  border: 1px solid #EBEBED;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
   border-radius: 12px;
   box-shadow: none;
+  transition: background-color 180ms ease, border-color 180ms ease;
 }
 
 .uc-input {
-  background-color: #FFFFFF;
-  border: 1px solid #EBEBED;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
   border-radius: 10px;
-  color: #0F0F0F;
+  color: var(--ink-primary);
   box-shadow: none;
 }
 
 .uc-input:focus {
   outline: 2px solid #6E42E5;
   outline-offset: -1px;
+}
+
+@keyframes snowRidgeBuild {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.15);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+.snow-ridge-cap {
+  transform-origin: bottom center;
+  animation: snowRidgeBuild 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }

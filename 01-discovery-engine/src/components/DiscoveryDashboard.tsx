@@ -20,6 +20,12 @@ import { SAMPLE_MULTI_SOURCE_REVIEWS } from '../data/sample_reviews';
 import { runAnalysisRequest } from '../engine/clientApi';
 import { parseFeedbackInput } from '../engine/inputParser';
 import type { AnalysisResponse, FeedbackInput } from '../engine/types';
+import { SnowRidgeCap, type ThemeMode } from './WinterSnowOverlay';
+
+interface DiscoveryDashboardProps {
+  showSnow: boolean;
+  theme: ThemeMode;
+}
 
 type DatasetPreset = 'corpus-200' | 'sample-15' | 'custom';
 type EvidenceFilter =
@@ -48,7 +54,7 @@ const DEFAULT_CUSTOM_PLACEHOLDER = `[
 Or paste plain lines (one review per line, or "Source | Rating | Feedback text"):
 Apple App Store | 5 | Loved the RO service, wish the app reminded me when the sediment filter needs changing every 6 months.`;
 
-export function DiscoveryDashboard() {
+export function DiscoveryDashboard({ showSnow, theme }: DiscoveryDashboardProps) {
   const corpusItems = useMemo(() => publicCorpus as FeedbackInput[], []);
 
   const [preset, setPreset] = useState<DatasetPreset>('corpus-200');
@@ -225,7 +231,7 @@ export function DiscoveryDashboard() {
                 Customer Research &amp; Follow-Up Interviews
               </h2>
             </div>
-            <span className="rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-2.5 py-0.5 text-[11px] font-semibold text-emeraldmatch">
+            <span className="rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-2.5 py-0.5 text-[11px] font-semibold text-emeraldmatch dark:border-[#16A34A] dark:bg-[#052E16]">
               Post-Service Memory Gap
             </span>
           </div>
@@ -338,7 +344,8 @@ export function DiscoveryDashboard() {
       </section>
 
       {/* Row 2: Live Runner & Paste Input */}
-      <section className="rounded-xl border border-uchairline bg-canvas p-6">
+      <section className="relative rounded-xl border border-uchairline bg-canvas p-6">
+        <SnowRidgeCap showSnow={showSnow} theme={theme} />
         <div className="flex flex-col gap-3 border-b border-uchairline pb-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-base font-bold tracking-tight text-jet">Discovery Analyzer</h2>
@@ -354,7 +361,7 @@ export function DiscoveryDashboard() {
               onClick={handleLoadCorpus}
               className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
                 preset === 'corpus-200' && !showPasteEditor
-                  ? 'border-ucindigo bg-ucindigo text-canvas'
+                  ? 'border-ucindigo bg-ucindigo text-[#FFFFFF]'
                   : 'border-uchairline bg-surface text-jet hover:bg-canvas'
               }`}
             >
@@ -365,7 +372,7 @@ export function DiscoveryDashboard() {
               onClick={handleLoadSample15}
               className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
                 preset === 'sample-15'
-                  ? 'border-ucindigo bg-ucindigo text-canvas'
+                  ? 'border-ucindigo bg-ucindigo text-[#FFFFFF]'
                   : 'border-uchairline bg-surface text-jet hover:bg-canvas'
               }`}
             >
@@ -376,7 +383,7 @@ export function DiscoveryDashboard() {
               onClick={handleOpenCustomPaste}
               className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
                 preset === 'custom'
-                  ? 'border-ucindigo bg-ucindigo text-canvas'
+                  ? 'border-ucindigo bg-ucindigo text-[#FFFFFF]'
                   : 'border-uchairline bg-surface text-jet hover:bg-canvas'
               }`}
             >
@@ -485,18 +492,18 @@ export function DiscoveryDashboard() {
               <div className="mt-1 text-xs text-mutedink">Satisfied with no friction cue</div>
             </div>
 
-            <div className="rounded-xl border border-jet bg-jet p-6 text-canvas">
+            <div className="rounded-xl border border-uchairline bg-[#0F0F0F] p-6 text-[#FFFFFF] dark:border-ucindigo dark:bg-surface">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-canvas/80">Silent Churn Signals</span>
+                <span className="text-xs font-semibold text-[#FFFFFF]/80">Silent Churn Signals</span>
                 <Sparkles className="h-4 w-4 text-ucindigo" />
               </div>
               <div className="mt-1.5 font-mono text-3xl font-semibold tabular-nums">
                 {result.summary.in_scope_signals}{' '}
-                <span className="text-base font-normal text-canvas/80">
+                <span className="text-base font-normal text-[#FFFFFF]/80">
                   ({result.summary.in_scope_pct}%)
                 </span>
               </div>
-              <div className="mt-1 text-xs text-canvas/80">
+              <div className="mt-1 text-xs text-[#FFFFFF]/80">
                 Top: {result.summary.dominant_theme ?? '—'}
               </div>
             </div>
@@ -549,7 +556,7 @@ export function DiscoveryDashboard() {
                   discount or supply levers).
                 </p>
               </div>
-              <span className="rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-3 py-1 font-mono text-xs font-semibold tabular-nums text-emeraldmatch">
+              <span className="rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-3 py-1 font-mono text-xs font-semibold tabular-nums text-emeraldmatch dark:border-[#16A34A] dark:bg-[#052E16]">
                 n = {result.summary.in_scope_signals} signals
               </span>
             </div>
@@ -650,7 +657,7 @@ export function DiscoveryDashboard() {
                     onClick={() => handleFilterChange(key)}
                     className={`rounded-lg border px-2.5 py-1 font-mono text-[11px] font-medium tabular-nums transition-colors ${
                       evidenceFilter === key
-                        ? 'border-ucindigo bg-ucindigo text-canvas'
+                        ? 'border-ucindigo bg-ucindigo text-[#FFFFFF]'
                         : 'border-uchairline bg-surface text-mutedink hover:bg-canvas hover:text-jet'
                     }`}
                   >
@@ -703,7 +710,7 @@ export function DiscoveryDashboard() {
                             item.filter_stage === 'NEGATIVITY_BIAS_FILTERED'
                               ? 'border-alertcoral/35 bg-alertcoral/10 text-alertcoral'
                               : item.filter_stage === 'SILENT_CHURN_ISOLATED'
-                                ? 'border-[#BBF7D0] bg-[#ECFDF5] text-emeraldmatch'
+                                ? 'border-[#BBF7D0] bg-[#ECFDF5] text-emeraldmatch dark:border-[#16A34A] dark:bg-[#052E16]'
                                 : 'border-uchairline bg-surface text-mutedink'
                           }`}
                         >

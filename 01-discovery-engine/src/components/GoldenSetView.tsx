@@ -174,7 +174,7 @@ export function GoldenSetView() {
                 }}
                 className={`rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
                   backendMode === 'builtin'
-                    ? 'border-ucindigo bg-ucindigo text-canvas'
+                    ? 'border-ucindigo bg-ucindigo text-[#FFFFFF]'
                     : 'border-uchairline bg-surface text-jet hover:bg-canvas'
                 }`}
               >
@@ -186,7 +186,7 @@ export function GoldenSetView() {
                 onClick={() => setBackendMode('n8n')}
                 className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
                   backendMode === 'n8n'
-                    ? 'border-ucindigo bg-ucindigo text-canvas'
+                    ? 'border-ucindigo bg-ucindigo text-[#FFFFFF]'
                     : 'border-uchairline bg-surface text-jet hover:bg-canvas'
                 }`}
               >
@@ -235,7 +235,7 @@ export function GoldenSetView() {
               >
                 {copied ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-[#BBF7D0]" />
+                    <Check className="h-3.5 w-3.5 text-emeraldmatch" />
                     <span>Copied Markdown Table</span>
                   </>
                 ) : (
@@ -256,29 +256,29 @@ export function GoldenSetView() {
         </div>
 
         {/* Agreement Score Card */}
-        <div className="flex flex-col justify-between rounded-xl border border-jet bg-jet p-6 text-canvas lg:col-span-4">
+        <div className="flex flex-col justify-between rounded-xl border border-uchairline bg-[#0F0F0F] p-6 text-[#FFFFFF] dark:border-ucindigo dark:bg-surface lg:col-span-4">
           <div>
-            <div className="text-xs font-semibold uppercase tracking-wider text-canvas/70">
+            <div className="text-xs font-semibold uppercase tracking-wider text-[#FFFFFF]/70">
               Exact Label Agreement
             </div>
             <div className="mt-2 font-mono text-3xl font-semibold tabular-nums">
               {exactMatches} / {totalCount} = {agreementPct}%
             </div>
-            <p className="mt-2 text-xs leading-relaxed text-canvas/80">
+            <p className="mt-2 text-xs leading-relaxed text-[#FFFFFF]/80">
               Exact 5-class agreement between human ground-truth labels and classifier output across
               all 20 benchmark items.
             </p>
           </div>
 
-          <div className="mt-4 grid grid-cols-2 gap-2 border-t border-canvas/15 pt-3 font-mono text-xs tabular-nums">
+          <div className="mt-4 grid grid-cols-2 gap-2 border-t border-white/15 pt-3 font-mono text-xs tabular-nums">
             <div>
-              <div className="text-[10px] uppercase text-canvas/65">Scope Gate</div>
-              <div className="mt-0.5 text-base font-semibold text-emeraldmatch">
+              <div className="text-[10px] uppercase text-[#FFFFFF]/65">Scope Gate</div>
+              <div className="mt-0.5 text-base font-semibold text-[#4ADE80]">
                 {scopeMatches} / {totalCount}
               </div>
             </div>
             <div>
-              <div className="text-[10px] uppercase text-canvas/65">Mismatches</div>
+              <div className="text-[10px] uppercase text-[#FFFFFF]/65">Mismatches</div>
               <div className="mt-0.5 text-base font-semibold">
                 {totalCount - exactMatches}
               </div>
@@ -349,7 +349,7 @@ export function GoldenSetView() {
                   </td>
                   <td className="whitespace-nowrap px-4 py-4 font-mono text-xs font-semibold">
                     {match ? (
-                      <span className="inline-flex items-center gap-1 rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-2.5 py-0.5 text-emeraldmatch">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-2.5 py-0.5 text-emeraldmatch dark:border-[#16A34A] dark:bg-[#052E16]">
                         <CheckCircle2 className="h-3.5 w-3.5" />
                         Yes
                       </span>
