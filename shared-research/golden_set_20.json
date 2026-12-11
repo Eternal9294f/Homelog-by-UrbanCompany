@@ -1,0 +1,182 @@
+[
+  {
+    "id": 1,
+    "source": "Google Play Store",
+    "category": "AC & Appliance Repair",
+    "rating": 5,
+    "text": "Got our bedroom split AC serviced in March and the technician did a thorough job. Three months later the cooling dropped again and I wanted to check whether he topped up R32 gas or just cleaned the coils, or what exact package we booked, so I ended up texting myself on WhatsApp next time to remember. The app order screen doesn't give a simple equipment history card.",
+    "human_label": "POST_SERVICE_MEMORY_GAP",
+    "in_scope_human": true
+  },
+  {
+    "id": 2,
+    "source": "Reddit r/bangalore",
+    "category": "Plumbing & Electrical",
+    "rating": null,
+    "text": "Used Urban Company once in Indiranagar for fixing a leaking kitchen sink mixer and it was smooth. Yesterday my geyser tripped the MCB and I instinctively searched Google Maps for an electrician instead of opening UC. Honestly I only associate UC with deep cleaning and salon, completely forgot they do electrical repairs too.",
+    "human_label": "CATEGORY_AMNESIA",
+    "in_scope_human": true
+  },
+  {
+    "id": 3,
+    "source": "Apple App Store",
+    "category": "AC & Appliance Repair",
+    "rating": 5,
+    "text": "Great RO water purifier service in April. My only issue is I never know when the sediment filter or membrane actually needs changing again until the TDS jumps or flow slows down. Wish there was a simple upkeep schedule based on when my last visit happened instead of me guessing every few months.",
+    "human_label": "PREVENTIVE_UPKEEP_BLIND_SPOT",
+    "in_scope_human": true
+  },
+  {
+    "id": 4,
+    "source": "Reddit r/mumbai",
+    "category": "Plumbing & Electrical",
+    "rating": null,
+    "text": "Booked a UC carpenter in Powai once to fix wardrobe hinges and he was super neat. Before he left I took his personal number and saved it as 'Ramesh Carpenter'. Since then whenever any door latch or shelf acts up I just ping him directly on WhatsApp rather than hunting through the app again.",
+    "human_label": "LOCAL_PROVIDER_LOCK_IN",
+    "in_scope_human": true
+  },
+  {
+    "id": 5,
+    "source": "Google Play Store",
+    "category": "AC & Appliance Repair",
+    "rating": 1,
+    "text": "Worst experience. Technician arrived 75 minutes late without informing and then demanded extra Rs 1200 for gas refill even though cooling was fine. Raised a refund ticket with customer support and still waiting after 5 days. Never booking again unless you fix your pricing transparency.",
+    "human_label": "OUT_OF_SCOPE_SUPPLY_OR_PRICING",
+    "in_scope_human": false
+  },
+  {
+    "id": 6,
+    "source": "Apple App Store",
+    "category": "Salon",
+    "rating": 4,
+    "text": "Loved the at-home haircut and beard grooming, very hygienic setup. Four months later I wanted the exact same stylist notes and keratin serum brand she recommended for my wife, couldn't find any visit notes or product details inside past bookings. Had to dig through old UPI screenshots to remember what treatment we took.",
+    "human_label": "POST_SERVICE_MEMORY_GAP",
+    "in_scope_human": true
+  },
+  {
+    "id": 7,
+    "source": "Reddit r/delhi",
+    "category": "Home Cleaning",
+    "rating": null,
+    "text": "In Gurgaon we swear by UC for bathroom deep cleaning before Diwali, zero complaints. Funny thing is last week our washing machine stopped draining and we asked our society RWA group for a local repair guy. Didn't even cross my mind to check Urban Company for appliance repair.",
+    "human_label": "CATEGORY_AMNESIA",
+    "in_scope_human": true
+  },
+  {
+    "id": 8,
+    "source": "YouTube Comments",
+    "category": "Home Cleaning",
+    "rating": null,
+    "text": "Booked UC chimney and kitchen degreasing after watching a vlog and it turned out spotless. Problem is months pass quickly and grease builds up quietly behind the baffle filter until the suction dies. Nobody tracks when the chimney or sofa actually needs a routine clean again.",
+    "human_label": "PREVENTIVE_UPKEEP_BLIND_SPOT",
+    "in_scope_human": true
+  },
+  {
+    "id": 9,
+    "source": "Trustpilot",
+    "category": "Salon",
+    "rating": 4,
+    "text": "The UC beautician who came for waxing and facial in Pune was polite and quick. I kept her mobile number because I didn't want to gamble with a random new person next month, so now she visits privately every 6 weeks on cash.",
+    "human_label": "LOCAL_PROVIDER_LOCK_IN",
+    "in_scope_human": true
+  },
+  {
+    "id": 10,
+    "source": "Trustpilot",
+    "category": "Home Cleaning",
+    "rating": 1,
+    "text": "InstaHelp maid cancelled 20 minutes before the slot and the replacement came without proper mop chemicals. When I asked for a free redo or full refund the chat bot kept looping. Too expensive for this level of unreliability, give discount coupons or fix supply.",
+    "human_label": "OUT_OF_SCOPE_SUPPLY_OR_PRICING",
+    "in_scope_human": false
+  },
+  {
+    "id": 11,
+    "source": "YouTube Comments",
+    "category": "Plumbing & Electrical",
+    "rating": null,
+    "text": "Used UC for concealed cistern flush repair in February and it worked cleanly. Five months later another bathroom valve started dripping and I couldn't recall which exact spare valve size or warranty coverage the earlier plumber wrote down, because I threw away the paper slip and the app invoice just says 'Tap & Mixer Repair'.",
+    "human_label": "POST_SERVICE_MEMORY_GAP",
+    "in_scope_human": true
+  },
+  {
+    "id": 12,
+    "source": "Google Play Store",
+    "category": "Salon",
+    "rating": 5,
+    "text": "Been using UC Prime Salon at home for a year, always 5 stars. Today we needed urgent pest control and kitchen drain unclogging, and I literally installed another local service app before my friend reminded me Urban Company also has home cleaning and plumbing.",
+    "human_label": "CATEGORY_AMNESIA",
+    "in_scope_human": true
+  },
+  {
+    "id": 13,
+    "source": "Reddit r/india",
+    "category": "AC & Appliance Repair",
+    "rating": null,
+    "text": "Every summer in Hyderabad we wait until the AC starts throwing warm air in May and then scramble for slots. When we booked UC in October for a minor PCB check everything went great, we just never think about pre-season servicing during winter because there's no calendar prompt or appliance log.",
+    "human_label": "PREVENTIVE_UPKEEP_BLIND_SPOT",
+    "in_scope_human": true
+  },
+  {
+    "id": 14,
+    "source": "Reddit r/bangalore",
+    "category": "Home Cleaning",
+    "rating": null,
+    "text": "Our apartment MyGate WhatsApp group has two go-to numbers for sofa shampooing and deep cleaning that originally came via Urban Company two years ago. Once a household finds one reliable guy in the building they just stick to calling him directly instead of rebooking on any platform.",
+    "human_label": "LOCAL_PROVIDER_LOCK_IN",
+    "in_scope_human": true
+  },
+  {
+    "id": 15,
+    "source": "Apple App Store",
+    "category": "Plumbing & Electrical",
+    "rating": 2,
+    "text": "Technician was skilled but why are visiting charges plus convenience fee higher than local electricians? Also your promo code didn't apply at checkout and cancellation penalty of Rs 149 is unfair.",
+    "human_label": "OUT_OF_SCOPE_SUPPLY_OR_PRICING",
+    "in_scope_human": false
+  },
+  {
+    "id": 16,
+    "source": "Reddit r/india",
+    "category": "Home Cleaning",
+    "rating": null,
+    "text": "Did a full house move-in cleaning via UC when we shifted to Koramangala. Six months later my partner asked which rooms got anti-fungal bathroom grouting and whether the balcony tiles were scrubbed with acid or neutral cleaner. Zero record of what chemical or checklist was used in that order.",
+    "human_label": "POST_SERVICE_MEMORY_GAP",
+    "in_scope_human": true
+  },
+  {
+    "id": 17,
+    "source": "YouTube Comments",
+    "category": "AC & Appliance Repair",
+    "rating": null,
+    "text": "Honestly thought Urban Company was just for women's salon and massage ads I see on Instagram. Only realized from this video that they also service front-load washing machines and microwaves at home.",
+    "human_label": "CATEGORY_AMNESIA",
+    "in_scope_human": true
+  },
+  {
+    "id": 18,
+    "source": "Google Play Store",
+    "category": "Plumbing & Electrical",
+    "rating": 4,
+    "text": "Good geyser repair before winter, worked smoothly. Would love if the app reminded homeowners about annual geyser descaling or earthing checks before cold weather hits, because otherwise I completely forget until the heating coil burns out.",
+    "human_label": "PREVENTIVE_UPKEEP_BLIND_SPOT",
+    "in_scope_human": true
+  },
+  {
+    "id": 19,
+    "source": "Apple App Store",
+    "category": "AC & Appliance Repair",
+    "rating": 5,
+    "text": "Booked UC refrigerator repair once and the guy was super honest. Saved his contact in my phone as 'AC Fridge Guy' so whenever any cooling appliance at my parents' place acts up I just call him straight instead of opening the app.",
+    "human_label": "LOCAL_PROVIDER_LOCK_IN",
+    "in_scope_human": true
+  },
+  {
+    "id": 20,
+    "source": "Reddit r/delhi",
+    "category": "Salon",
+    "rating": 1,
+    "text": "Booked InstaHelp and salon together; the pro showed up with half-used wax tins, rushed through the session in 25 minutes, and support refused a partial refund. Total waste of money.",
+    "human_label": "OUT_OF_SCOPE_SUPPLY_OR_PRICING",
+    "in_scope_human": false
+  }
+]

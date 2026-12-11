@@ -1,0 +1,65 @@
+{
+  "study_title": "HomeLog by UC — Primary Consumer Growth Discovery Study",
+  "researcher_role": "Associate Product Manager (Consumer Growth)",
+  "objective": "Understand why satisfied first-time Urban Company core-service customers lapse silently within 90 days—isolating customer-side memory, upkeep, and cross-category habits while excluding discounts, pricing, pro supply, InstaHelp, or refunds.",
+  "survey": {
+    "tool": "Tally (Anonymized Customer Survey)",
+    "sample_size": 17,
+    "paid_uc_users_pct": 94,
+    "paid_uc_users_count": 16,
+    "ninety_day_repeat_breakdown": {
+      "repeated_within_90_days_pct": 41,
+      "repeated_within_90_days_count": 7,
+      "did_not_repeat_within_90_days_pct": 41,
+      "did_not_repeat_within_90_days_count": 7,
+      "unsure_or_no_recall_pct": 18,
+      "unsure_or_no_recall_count": 3
+    },
+    "top_categories": [
+      { "category": "AC & Appliance Repair", "share_pct": 35, "count": 6 },
+      { "category": "Salon at Home", "share_pct": 24, "count": 4 },
+      { "category": "Plumbing & Electrical", "share_pct": 18, "count": 3 },
+      { "category": "Home Cleaning & Other Core", "share_pct": 23, "count": 4 }
+    ],
+    "key_takeaway": "59% of surveyed paid UC users either did not repeat within 90 days (41%) or could not recall whether they repeated (18%), despite high satisfaction in core categories led by AC & Appliance (35%), Salon (24%), and Plumbing & Electrical (18%)."
+  },
+  "round2_whatsapp_interviews": [
+    {
+      "participant_id": "INT-01",
+      "profile": "Working couple, 2BHK in Bengaluru (HSR Layout)",
+      "entry_category": "AC & Appliance Repair",
+      "ninety_day_status": "Did not repeat within 90 days",
+      "key_theme": "Done-and-dusted post-service memory gap",
+      "quote": "Once the UC technician leaves and I pay via UPI, the job feels done-and-dusted. Four months later when cooling dropped, the app only showed 'Split AC Service'—I had no note of whether R32 gas was topped up or just the coil was washed.",
+      "workaround": "Scrolls old UPI screenshots or texts herself on WhatsApp"
+    },
+    {
+      "participant_id": "INT-02",
+      "profile": "Homeowner, 3BHK in Gurugram (DLF Phase 4)",
+      "entry_category": "RO & Geyser Maintenance",
+      "ninety_day_status": "Unsure / reactive-only booking",
+      "key_theme": "Lack of filter/upkeep reminders & warranty notes",
+      "quote": "I genuinely forget when my RO sediment filter or geyser anode rod was last changed. There is no warranty card or maintenance schedule inside UC, so I only act when water taste changes or hot water stops.",
+      "workaround": "Waits until appliance breaks down, then rushes to book locally"
+    },
+    {
+      "participant_id": "INT-03",
+      "profile": "Tenant, 2BHK in Mumbai (Powai)",
+      "entry_category": "Plumbing & Electrical",
+      "ninety_day_status": "Did not repeat on UC",
+      "key_theme": "Defaulting to local technicians for routine fixes",
+      "quote": "The UC plumber who fixed my kitchen trap was great, so I saved his number as 'Santosh Plumber' on WhatsApp. For any small tap washer or flush valve fix after that, I just ping him directly instead of re-explaining the setup on an app.",
+      "workaround": "Direct WhatsApp contact with saved technician on cash/UPI"
+    },
+    {
+      "participant_id": "INT-04",
+      "profile": "Apartment resident, 2BHK in Hyderabad (Kondapur)",
+      "entry_category": "Salon & Bathroom Cleaning",
+      "ninety_day_status": "Repeated Salon only, lapsed on Home Repair",
+      "key_theme": "Done-and-dusted memory gap + Cross-category blind spot",
+      "quote": "We treat UC as our Diwali bathroom-cleaning and salon app. When our washing machine drain clogged last month, we asked our apartment WhatsApp group for a local mechanic—and completely forgot what chemical or spare part UC had used in earlier home visits.",
+      "workaround": "Society MyGate/WhatsApp group referrals & paper slips"
+    }
+  ],
+  "triangulation_conclusion": "Both the N=17 Tally survey (41% non-repeat + 18% unsure = 59% silent lapse/amnesia) and all 4 Round-2 WhatsApp interviews confirm that satisfied customers do not churn from poor quality—they churn because UC offers a transactional 'done-and-dusted' booking receipt rather than a persistent Post-Service Memory & Upkeep Log."
+}

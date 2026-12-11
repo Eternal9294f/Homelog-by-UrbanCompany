@@ -1,0 +1,193 @@
+{
+  "name": "HomeLog by UC — 01 Discovery Engine (Bias-Mitigated Churn Classifier)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "homelog-discovery-analyze",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000001",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 220],
+      "webhookId": "homelog-discovery-analyze"
+    },
+    {
+      "parameters": {
+        "formTitle": "HomeLog by UC — Public Feedback Discovery Intake",
+        "formDescription": "Submit public customer reviews (JSON array or newline-separated feedback) to isolate silent 90-day churn levers while filtering negativity bias.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Source Channel",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  { "option": "Google Play Store" },
+                  { "option": "Apple App Store" },
+                  { "option": "Reddit" },
+                  { "option": "YouTube Comments" },
+                  { "option": "Trustpilot" }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Feedback Payload (JSON or Text Lines)",
+              "fieldType": "textarea",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a1b2c3d4-0002-4000-8000-000000000002",
+      "name": "Form Trigger",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [220, 440],
+      "webhookId": "homelog-discovery-form"
+    },
+    {
+      "parameters": {
+        "jsCode": "const rawInput = $input.first().json;\nconst body = rawInput.body ?? rawInput;\n\nlet items = [];\nif (Array.isArray(body.items)) {\n  items = body.items;\n} else if (typeof body['Feedback Payload (JSON or Text Lines)'] === 'string') {\n  const text = body['Feedback Payload (JSON or Text Lines)'].trim();\n  const defaultSource = body['Source Channel'] || 'Form Submission';\n  if (text.startsWith('[') || text.startsWith('{')) {\n    const parsed = JSON.parse(text);\n    items = Array.isArray(parsed) ? parsed : (parsed.items || [parsed]);\n  } else {\n    items = text.split(/\\n+/).filter(l => l.trim().length > 8).map((line, idx) => ({\n      id: idx + 1,\n      source: defaultSource,\n      category: 'General Home Service',\n      rating: null,\n      text: line.trim()\n    }));\n  }\n}\n\nconst normalized = items.map((item, idx) => ({\n  index: idx,\n  id: item.id ?? idx + 1,\n  source: item.source || 'Public Feedback',\n  category: item.category || 'General Home Service',\n  rating: typeof item.rating === 'number' ? item.rating : null,\n  text: String(item.text || '').trim()\n})).filter(item => item.text.length > 0);\n\nreturn [{ json: { items: normalized, total_items: normalized.length } }];"
+      },
+      "id": "a1b2c3d4-0003-4000-8000-000000000003",
+      "name": "Normalize & Prepare Batch (Code)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [500, 320]
+    },
+    {
+      "parameters": {
+        "resource": "text",
+        "operation": "message",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "You are an Associate Product Manager (Consumer Growth) at Urban Company analyzing multi-source public customer feedback to uncover why satisfied first-time core-service customers churn silently within 90 days.\n\nBias-Mitigation Protocol:\n1) Filter out OUT_OF_SCOPE_SUPPLY_OR_PRICING (1-2 star pro complaints, late arrivals, refund disputes, discount/coupon demands, pricing complaints, InstaHelp, redo disputes) to correct Negativity Bias.\n2) Isolate IN_SCOPE customer-side signals among satisfied/neutral users into exactly one of:\n   - POST_SERVICE_MEMORY_GAP\n   - CATEGORY_AMNESIA\n   - PREVENTIVE_UPKEEP_BLIND_SPOT\n   - LOCAL_PROVIDER_LOCK_IN\n\nReturn strict JSON only: {\"results\":[{\"index\":0,\"predicted_label\":\"...\",\"confidence\":0.9,\"rationale\":\"...\",\"matched_signals\":[\"...\"]}]}",
+              "role": "system"
+            },
+            {
+              "content": "={{ JSON.stringify($json.items) }}",
+              "role": "user"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {
+          "temperature": 0.1
+        }
+      },
+      "id": "a1b2c3d4-0004-4000-8000-000000000004",
+      "name": "LLM Bias-Mitigation Classifier",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [780, 320]
+    },
+    {
+      "parameters": {
+        "jsCode": "const batch = $('Normalize & Prepare Batch (Code)').first().json.items;\nconst llmRaw = $input.first().json;\nconst parsed = typeof llmRaw.message?.content === 'string'\n  ? JSON.parse(llmRaw.message.content)\n  : (llmRaw.results ? llmRaw : (llmRaw.message?.content ?? {}));\nconst results = Array.isArray(parsed.results) ? parsed.results : [];\n\nconst THEME_META = {\n  POST_SERVICE_MEMORY_GAP: {\n    theme_name: 'Post-Service Memory Gap',\n    external_workaround: 'Self-WhatsApp messages, saved UPI screenshots, paper slips, Notes app',\n    root_cause_hypothesis: 'Order history shows generic SKUs without parts/chemicals applied or technician notes.',\n    controllability: 'High — Customer-side HomeLog asset & visit memory card',\n    recommended_target_segment: 'Satisfied 1st-time AC, Appliance & Salon customers (Days 30-90)'\n  },\n  PREVENTIVE_UPKEEP_BLIND_SPOT: {\n    theme_name: 'Preventive Upkeep Blind Spot',\n    external_workaround: 'Waiting until breakdown or manual calendar guesswork',\n    root_cause_hypothesis: 'No post-service maintenance cadence tracking for filters, coils, or descaling.',\n    controllability: 'High — Automated asset-level cadence & seasonal upkeep prompts',\n    recommended_target_segment: 'Households with recurring home assets (AC, RO, Geyser, Chimney)'\n  },\n  CATEGORY_AMNESIA: {\n    theme_name: 'Cross-Category Amnesia',\n    external_workaround: 'Google Maps searches, single-vertical apps, society RWA asks',\n    root_cause_hypothesis: 'Entry-category anchoring prevents UC recall when adjacent home needs arise.',\n    controllability: 'Medium-High — Room-by-room HomeLog checklist linking adjacent verticals',\n    recommended_target_segment: 'Single-category loyalists (Salon-only or Cleaning-only bookers)'\n  },\n  LOCAL_PROVIDER_LOCK_IN: {\n    theme_name: 'Off-Platform Local Provider Lock-In',\n    external_workaround: 'Saving pro phone numbers, direct WhatsApp/cash bookings, MyGate lists',\n    root_cause_hypothesis: 'Customers save pro numbers offline to retain trusted home-setup continuity.',\n    controllability: 'Medium — Persistent home-context log + 1-tap contextual rebook loop',\n    recommended_target_segment: 'Repeat-potential households (Plumbing, Carpentry, Salon, Cleaning)'\n  }\n};\n\nconst classifications = batch.map((item, idx) => {\n  const r = results.find(x => x.index === idx) || results[idx] || {};\n  const label = r.predicted_label || 'OUT_OF_SCOPE_SUPPLY_OR_PRICING';\n  const inScope = label !== 'OUT_OF_SCOPE_SUPPLY_OR_PRICING';\n  return {\n    id: item.id,\n    source: item.source,\n    category: item.category,\n    rating: item.rating,\n    text: item.text,\n    predicted_label: label,\n    in_scope_predicted: inScope,\n    confidence: r.confidence ?? 0.88,\n    rationale: r.rationale || 'Classified via n8n LLM Bias-Mitigation Classifier.',\n    matched_signals: Array.isArray(r.matched_signals) ? r.matched_signals : ['n8n_llm'],\n    filter_stage: inScope ? 'SILENT_CHURN_ISOLATED' : 'NEGATIVITY_BIAS_FILTERED'\n  };\n});\n\nconst inScopeItems = classifications.filter(c => c.in_scope_predicted);\nconst outItems = classifications.filter(c => !c.in_scope_predicted);\nconst counts = {};\nconst sourcesByTheme = {};\nfor (const item of inScopeItems) {\n  counts[item.predicted_label] = (counts[item.predicted_label] || 0) + 1;\n  sourcesByTheme[item.predicted_label] = sourcesByTheme[item.predicted_label] || new Set();\n  sourcesByTheme[item.predicted_label].add(item.source);\n}\n\nconst opportunities = Object.entries(counts)\n  .sort((a, b) => b[1] - a[1])\n  .map(([key, count], rankIdx) => ({\n    rank: rankIdx + 1,\n    theme_key: key,\n    theme_name: THEME_META[key]?.theme_name || key,\n    mention_count: count,\n    share_pct: inScopeItems.length ? Math.round((count / inScopeItems.length) * 1000) / 10 : 0,\n    external_workaround: THEME_META[key]?.external_workaround || '',\n    root_cause_hypothesis: THEME_META[key]?.root_cause_hypothesis || '',\n    controllability: THEME_META[key]?.controllability || '',\n    recommended_target_segment: THEME_META[key]?.recommended_target_segment || '',\n    sample_sources: Array.from(sourcesByTheme[key] || [])\n  }));\n\nreturn [{\n  json: {\n    engine_mode: 'n8n-webhook',\n    generated_at: new Date().toISOString(),\n    summary: {\n      total_items: classifications.length,\n      out_of_scope_filtered: outItems.length,\n      out_of_scope_pct: classifications.length ? Math.round((outItems.length / classifications.length) * 1000) / 10 : 0,\n      in_scope_signals: inScopeItems.length,\n      in_scope_pct: classifications.length ? Math.round((inScopeItems.length / classifications.length) * 1000) / 10 : 0,\n      dominant_theme: opportunities[0]?.theme_name || null\n    },\n    opportunities,\n    classifications\n  }\n}];"
+      },
+      "id": "a1b2c3d4-0005-4000-8000-000000000005",
+      "name": "Aggregate Opportunity Table (Code)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1060, 320]
+    },
+    {
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0006-4000-8000-000000000006",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1340, 320]
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Normalize & Prepare Batch (Code)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form Trigger": {
+      "main": [
+        [
+          {
+            "node": "Normalize & Prepare Batch (Code)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize & Prepare Batch (Code)": {
+      "main": [
+        [
+          {
+            "node": "LLM Bias-Mitigation Classifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LLM Bias-Mitigation Classifier": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Opportunity Table (Code)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Opportunity Table (Code)": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "versionId": "01-homelog-discovery-v1",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [
+    {
+      "name": "HomeLog-by-UC"
+    },
+    {
+      "name": "Discovery-Engine"
+    }
+  ]
+}

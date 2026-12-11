@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-12-11T16:46:36.081Z",
+  "pipeline": "scripts/pull_playstore_and_reddit.mjs",
+  "raw_counts": {
+    "play_store_fetched": 2500,
+    "reddit_fetched": 0,
+    "total_raw_ingested": 2500
+  },
+  "reddit_status_note": "Reddit unauthenticated JSON search returned HTTP 403 from this network; corpus populated from the 2,500 live Google Play Store reviews.",
+  "filtering_funnel": {
+    "short_fluff_1_to_3_words_removed": 378,
+    "negativity_bias_1_2_star_and_ops_removed": 820,
+    "duplicates_and_excluded_terms_removed": 527,
+    "pre_filtered_candidate_pool": 775,
+    "top_corpus_saved": 200
+  },
+  "saved_corpus_breakdown": {
+    "by_source": {
+      "Google Play Store": 200
+    },
+    "by_category": {
+      "Home Cleaning": 43,
+      "AC & Appliance Repair": 54,
+      "General Home Service": 95,
+      "Salon": 6,
+      "Plumbing & Electrical": 2
+    }
+  }
+}
