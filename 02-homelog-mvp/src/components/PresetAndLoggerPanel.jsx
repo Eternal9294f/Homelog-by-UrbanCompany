@@ -130,7 +130,7 @@ export default function PresetAndLoggerPanel({
               Add Completed Visits (1–3 Services)
             </h3>
             <p className="mt-0.5 text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
-              Private to this session — zero UC login, phone numbers, or addresses required.
+              Saved locally in this browser — zero UC login, phone numbers, or addresses required.
             </p>
           </div>
 
@@ -209,7 +209,7 @@ export default function PresetAndLoggerPanel({
                   )}
                 </div>
 
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                   <div>
                     <label
                       htmlFor={`service-select-${entry.id}`}
@@ -240,31 +240,68 @@ export default function PresetAndLoggerPanel({
                     >
                       Completed
                     </label>
-                    <div className="flex gap-2">
+                    <div className="flex gap-1.5">
                       <input
                         id={`elapsed-val-${entry.id}`}
                         type="number"
                         min="0"
                         max="36"
+                        disabled={Boolean(entry.serviceDate)}
                         value={entry.elapsedValue}
                         onChange={(e) =>
                           onUpdateService(entry.id, {
                             elapsedValue: Math.max(0, Number(e.target.value) || 0),
+                            serviceDate: '',
                           })
                         }
-                        className="uc-input w-20 px-3 py-2 text-center font-mono text-sm font-semibold tabular-nums"
+                        className="uc-input w-16 px-2 py-2 text-center font-mono text-sm font-semibold tabular-nums disabled:opacity-50"
                       />
                       <select
                         aria-label={`Elapsed unit for service ${idx + 1}`}
+                        disabled={Boolean(entry.serviceDate)}
                         value={entry.elapsedUnit}
                         onChange={(e) =>
-                          onUpdateService(entry.id, { elapsedUnit: e.target.value })
+                          onUpdateService(entry.id, {
+                            elapsedUnit: e.target.value,
+                            serviceDate: '',
+                          })
                         }
-                        className="uc-input flex-1 px-3 py-2 text-sm font-medium"
+                        className="uc-input flex-1 px-2 py-2 text-xs font-medium disabled:opacity-50"
                       >
                         <option value="weeks">Weeks ago</option>
                         <option value="months">Months ago</option>
                       </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor={`service-date-${entry.id}`}
+                      className="mb-1 block text-xs font-semibold text-[#52525B] dark:text-[#A1A1AA]"
+                    >
+                      Exact Date (Optional)
+                    </label>
+                    <div className="flex gap-1.5">
+                      <input
+                        id={`service-date-${entry.id}`}
+                        type="date"
+                        max={new Date().toISOString().slice(0, 10)}
+                        value={entry.serviceDate || ''}
+                        onChange={(e) =>
+                          onUpdateService(entry.id, { serviceDate: e.target.value })
+                        }
+                        className="uc-input w-full px-2.5 py-2 font-mono text-xs tabular-nums"
+                      />
+                      {entry.serviceDate && (
+                        <button
+                          type="button"
+                          onClick={() => onUpdateService(entry.id, { serviceDate: '' })}
+                          className="rounded-lg border border-[#EBEBED] px-2 text-xs font-semibold text-[#52525B] hover:text-[#0F0F0F] dark:border-[#27272A] dark:text-[#A1A1AA]"
+                          title="Clear exact date"
+                        >
+                          &times;
+                        </button>
+                      )}
                     </div>
                   </div>
                 </div>

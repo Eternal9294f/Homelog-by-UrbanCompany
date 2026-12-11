@@ -18,10 +18,10 @@ function readInitialTheme(): ThemeMode {
 
 function readInitialSnow(): boolean {
   try {
-    const saved = localStorage.getItem('homelog-show-snow');
-    return saved === null ? true : saved === 'true';
+    const saved = localStorage.getItem('uc-discovery-show-snow');
+    return saved === null ? false : saved === 'true';
   } catch {
-    return true;
+    return false;
   }
 }
 
@@ -43,7 +43,7 @@ export function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem('homelog-show-snow', String(showSnow));
+      localStorage.setItem('uc-discovery-show-snow', String(showSnow));
     } catch {
       // ignore storage errors
     }

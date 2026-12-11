@@ -99,6 +99,11 @@ export default function UpkeepRecallLedger({
 
                   <div className="mt-4 space-y-1.5 border-t border-[#EBEBED] pt-4 text-center text-xs leading-relaxed text-[#52525B] dark:border-[#27272A] dark:text-[#A1A1AA]">
                     <p>{item.recalledNote}</p>
+                    {item.hasOutOfScopeRequest && (
+                      <p className="font-semibold text-[#6E42E5]">
+                        Guardrail active: HomeLog skips discount, refund, and auto-booking requests.
+                      </p>
+                    )}
                     <p className="font-semibold text-[#16A34A] dark:text-[#4ADE80]">
                       No service needed right now. We only remind you when a routine check is due.
                     </p>
@@ -173,6 +178,11 @@ export default function UpkeepRecallLedger({
                           Saved note: {item.recalledNote}
                         </p>
                       )}
+                      {item.hasOutOfScopeRequest && (
+                        <p className="font-semibold text-[#6E42E5]">
+                          Guardrail active: HomeLog skips discount, refund, and auto-booking requests.
+                        </p>
+                      )}
                     </div>
 
                     <div className="mt-4 flex items-center justify-center gap-1 text-xs font-bold text-[#6E42E5]">
@@ -233,6 +243,17 @@ export default function UpkeepRecallLedger({
           <div className="mt-4 rounded-xl border border-[#EBEBED] bg-[#F7F7F8] px-4 py-3 text-center text-xs font-semibold text-[#52525B] dark:border-[#27272A] dark:bg-[#17171A] dark:text-[#A1A1AA]">
             {consolidatedCheck.coordinationBenefit}
           </div>
+
+          {consolidatedCheck.adjacentCategories?.length > 0 && (
+            <div className="mt-3 rounded-xl border border-[#EBEBED] bg-[#FFFFFF] px-4 py-3 text-center text-xs text-[#52525B] dark:border-[#27272A] dark:bg-[#0F0F0F] dark:text-[#A1A1AA]">
+              <span className="font-bold text-[#6E42E5]">While planning this visit: </span>
+              UC also handles{' '}
+              <span className="font-semibold text-[#0F0F0F] dark:text-[#FFFFFF]">
+                {consolidatedCheck.adjacentCategories.join(' & ')}
+              </span>{' '}
+              if needed—no need to search local listings separately.
+            </div>
+          )}
         </div>
       </div>
     </section>

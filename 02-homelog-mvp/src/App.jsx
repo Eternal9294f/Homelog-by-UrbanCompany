@@ -40,25 +40,55 @@ function readInitialSnow() {
   }
 }
 
+const LEDGER_STORAGE_KEY = 'homelog-ledger-state-v1';
+
+function readInitialLedgerState(initialPreset) {
+  try {
+    const raw = localStorage.getItem(LEDGER_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.services) && parsed.services.length > 0) {
+        return {
+          activePresetId: parsed.activePresetId ?? null,
+          householdSetup: parsed.householdSetup || initialPreset.householdSetup,
+          cityTier: parsed.cityTier || initialPreset.cityTier,
+          householdTag: parsed.householdTag || initialPreset.householdTag,
+          services: cloneServices(parsed.services),
+        };
+      }
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return {
+    activePresetId: initialPreset.id,
+    householdSetup: initialPreset.householdSetup,
+    cityTier: initialPreset.cityTier,
+    householdTag: initialPreset.householdTag,
+    services: cloneServices(initialPreset.services),
+  };
+}
+
 export default function App() {
   const initialPreset = DEMO_PRESETS[0];
+  const [savedInitial] = useState(() => readInitialLedgerState(initialPreset));
 
   const [theme, setTheme] = useState(readInitialTheme);
   const [showSnow, setShowSnow] = useState(readInitialSnow);
 
-  const [activePresetId, setActivePresetId] = useState(initialPreset.id);
-  const [householdSetup, setHouseholdSetup] = useState(initialPreset.householdSetup);
-  const [cityTier, setCityTier] = useState(initialPreset.cityTier);
-  const [householdTag, setHouseholdTag] = useState(initialPreset.householdTag);
-  const [services, setServices] = useState(() => cloneServices(initialPreset.services));
+  const [activePresetId, setActivePresetId] = useState(savedInitial.activePresetId);
+  const [householdSetup, setHouseholdSetup] = useState(savedInitial.householdSetup);
+  const [cityTier, setCityTier] = useState(savedInitial.cityTier);
+  const [householdTag, setHouseholdTag] = useState(savedInitial.householdTag);
+  const [services, setServices] = useState(savedInitial.services);
 
   const [isRunning, setIsRunning] = useState(false);
   const [latestResult, setLatestResult] = useState(() =>
     evaluateHouseholdDeterministic({
-      householdSetup: initialPreset.householdSetup,
-      cityTier: initialPreset.cityTier,
-      householdTag: initialPreset.householdTag,
-      services: initialPreset.services,
+      householdSetup: savedInitial.householdSetup,
+      cityTier: savedInitial.cityTier,
+      householdTag: savedInitial.householdTag,
+      services: savedInitial.services,
     })
   );
   const [sessionRuns, setSessionRuns] = useState([]);
@@ -120,13 +150,30 @@ export default function App() {
   }
 
   useEffect(() => {
+    try {
+      localStorage.setItem(
+        LEDGER_STORAGE_KEY,
+        JSON.stringify({
+          activePresetId,
+          householdSetup,
+          cityTier,
+          householdTag,
+          services,
+        })
+      );
+    } catch {
+      // ignore storage errors
+    }
+  }, [activePresetId, householdSetup, cityTier, householdTag, services]);
+
+  useEffect(() => {
     if (didAutoInit.current) return;
     didAutoInit.current = true;
     executeAgent({
-      householdSetup: initialPreset.householdSetup,
-      cityTier: initialPreset.cityTier,
-      householdTag: initialPreset.householdTag,
-      services: initialPreset.services,
+      householdSetup: savedInitial.householdSetup,
+      cityTier: savedInitial.cityTier,
+      householdTag: savedInitial.householdTag,
+      services: savedInitial.services,
     });
   }, []);
 

@@ -111,6 +111,10 @@ export default function AgentToolLogDrawer({
                             <span className="rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#16A34A] dark:border-[#16A34A] dark:bg-[#052E16] dark:text-[#4ADE80]">
                               blocked_nudge
                             </span>
+                          ) : exec.status === 'skipped_out_of_scope' ? (
+                            <span className="rounded-full border border-[#6E42E5]/35 bg-[#F7F7F8] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#6E42E5] dark:bg-[#17171A]">
+                              skipped_out_of_scope
+                            </span>
                           ) : exec.status === 'approved_recall' ? (
                             <span className="rounded-full bg-[#F7F7F8] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#6E42E5] dark:bg-[#17171A]">
                               approved_recall

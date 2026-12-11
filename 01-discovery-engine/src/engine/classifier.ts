@@ -14,25 +14,25 @@ interface SignalRule {
 
 const OUT_OF_SCOPE_RULES: SignalRule[] = [
   { pattern: /\binstahelp\b/i, weight: 4, tag: 'instahelp_vertical' },
-  { pattern: /\b(refund|partial refund|money back|refund ticket)\b/i, weight: 4, tag: 'refund_dispute' },
-  { pattern: /\b(discount|coupon|promo code|cashback|voucher)\b/i, weight: 3.5, tag: 'discount_demand' },
+  { pattern: /\b(refund|money back|return my money|no resolution)\b/i, weight: 4, tag: 'refund_dispute' },
+  { pattern: /\b(discount|coupon|promo|cashback|voucher)\b/i, weight: 3.5, tag: 'discount_demand' },
   {
-    pattern: /\b(visiting charge|convenience fee|cancellation penalty|cancellation fee|overcharg|demanded extra|too expensive|pricing transparency|charges are too high|more expensive than local|amount charged)\b/i,
-    weight: 4,
+    pattern: /\b(visiting charge|convenience fee|cancellation|overcharg|extra money|too expensive|pricing|charges are.*high|more expensive|amount charged)\b/i,
+    weight: 3.5,
     tag: 'pricing_complaint',
   },
   {
-    pattern: /\b(arrived \d+ minutes late|late arrival|hours? late|no[- ]show|cancelled \d+ minutes before|didn't show up|no official has visited|not received the services)\b/i,
+    pattern: /\b(late|no[- ]show|cancelled|didn't show|never arrived|not received|not recieved|didn't receive|delay|no gap between)\b/i,
     weight: 4,
     tag: 'supply_lateness_or_noshow',
   },
   {
-    pattern: /\b(free redo|redo|rework|half[- ]used|rushed through|without proper|unreliability|fix supply|could have been a lot better|lower-end service providers|poor quality|service was not good)\b/i,
+    pattern: /\b(redo|rework|rushed|unreliab|poor quality|not good|bad service|damage|broken|dirty|incomplete)\b/i,
     weight: 3.5,
     tag: 'supply_quality_redo',
   },
   {
-    pattern: /\b(worst experience|total waste of money|scam|cheated|rude|unprofessional|chat bot kept looping|customer support|cannot be reached|app hangs|freezes every time|no gap between)\b/i,
+    pattern: /\b(worst|waste of money|scam|cheat|rude|unprofessional|customer support|chat bot|cannot be reached|app hangs|freezes)\b/i,
     weight: 3.5,
     tag: 'support_or_ops_complaint',
   },
@@ -41,89 +41,74 @@ const OUT_OF_SCOPE_RULES: SignalRule[] = [
 const IN_SCOPE_RULES: Record<InScopeLabel, SignalRule[]> = {
   POST_SERVICE_MEMORY_GAP: [
     {
-      pattern: /\b(equipment history|service history|visit notes|past bookings|order screen|app invoice just says|bill summary|spare parts added|what is done and what is not included|clearly mention what is done)\b/i,
+      pattern: /\b(service history|equipment history|visit notes|past booking|order screen|app invoice|bill summary|spare part|what is done|what was done)\b/i,
       weight: 4,
       tag: 'missing_visit_record',
     },
     {
-      pattern: /\b(couldn't recall|couldn't find any|zero record|no record|what exact package|which exact|what chemical|what treatment|what product|what spare)\b/i,
+      pattern: /\b(couldn't recall|forgot what|couldn't find|no record|zero record|exact package|which exact|what chemical|what product|what treatment)\b/i,
       weight: 3.5,
       tag: 'forgotten_service_specs',
     },
     {
-      pattern: /\b(r32 gas|topped up|keratin serum|stylist notes|warranty coverage|warranty servicing|paper slip|threw away|upi screenshots|texting myself on whatsapp|notes app)\b/i,
+      pattern: /\b(warranty|guarantee|paper slip|upi screenshots|texting myself|notes app|recommended.*(product|serum|chemical))\b/i,
       weight: 3,
       tag: 'external_memory_workaround',
     },
     {
-      pattern: /\b(checklist was used|which rooms got|valve size|brand she recommended|how to use and maintain)\b/i,
+      pattern: /\b(checklist was used|how to use and maintain|itemized|what spare)\b/i,
       weight: 3,
       tag: 'missing_itemized_detail',
     },
   ],
   CATEGORY_AMNESIA: [
     {
-      pattern: /\b(only associate uc with|completely forgot they|didn't even cross my mind|honestly thought urban company was just|only realized .* they also)\b/i,
-      weight: 4.5,
+      pattern: /\b(only associate|completely forgot|didn't cross my mind|thought urban company was just|only use uc for|only realized.*also)\b/i,
+      weight: 4,
       tag: 'single_category_anchoring',
     },
     {
-      pattern: /\b(before my friend reminded me|also has home cleaning|also service|do electrical repairs too|for appliance repair|wide range of services)\b/i,
+      pattern: /\b(also offers|also does|also has|also service|other services|wide range of services|didn't know uc)\b/i,
       weight: 3.5,
       tag: 'unaware_adjacent_vertical',
     },
     {
-      pattern: /\b(searched google maps|installed another local service app|asked our society rwa group for a local)\b/i,
+      pattern: /\b(searched google|another local|local app|society.*group|local mechanic|local electrician)\b/i,
       weight: 3,
       tag: 'off_platform_category_search',
-    },
-    {
-      pattern: /\b(just for women's salon|only .* deep cleaning and salon)\b/i,
-      weight: 3,
-      tag: 'narrow_brand_perception',
     },
   ],
   PREVENTIVE_UPKEEP_BLIND_SPOT: [
     {
-      pattern: /\b(never know when|nobody tracks when|upkeep schedule|upkeep of usable service|calendar prompt|appliance log|maintenance|plan their schedule)\b/i,
+      pattern: /\b(never know when|nobody tracks|upkeep|maintenance|calendar prompt|appliance log|every \d+ (?:weeks?|months?)|plan their schedule)\b/i,
       weight: 4,
       tag: 'missing_upkeep_schedule',
     },
     {
-      pattern: /\b(needs changing again|needs a routine clean|pre[- ]season servicing|annual geyser descaling|earthing checks|reminded homeowners|cleaning the filters every|every two weeks|repair and maintenance)\b/i,
+      pattern: /\b(needs changing|routine clean|pre[- ]season|annual|descaling|sediment filter|baffle filter|earthing check|servicing due)\b/i,
       weight: 3.5,
       tag: 'preventive_cadence_gap',
     },
     {
-      pattern: /\b(until the tds jumps|until the suction dies|until the heating coil burns out|until the ac starts throwing warm air|scramble for slots|after just one week facing problem)\b/i,
-      weight: 3.5,
-      tag: 'reactive_breakdown_trigger',
-    },
-    {
-      pattern: /\b(guessing every few months|completely forget until|based on when my last visit)\b/i,
+      pattern: /\b(until .* stops|until .* breaks|until .* burns|until .* dies|until .* jumps|warm air|scramble for slots|only act when|wait until)\b/i,
       weight: 3,
-      tag: 'cadence_guesswork',
+      tag: 'reactive_breakdown_trigger',
     },
   ],
   LOCAL_PROVIDER_LOCK_IN: [
     {
-      pattern: /\b(took his personal number|saved his contact|saved it as|kept her mobile number|personal number)\b/i,
-      weight: 4.5,
+      pattern: /\b(personal number|saved.*contact|saved.*number|kept.*number|mobile number)\b/i,
+      weight: 4,
       tag: 'captured_pro_phone',
     },
     {
-      pattern: /\b(ping him directly|call him straight|call him directly|stick to calling him directly|visits privately|on cash|pay directly to the professional)\b/i,
-      weight: 4,
+      pattern: /\b(ping him|call him|call her|directly on|private|on cash|pay directly|outside the app|off[- ]platform)\b/i,
+      weight: 3.5,
       tag: 'direct_off_platform_rebook',
     },
     {
-      pattern: /\b(mygate whatsapp group|two go-to numbers|originally came via urban company)\b/i,
-      weight: 4,
-      tag: 'apartment_whatsapp_lock_in',
-    },
-    {
-      pattern: /\b(didn't want to gamble with a random new person|rather than hunting through the app|instead of opening the app|instead of rebooking on any platform)\b/i,
-      weight: 3.5,
+      pattern: /\b(stick to calling|rather than.*app|instead of opening|instead of rebooking|regular contact|go-to number)\b/i,
+      weight: 3,
       tag: 'continuity_bypass',
     },
   ],

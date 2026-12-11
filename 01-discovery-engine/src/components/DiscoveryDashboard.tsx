@@ -278,6 +278,18 @@ export function DiscoveryDashboard({ showSnow, theme }: DiscoveryDashboardProps)
             <MessageSquareQuote className="mr-1.5 inline h-3.5 w-3.5 text-ucindigo" />
             {primaryResearch.triangulation_conclusion}
           </p>
+
+          {/* Defensible Target Segment Card */}
+          <div className="mt-3 rounded-xl border border-ucindigo/25 bg-ucindigo/5 px-4 py-3">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-ucindigo">
+              Selected Target Segment
+            </div>
+            <p className="mt-1 text-xs leading-relaxed text-jet/90">
+              Satisfied first-time Tier-1 Metro core-service users (AC &amp; Appliance Repair 35%,
+              Plumbing &amp; Electrical 18%, Home Cleaning 23%) who rate UC 4–5★ yet lapse
+              silently within 90 days due to missing post-visit memory and upkeep cadence.
+            </p>
+          </div>
         </div>
 
         {/* Public Corpus Review Filtering Funnel */}
@@ -567,8 +579,9 @@ export function DiscoveryDashboard({ showSnow, theme }: DiscoveryDashboardProps)
                 No actionable customer-side churn signals detected in this batch.
               </div>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full border-collapse text-left text-xs">
+              <>
+                <div className="hidden overflow-x-auto md:block">
+                  <table className="w-full border-collapse text-left text-xs">
                   <thead>
                     <tr className="border-b border-uchairline bg-surface text-[11px] font-semibold uppercase tracking-wider text-mutedink">
                       <th className="px-4 py-3">Rank</th>
@@ -621,6 +634,30 @@ export function DiscoveryDashboard({ showSnow, theme }: DiscoveryDashboardProps)
                   </tbody>
                 </table>
               </div>
+
+              <div className="divide-y divide-uchairline md:hidden">
+                {result.opportunities.map((row) => (
+                  <div key={row.theme_key} className="space-y-2 p-5 text-xs">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono font-bold text-ucindigo">#{row.rank}</span>
+                      <span className="font-mono font-semibold tabular-nums text-jet">
+                        {row.mention_count} ({row.share_pct}%)
+                      </span>
+                    </div>
+                    <div className="text-sm font-bold text-jet">{row.theme_name}</div>
+                    <p className="text-jet/80">
+                      <span className="font-semibold text-jet">Workaround: </span>
+                      {row.external_workaround}
+                    </p>
+                    <p className="text-jet/80">
+                      <span className="font-semibold text-jet">Root cause: </span>
+                      {row.root_cause_hypothesis}
+                    </p>
+                    <p className="font-semibold text-emeraldmatch">{row.controllability}</p>
+                  </div>
+                ))}
+              </div>
+            </>
             )}
           </section>
 

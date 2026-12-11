@@ -220,7 +220,14 @@ export const DEMO_PRESETS = [
   },
 ];
 
-export function toWeeks(value, unit) {
+export function toWeeks(value, unit, serviceDate) {
+  if (serviceDate) {
+    const parsed = Date.parse(serviceDate);
+    if (!Number.isNaN(parsed)) {
+      const diffDays = Math.max(0, Math.round((Date.now() - parsed) / 86400000));
+      return Math.round(diffDays / 7);
+    }
+  }
   const numeric = Math.max(0, Number(value) || 0);
   if (unit === 'months') {
     return Math.round(numeric * 4.33);
@@ -228,12 +235,33 @@ export function toWeeks(value, unit) {
   return Math.round(numeric);
 }
 
-export function toDays(value, unit) {
+export function toDays(value, unit, serviceDate) {
+  if (serviceDate) {
+    const parsed = Date.parse(serviceDate);
+    if (!Number.isNaN(parsed)) {
+      return Math.max(0, Math.round((Date.now() - parsed) / 86400000));
+    }
+  }
   const numeric = Math.max(0, Number(value) || 0);
   if (unit === 'months') {
     return Math.round(numeric * 30);
   }
   return Math.round(numeric * 7);
+}
+
+function formatWarrantyExpiry(serviceDate, elapsedDays) {
+  const baseMs = serviceDate && !Number.isNaN(Date.parse(serviceDate))
+    ? Date.parse(serviceDate)
+    : Date.now() - elapsedDays * 86400000;
+  const expiryDate = new Date(baseMs + 30 * 86400000);
+  return expiryDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+}
+
+export function detectOutOfScopeNote(notes) {
+  if (!notes) return false;
+  return /\b(discount|coupon|promo|voucher|cashback|auto[- ]?book|book (?:it|a |for me)|message pro|scrape|uc login|password|refund)\b/i.test(
+    notes
+  );
 }
 
 /**
@@ -269,30 +297,37 @@ export function runCheckLifecycleInterval({ serviceName, elapsedWeeks, household
  * Tool 2: read_user_service_log
  * Recalls past service notes & 30-day UC service warranty coverage entered by the user (zero scraping).
  */
-export function runReadUserServiceLog({ serviceName, notes, elapsedValue, elapsedUnit }) {
+export function runReadUserServiceLog({ serviceName, notes, elapsedValue, elapsedUnit, serviceDate }) {
   const cleanNotes = (notes || '').trim();
-  const elapsedDays = toDays(elapsedValue, elapsedUnit);
+  const elapsedDays = toDays(elapsedValue, elapsedUnit, serviceDate);
   const ucWarrantyDaysTotal = 30;
   const ucWarrantyDaysRemaining = Math.max(0, ucWarrantyDaysTotal - elapsedDays);
   const ucWarrantyActive = elapsedDays <= ucWarrantyDaysTotal;
+  const expiryShort = formatWarrantyExpiry(serviceDate, elapsedDays);
 
   const hasWarrantyMention = ucWarrantyActive || /warranty|guarantee|amc|cover/i.test(cleanNotes);
   const hasIssueMention = /tds|hard[- ]?water|scale|slow|noise|drip|odor|smell|weak|dust/i.test(cleanNotes);
+  const confidenceLevel = cleanNotes.length > 0 || Boolean(serviceDate) ? 'high' : 'baseline';
+
+  const loggedAgoText = serviceDate
+    ? `${elapsedDays} days ago (${serviceDate})`
+    : `${elapsedValue} ${elapsedUnit}`;
 
   return {
     tool: 'read_user_service_log',
     serviceName,
-    loggedAgo: `${elapsedValue} ${elapsedUnit}`,
+    loggedAgo: loggedAgoText,
     elapsedDays,
     ucWarrantyActive,
     ucWarrantyDaysRemaining,
     ucWarrantyLabel: ucWarrantyActive
-      ? `Active 30-Day UC Service Warranty (${ucWarrantyDaysRemaining} days left)`
+      ? `Active 30-Day UC Warranty · Until ${expiryShort} (${ucWarrantyDaysRemaining}d left)`
       : '30-Day UC Service Warranty Window Elapsed',
     hasUserNotes: cleanNotes.length > 0,
+    confidenceLevel,
     hasWarrantyMention,
     hasIssueMention,
-    recalledNote: cleanNotes || 'No custom technician or warranty notes recorded.',
+    recalledNote: cleanNotes || 'No custom technician notes recorded (using city-tier seasonal baseline).',
     privacyStatus: 'Customer-owned local log only (zero UC account scraping).',
   };
 }
@@ -353,8 +388,21 @@ export function evaluateHouseholdDeterministic(payload) {
 
   for (const entry of services) {
     if (!SERVICE_CATALOG[entry.serviceName]) continue;
-    const elapsedWeeks = toWeeks(entry.elapsedValue, entry.elapsedUnit);
+    const elapsedWeeks = toWeeks(entry.elapsedValue, entry.elapsedUnit, entry.serviceDate);
     const spec = SERVICE_CATALOG[entry.serviceName];
+    const hasOutOfScopeRequest = detectOutOfScopeNote(entry.notes);
+
+    if (hasOutOfScopeRequest) {
+      blockedNudgeCount += 1;
+      toolExecutions.push({
+        timestamp,
+        tool: 'enforce_anti_nudge_guardrail',
+        target: entry.serviceName,
+        status: 'skipped_out_of_scope',
+        detail:
+          'Skipped promo/booking/account action: HomeLog never applies discounts, scrapes UC accounts, or auto-books pros.',
+      });
+    }
 
     // Execute Tool 1
     const t1 = runCheckLifecycleInterval({
@@ -377,6 +425,7 @@ export function evaluateHouseholdDeterministic(payload) {
       notes: entry.notes,
       elapsedValue: entry.elapsedValue,
       elapsedUnit: entry.elapsedUnit,
+      serviceDate: entry.serviceDate,
     });
     toolExecutions.push({
       timestamp,
@@ -414,7 +463,7 @@ export function evaluateHouseholdDeterministic(payload) {
         id: entry.id || `${spec.id}-${elapsedWeeks}`,
         serviceName: entry.serviceName,
         category: spec.category,
-        loggedAgo: `${entry.elapsedValue} ${entry.elapsedUnit}`,
+        loggedAgo: t2.loggedAgo,
         elapsedWeeks,
         recommendedIntervalWeeks: t1.recommendedIntervalWeeks,
         remainingWeeks: Math.max(1, t1.remainingWeeks),
@@ -422,6 +471,8 @@ export function evaluateHouseholdDeterministic(payload) {
         ucWarrantyActive: t2.ucWarrantyActive,
         ucWarrantyDaysRemaining: t2.ucWarrantyDaysRemaining,
         ucWarrantyLabel: t2.ucWarrantyLabel,
+        confidenceLevel: t2.confidenceLevel,
+        hasOutOfScopeRequest,
         recalledNote: t2.recalledNote,
         hasWarrantyMention: t2.hasWarrantyMention,
         guardrailNote: t3.guardrailDecision,
@@ -437,7 +488,7 @@ export function evaluateHouseholdDeterministic(payload) {
         serviceName: entry.serviceName,
         category: spec.category,
         bundleGroup: spec.bundleGroup,
-        loggedAgo: `${entry.elapsedValue} ${entry.elapsedUnit}`,
+        loggedAgo: t2.loggedAgo,
         elapsedWeeks,
         recommendedIntervalWeeks: t1.recommendedIntervalWeeks,
         remainingWeeks: Math.max(0, t1.remainingWeeks),
@@ -446,6 +497,8 @@ export function evaluateHouseholdDeterministic(payload) {
         preventiveValue: spec.preventiveValue,
         ucWarrantyActive: t2.ucWarrantyActive,
         ucWarrantyLabel: t2.ucWarrantyLabel,
+        confidenceLevel: t2.confidenceLevel,
+        hasOutOfScopeRequest,
         recalledNote: t2.recalledNote,
         hasIssueMention: t2.hasIssueMention,
         checklist: spec.checklist,
@@ -456,8 +509,14 @@ export function evaluateHouseholdDeterministic(payload) {
   // Build Consolidated Household Check
   const consolidatedCheck = buildConsolidatedCheck(upcomingItems, healthyItems, householdSetup, cityTier);
 
-  // Tool accuracy: every logged item correctly invokes all 3 tools in sequence
-  const expectedCalls = services.filter((s) => SERVICE_CATALOG[s.serviceName]).length * 3;
+  // Tool accuracy: every logged item invokes 3 core tools (+1 out-of-scope check when applicable)
+  const expectedCalls = services.reduce(
+    (sum, s) =>
+      SERVICE_CATALOG[s.serviceName]
+        ? sum + 3 + (detectOutOfScopeNote(s.notes) ? 1 : 0)
+        : sum,
+    0
+  );
   const toolSelectionAccuracy = expectedCalls > 0 ? Math.round((toolExecutions.length / expectedCalls) * 100) : 100;
 
   return {
@@ -503,6 +562,12 @@ function buildConsolidatedCheck(upcomingItems, healthyItems, householdSetup, cit
     };
   }
 
+  const loggedNames = new Set([
+    ...upcomingItems.map((i) => i.serviceName),
+    ...healthyItems.map((i) => i.serviceName),
+  ]);
+  const adjacentCategories = SERVICE_NAMES.filter((name) => !loggedNames.has(name)).slice(0, 2);
+
   if (upcomingItems.length >= 2) {
     const serviceList = upcomingItems.map((item) => item.serviceName);
     return {
@@ -515,6 +580,7 @@ function buildConsolidatedCheck(upcomingItems, healthyItems, householdSetup, cit
         windowLabel: item.windowLabel,
         duration: item.checklist.realisticDuration,
       })),
+      adjacentCategories,
       adjacentTip:
         'Schedule both preventive checks in one calm weekend morning slot so water/power checks happen together.',
       coordinationBenefit:
@@ -535,6 +601,7 @@ function buildConsolidatedCheck(upcomingItems, healthyItems, householdSetup, cit
         duration: single.checklist.realisticDuration,
       },
     ],
+    adjacentCategories,
     adjacentTip:
       'Review the 4-point Before You Schedule Checklist first before choosing when to open your preferred service app.',
     coordinationBenefit:

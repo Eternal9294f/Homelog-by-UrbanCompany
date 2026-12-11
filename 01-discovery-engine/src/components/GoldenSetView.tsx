@@ -298,7 +298,7 @@ export function GoldenSetView() {
           </span>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="hidden overflow-x-auto md:block">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
               <tr className="border-b border-uchairline bg-surface text-[11px] font-semibold uppercase tracking-wider text-mutedink">
@@ -367,6 +367,42 @@ export function GoldenSetView() {
               ))}
             </tbody>
           </table>
+        </div>
+
+        {/* Mobile Card View */}
+        <div className="divide-y divide-uchairline md:hidden">
+          {paginatedRows.map(({ item, predictedLabel, match, failureReason, confidence }) => (
+            <div key={item.id} className="space-y-2.5 p-5 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono font-bold text-jet">
+                  #{item.id} · {item.source}
+                </span>
+                {match ? (
+                  <span className="inline-flex items-center gap-1 rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emeraldmatch dark:border-[#16A34A] dark:bg-[#052E16]">
+                    <CheckCircle2 className="h-3 w-3" />
+                    Match
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1 rounded-full border border-alertcoral/30 bg-alertcoral/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-alertcoral">
+                    <XCircle className="h-3 w-3" />
+                    Mismatch
+                  </span>
+                )}
+              </div>
+              <p className="leading-relaxed text-jet/85">{item.text}</p>
+              <div className="flex flex-wrap gap-2 font-mono text-[11px]">
+                <span className="rounded-full border border-uchairline bg-surface px-2 py-0.5 text-jet">
+                  Human: {item.human_label}
+                </span>
+                <span className="rounded-full border border-ucindigo/30 bg-ucindigo/10 px-2 py-0.5 text-ucindigo">
+                  Engine: {predictedLabel} ({Math.round(confidence * 100)}%)
+                </span>
+              </div>
+              {failureReason !== '—' && (
+                <p className="text-[11px] text-alertcoral">{failureReason}</p>
+              )}
+            </div>
+          ))}
         </div>
 
         {/* 5-Item Pagination Bar */}
