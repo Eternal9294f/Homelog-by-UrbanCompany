@@ -59,7 +59,17 @@
       "key_theme": "Done-and-dusted memory gap + Cross-category blind spot",
       "quote": "We treat UC as our Diwali bathroom-cleaning and salon app. When our washing machine drain clogged last month, we asked our apartment WhatsApp group for a local mechanic—and completely forgot what chemical or spare part UC had used in earlier home visits.",
       "workaround": "Society MyGate/WhatsApp group referrals & paper slips"
+    },
+    {
+      "participant_id": "INT-05",
+      "profile": "Apartment resident (AC & Home Cleaning user, anonymized)",
+      "entry_category": "AC Service & Deep Cleaning",
+      "total_uc_bookings": "2+ (AC Service and Flat Deep Cleaning)",
+      "ninety_day_status": "Repeated UC for Flat Deep Cleaning within 2–3 months; used local for quick faucet fix",
+      "key_theme": "Pre-summer upkeep blind spot + major vs. minor task split",
+      "quote": "After AC service, the system ran fine so I didn't pay attention—periodic filter-cleaning tips or pre-summer reminders would help. Over the next 2–3 months I called a local plumber for a quick faucet leak and visited a nearby salon, but booked UC for flat deep cleaning because they bring proper tools.",
+      "workaround": "Calls saved local contacts for quick minor fixes; returns to UC for tool-heavy jobs"
     }
   ],
-  "triangulation_conclusion": "Both the N=17 Tally survey (41% non-repeat + 18% unsure = 59% silent lapse/amnesia) and all 4 Round-2 WhatsApp interviews confirm that satisfied customers do not churn from poor quality—they churn because UC offers a transactional 'done-and-dusted' booking receipt rather than a persistent Post-Service Memory & Upkeep Log."
+  "triangulation_conclusion": "Both the N=17 Tally survey (41% non-repeat + 18% unsure = 59% silent lapse/amnesia) and all 5 Round-2 WhatsApp interviews confirm that satisfied customers do not churn from poor quality—they churn because UC offers a transactional 'done-and-dusted' booking receipt rather than a persistent Post-Service Memory & Upkeep Log."
 }

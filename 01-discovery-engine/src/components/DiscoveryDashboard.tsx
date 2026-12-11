@@ -250,28 +250,33 @@ export function DiscoveryDashboard({ showSnow, theme }: DiscoveryDashboardProps)
           </div>
 
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {primaryResearch.round2_whatsapp_interviews.map((interview) => (
-              <div
-                key={interview.participant_id}
-                className="rounded-xl border border-uchairline bg-surface p-4"
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <span className="font-mono text-[11px] font-semibold leading-snug text-ucindigo">
-                    {interview.participant_id} · {interview.entry_category}
-                  </span>
-                  <span className="shrink-0 rounded border border-uchairline bg-canvas px-1.5 py-0.5 text-[10px] font-medium text-mutedink">
-                    Interview
-                  </span>
+            {primaryResearch.round2_whatsapp_interviews.map((interview, idx, arr) => {
+              const isOddLast = arr.length % 2 === 1 && idx === arr.length - 1;
+              return (
+                <div
+                  key={interview.participant_id}
+                  className={`rounded-xl border border-uchairline bg-surface p-4 ${
+                    isOddLast ? 'sm:col-span-2' : ''
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="font-mono text-[11px] font-semibold leading-snug text-ucindigo">
+                      {interview.participant_id} · {interview.entry_category}
+                    </span>
+                    <span className="shrink-0 rounded border border-uchairline bg-canvas px-1.5 py-0.5 text-[10px] font-medium text-mutedink">
+                      Interview
+                    </span>
+                  </div>
+                  <div className="mt-1.5 text-xs font-bold text-jet">{interview.key_theme}</div>
+                  <p className="mt-1 text-xs leading-relaxed text-mutedink">
+                    &ldquo;{interview.quote}&rdquo;
+                  </p>
+                  <div className="mt-1.5 text-[11px] font-medium text-alertcoral">
+                    Workaround: {interview.workaround}
+                  </div>
                 </div>
-                <div className="mt-1.5 text-xs font-bold text-jet">{interview.key_theme}</div>
-                <p className="mt-1 text-xs leading-relaxed text-mutedink">
-                  &ldquo;{interview.quote}&rdquo;
-                </p>
-                <div className="mt-1.5 text-[11px] font-medium text-alertcoral">
-                  Workaround: {interview.workaround}
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           <p className="mt-4 rounded-xl border border-uchairline bg-surface px-4 py-3 text-xs leading-relaxed text-jet/85">
