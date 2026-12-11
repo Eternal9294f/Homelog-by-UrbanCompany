@@ -63,7 +63,7 @@ export default function DispatchHeader({ theme, onChangeTheme, showSnow, onToggl
         </div>
 
         {/* Centered Urban Company Consumer Lockup */}
-        <div className="mb-8 flex flex-col items-center text-center">
+        <div className="mb-5 flex flex-col items-center text-center">
           <div className="flex items-center justify-center gap-3">
             <svg
               width="38"
@@ -109,20 +109,17 @@ export default function DispatchHeader({ theme, onChangeTheme, showSnow, onToggl
           </div>
 
           <p className="mt-3 text-sm font-medium text-[#52525B] dark:text-[#A1A1AA]">
-            Private home service history, 30-day warranty &amp; upkeep reminders — zero spam.
+            Track past home services, 30-day warranties, and when appliances need care.
           </p>
         </div>
 
-        {/* Understated Year-End Holiday & Winter Home-Readiness Pill */}
-        <div className="w-full rounded-xl border border-[#EBEBED] bg-[#F7F7F8] px-4 py-3 text-center dark:border-[#27272A] dark:bg-[#17171A]">
-          <div className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#EBEBED] bg-[#FFFFFF] px-3 py-1 text-xs font-semibold text-[#0F0F0F] dark:border-[#27272A] dark:bg-[#0F0F0F] dark:text-[#FFFFFF]">
-            <Snowflake className="h-3.5 w-3.5 text-[#6E42E5]" strokeWidth={1.5} />
-            <span>Winter &amp; Holiday Hosting Check</span>
-          </div>
-          <p className="mt-2 text-xs font-medium leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
-            Keep year-end hosting effortless: track geyser heating efficiency, RO water quality for
-            holiday guests, and pre-guest deep cleaning in one quiet place.
-          </p>
+        {/* Compact Winter & Holiday Hosting Strip */}
+        <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-[#EBEBED] bg-[#F7F7F8] px-4 py-2 text-xs font-medium text-[#52525B] dark:border-[#27272A] dark:bg-[#17171A] dark:text-[#A1A1AA]">
+          <Snowflake className="h-3.5 w-3.5 shrink-0 text-[#6E42E5]" strokeWidth={1.5} />
+          <span className="font-semibold text-[#0F0F0F] dark:text-[#FFFFFF]">
+            Winter Hosting Check:
+          </span>
+          <span>Track geyser heating, RO filters, and pre-guest deep cleaning.</span>
         </div>
       </div>
     </header>

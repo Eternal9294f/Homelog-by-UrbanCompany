@@ -47,7 +47,7 @@ export default function PresetAndLoggerPanel({
           Your Home Service History
         </h2>
         <p className="mt-1 text-sm font-medium text-[#52525B] dark:text-[#A1A1AA]">
-          Pick a household example or log a completed visit below.
+          Pick a sample household or log a completed visit below.
         </p>
       </div>
 
@@ -58,8 +58,8 @@ export default function PresetAndLoggerPanel({
           const Icon = idx === 0 ? ShieldCheck : Wrench;
           const consumerSummary =
             idx === 0
-              ? 'Active 30-day UC warranty coverage and healthy interval check.'
-              : 'Preventive AC & RO filter reminders with a single combined visit.';
+              ? '30-day UC warranty active · No service needed yet.'
+              : '5 months since last visit · AC & RO filter check due together.';
 
           return (
             <button
@@ -67,10 +67,10 @@ export default function PresetAndLoggerPanel({
               type="button"
               onClick={() => onSelectPreset(preset)}
               disabled={isRunning}
-              className={`flex h-full flex-col items-center justify-between rounded-xl border p-6 text-center transition-colors ${
+              className={`flex h-full flex-col items-center justify-between rounded-xl p-6 text-center transition-colors ${
                 isSelected
-                  ? 'border-[#6E42E5] bg-[#F7F7F8] ring-2 ring-[#6E42E5] dark:bg-[#17171A]'
-                  : 'border-[#EBEBED] bg-[#FFFFFF] hover:border-[#6E42E5]/50 hover:bg-[#F7F7F8]/60 dark:border-[#27272A] dark:bg-[#0F0F0F] dark:hover:bg-[#17171A]'
+                  ? 'border-2 border-[#6E42E5] bg-[#F7F7F8] dark:bg-[#17171A]'
+                  : 'border border-[#EBEBED] bg-[#FFFFFF] hover:border-[#6E42E5]/50 hover:bg-[#F7F7F8]/60 dark:border-[#27272A] dark:bg-[#0F0F0F] dark:hover:bg-[#17171A]'
               }`}
             >
               <div className="flex flex-col items-center">

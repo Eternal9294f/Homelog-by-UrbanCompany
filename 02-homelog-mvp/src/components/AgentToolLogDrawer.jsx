@@ -32,7 +32,7 @@ export default function AgentToolLogDrawer({
         <div className="flex items-center justify-center gap-2 sm:justify-start">
           <ShieldCheck className="h-4 w-4 shrink-0 text-[#6E42E5]" />
           <h2 id="tool-log-heading" className="text-sm font-bold text-[#0F0F0F] dark:text-[#FFFFFF]">
-            How HomeLog Decided • Guardrail Log
+            How Timing &amp; Warranty Checks Work
           </h2>
         </div>
 

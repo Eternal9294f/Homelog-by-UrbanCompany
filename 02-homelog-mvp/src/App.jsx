@@ -325,8 +325,7 @@ export default function App() {
 
       <footer className="border-t border-[#EBEBED] bg-[#F7F7F8] dark:border-[#27272A] dark:bg-[#17171A]">
         <div className="mx-auto flex max-w-[720px] flex-col items-center gap-1 px-5 py-6 text-center text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
-          <span>Built for peaceful year-end hosting &amp; borderless living.</span>
-          <span>No UC login · No discounts or promo spam · No auto-booking</span>
+          <span>Built for year-end hosting · No UC login, no promos, no auto-booking</span>
         </div>
       </footer>
     </div>

@@ -213,10 +213,11 @@ export function DiscoveryDashboard({ showSnow, theme }: DiscoveryDashboardProps)
         </div>
         <div>
           <div className="text-xs font-bold uppercase tracking-wider text-ucindigo">
-            Seasonal Hosting Pattern · Diwali &amp; Year-End Readiness
+            Winter &amp; Festive Hosting · Category Blind Spot
           </div>
           <p className="mt-1 text-xs leading-relaxed text-jet/85">
-            Festive and year-end hosting spikes (<em>Diwali / Year-End Deep Cleaning &amp; Appliance Readiness</em>) trigger cross-category amnesia: satisfied households forget which UC appliances were serviced months earlier and default to local search instead of rebooking.
+            During Diwali and year-end hosting, households often forget past UC bookings and search
+            locally for urgent appliance or home repairs instead.
           </p>
         </div>
       </section>
@@ -254,13 +255,15 @@ export function DiscoveryDashboard({ showSnow, theme }: DiscoveryDashboardProps)
                 key={interview.participant_id}
                 className="rounded-xl border border-uchairline bg-surface p-4"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] font-semibold text-ucindigo">
+                <div className="flex items-start justify-between gap-2">
+                  <span className="font-mono text-[11px] font-semibold leading-snug text-ucindigo">
                     {interview.participant_id} · {interview.entry_category}
                   </span>
-                  <span className="text-[10px] font-medium text-mutedink">Interview</span>
+                  <span className="shrink-0 rounded border border-uchairline bg-canvas px-1.5 py-0.5 text-[10px] font-medium text-mutedink">
+                    Interview
+                  </span>
                 </div>
-                <div className="mt-1 text-xs font-bold text-jet">{interview.key_theme}</div>
+                <div className="mt-1.5 text-xs font-bold text-jet">{interview.key_theme}</div>
                 <p className="mt-1 text-xs leading-relaxed text-mutedink">
                   &ldquo;{interview.quote}&rdquo;
                 </p>
@@ -277,63 +280,61 @@ export function DiscoveryDashboard({ showSnow, theme }: DiscoveryDashboardProps)
           </p>
         </div>
 
-        {/* Public Corpus Ingestion Funnel */}
-        <div className="flex flex-col justify-between rounded-xl border border-uchairline bg-surface p-6 lg:col-span-5">
-          <div>
-            <div className="flex items-center justify-between gap-2 border-b border-uchairline pb-4">
-              <div className="flex items-center gap-2">
-                <Database className="h-4 w-4 text-ucindigo" />
-                <h2 className="text-base font-bold tracking-tight text-jet">
-                  Bias-Filtering Funnel
-                </h2>
-              </div>
-              <span className="rounded-full border border-uchairline bg-canvas px-2.5 py-0.5 text-[10px] font-semibold text-mutedink">
-                Public Reviews
+        {/* Public Corpus Review Filtering Funnel */}
+        <div className="flex flex-col rounded-xl border border-uchairline bg-surface p-6 lg:col-span-5">
+          <div className="flex items-center justify-between gap-2 border-b border-uchairline pb-4">
+            <div className="flex items-center gap-2">
+              <Database className="h-4 w-4 text-ucindigo" />
+              <h2 className="text-base font-bold tracking-tight text-jet">
+                Review Filtering Funnel
+              </h2>
+            </div>
+            <span className="shrink-0 rounded-full border border-uchairline bg-canvas px-2.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums text-mutedink">
+              2,500 &rarr; 200
+            </span>
+          </div>
+
+          <p className="mt-3 text-xs leading-relaxed text-mutedink">
+            Started with 2,500 public Play Store and forum reviews. Removed short one-liners, 1–2★
+            complaints, and refund or delay tickets to isolate 200 repeat-booking insights.
+          </p>
+
+          <div className="mt-4 space-y-2.5">
+            <div className="flex items-center justify-between rounded-lg border border-uchairline bg-canvas px-3.5 py-2.5">
+              <span className="text-xs font-medium text-jet">1. Public Reviews Collected</span>
+              <span className="font-mono text-sm font-semibold tabular-nums text-jet">
+                {ingestionStats.raw_counts.total_raw_ingested.toLocaleString()}
               </span>
             </div>
 
-            <p className="mt-3 text-xs leading-relaxed text-mutedink">
-              Aggregated from public Google Play Store reviews and community threads, removing
-              low-signal fluff and operational noise.
-            </p>
+            <div className="flex items-center justify-between rounded-lg border border-uchairline bg-canvas px-3.5 py-2.5">
+              <span className="text-xs text-mutedink">2. Short One-Liners Removed</span>
+              <span className="font-mono text-sm font-medium tabular-nums text-mutedink">
+                &minus;{ingestionStats.filtering_funnel.short_fluff_1_to_3_words_removed.toLocaleString()}
+              </span>
+            </div>
 
-            <div className="mt-4 space-y-2.5">
-              <div className="flex items-center justify-between rounded-lg border border-uchairline bg-canvas px-3.5 py-2.5">
-                <span className="text-xs font-medium text-jet">1. Raw Public Reviews</span>
-                <span className="font-mono text-sm font-semibold tabular-nums text-jet">
-                  {ingestionStats.raw_counts.total_raw_ingested.toLocaleString()}
-                </span>
-              </div>
+            <div className="flex items-center justify-between rounded-lg border border-uchairline bg-canvas px-3.5 py-2.5">
+              <span className="text-xs text-alertcoral">
+                3. Ops &amp; Pricing Complaints Excluded
+              </span>
+              <span className="font-mono text-sm font-medium tabular-nums text-alertcoral">
+                &minus;{ingestionStats.filtering_funnel.negativity_bias_1_2_star_and_ops_removed.toLocaleString()}
+              </span>
+            </div>
 
-              <div className="flex items-center justify-between rounded-lg border border-uchairline bg-canvas px-3.5 py-2.5">
-                <span className="text-xs text-mutedink">2. Short Fluff Stripped</span>
-                <span className="font-mono text-sm font-medium tabular-nums text-mutedink">
-                  &minus;{ingestionStats.filtering_funnel.short_fluff_1_to_3_words_removed.toLocaleString()}
-                </span>
-              </div>
+            <div className="flex items-center justify-between rounded-lg border border-uchairline bg-canvas px-3.5 py-2.5">
+              <span className="text-xs text-mutedink">4. Deduplicated Pool</span>
+              <span className="font-mono text-sm font-medium tabular-nums text-jet">
+                {ingestionStats.filtering_funnel.pre_filtered_candidate_pool.toLocaleString()}
+              </span>
+            </div>
 
-              <div className="flex items-center justify-between rounded-lg border border-uchairline bg-canvas px-3.5 py-2.5">
-                <span className="text-xs text-alertcoral">
-                  3. Negativity Bias Removed (1–2★, ops)
-                </span>
-                <span className="font-mono text-sm font-medium tabular-nums text-alertcoral">
-                  &minus;{ingestionStats.filtering_funnel.negativity_bias_1_2_star_and_ops_removed.toLocaleString()}
-                </span>
-              </div>
-
-              <div className="flex items-center justify-between rounded-lg border border-uchairline bg-canvas px-3.5 py-2.5">
-                <span className="text-xs text-mutedink">4. Deduplicated Pool</span>
-                <span className="font-mono text-sm font-medium tabular-nums text-jet">
-                  {ingestionStats.filtering_funnel.pre_filtered_candidate_pool.toLocaleString()}
-                </span>
-              </div>
-
-              <div className="flex items-center justify-between rounded-lg border border-jet bg-jet px-3.5 py-3 text-canvas">
-                <span className="text-xs font-semibold">5. Active Discovery Corpus</span>
-                <span className="font-mono text-sm font-semibold tabular-nums">
-                  {ingestionStats.filtering_funnel.top_corpus_saved} items
-                </span>
-              </div>
+            <div className="flex items-center justify-between rounded-lg border border-jet bg-jet px-3.5 py-3 text-canvas">
+              <span className="text-xs font-semibold">5. Active Discovery Corpus</span>
+              <span className="font-mono text-sm font-semibold tabular-nums">
+                {ingestionStats.filtering_funnel.top_corpus_saved} items
+              </span>
             </div>
           </div>
 
@@ -509,12 +510,12 @@ export function DiscoveryDashboard({ showSnow, theme }: DiscoveryDashboardProps)
             </div>
           </section>
 
-          {/* Bias-Mitigation Detail Strip */}
+          {/* Filtering Detail Strip */}
           <section className="rounded-xl border border-uchairline bg-surface p-6">
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               <div>
                 <div className="text-xs font-bold uppercase tracking-wider text-alertcoral">
-                  Negativity Bias Mitigation
+                  Out-of-Scope Noise Removed
                 </div>
                 <p className="mt-1 text-xs leading-relaxed text-mutedink">
                   {result.bias_mitigation.negativity_bias_note}
@@ -535,7 +536,7 @@ export function DiscoveryDashboard({ showSnow, theme }: DiscoveryDashboardProps)
 
               <div>
                 <div className="text-xs font-bold uppercase tracking-wider text-emeraldmatch">
-                  Silent Churn Isolation
+                  Actionable Repeat Gaps
                 </div>
                 <p className="mt-1 text-xs leading-relaxed text-mutedink">
                   {result.bias_mitigation.silent_churn_note}
@@ -552,8 +553,8 @@ export function DiscoveryDashboard({ showSnow, theme }: DiscoveryDashboardProps)
                   Ranked Customer-Side Opportunity Table
                 </h2>
                 <p className="mt-0.5 text-xs text-mutedink">
-                  Customer-controllable retention levers ranked by actionable mention share (zero
-                  discount or supply levers).
+                  Top reasons customers don&apos;t rebook within 90 days (excluding pricing and
+                  service supply).
                 </p>
               </div>
               <span className="rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-3 py-1 font-mono text-xs font-semibold tabular-nums text-emeraldmatch dark:border-[#16A34A] dark:bg-[#052E16]">

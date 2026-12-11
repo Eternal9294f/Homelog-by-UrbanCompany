@@ -72,8 +72,8 @@ export function Header({
               90-Day Repeat Discovery &amp; Evaluation Studio
             </h1>
             <p className="mt-1 text-sm text-mutedink">
-              Bias-mitigated feedback discovery isolating silent churn levers while excluding
-              pricing, promos, and service supply.
+              Why satisfied UC customers don&apos;t rebook within 90 days. Excludes pricing, promos,
+              and service supply.
             </p>
           </div>
 

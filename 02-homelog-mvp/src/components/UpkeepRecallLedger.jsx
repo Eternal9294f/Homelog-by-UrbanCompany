@@ -100,7 +100,7 @@ export default function UpkeepRecallLedger({
                   <div className="mt-4 space-y-1.5 border-t border-[#EBEBED] pt-4 text-center text-xs leading-relaxed text-[#52525B] dark:border-[#27272A] dark:text-[#A1A1AA]">
                     <p>{item.recalledNote}</p>
                     <p className="font-semibold text-[#16A34A] dark:text-[#4ADE80]">
-                      No reminder needed right now — we will only notify you when your next check approaches.
+                      No service needed right now. We only remind you when a routine check is due.
                     </p>
                   </div>
                 </article>
@@ -136,10 +136,10 @@ export default function UpkeepRecallLedger({
                     key={item.id}
                     type="button"
                     onClick={() => onSelectUpcomingItem(item)}
-                    className={`w-full rounded-xl border p-6 text-left transition-colors ${
+                    className={`w-full rounded-xl p-6 text-left transition-colors ${
                       isSelected
-                        ? 'border-[#6E42E5] bg-[#F7F7F8] ring-2 ring-[#6E42E5] dark:bg-[#17171A]'
-                        : 'border-[#EBEBED] bg-[#F7F7F8]/80 hover:border-[#6E42E5] dark:border-[#27272A] dark:bg-[#17171A]/80'
+                        ? 'border-2 border-[#6E42E5] bg-[#F7F7F8] dark:bg-[#17171A]'
+                        : 'border border-[#EBEBED] bg-[#F7F7F8]/80 hover:border-[#6E42E5] dark:border-[#27272A] dark:bg-[#17171A]/80'
                     }`}
                   >
                     <div className="flex flex-col items-center justify-between gap-2 text-center sm:flex-row sm:text-left">
@@ -160,12 +160,12 @@ export default function UpkeepRecallLedger({
                     <div className="mt-4 space-y-2 border-t border-[#EBEBED] pt-4 text-xs leading-relaxed text-[#52525B] dark:border-[#27272A] dark:text-[#A1A1AA]">
                       <p>
                         <span className="font-bold text-[#0F0F0F] dark:text-[#FFFFFF]">
-                          What happens quietly:{' '}
+                          Why check early:{' '}
                         </span>
                         {item.silentDegradation}
                       </p>
                       <p>
-                        <span className="font-bold text-[#6E42E5]">Why plan ahead: </span>
+                        <span className="font-bold text-[#6E42E5]">What this prevents: </span>
                         {item.preventiveValue}
                       </p>
                       {item.recalledNote && (
