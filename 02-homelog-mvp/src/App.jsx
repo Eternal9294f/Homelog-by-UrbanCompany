@@ -67,10 +67,6 @@ export default function App() {
         ...evaluateHouseholdDeterministic(payload),
         engineMode: 'client-fallback',
       };
-      data.agentSummary =
-        data.upcomingItems.length === 0
-          ? `Evaluated ${data.healthyItems.length} logged service${data.healthyItems.length === 1 ? '' : 's'}. All items remain inside healthy lifecycle windows; ${data.metrics.blockedNudgeCount} premature nudge${data.metrics.blockedNudgeCount === 1 ? ' was' : 's were'} blocked.`
-          : `Evaluated ${data.healthyItems.length + data.upcomingItems.length} logged services: ${data.upcomingItems.length} entering preventive 30–60 day recall window and ${data.healthyItems.length} protected by anti-nudge guardrail.`;
     }
 
     setLatestResult(data);
@@ -243,12 +239,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#FFFFFF] text-[#0F0F0F]">
-      <DispatchHeader
-        isRunning={isRunning}
-        householdTag={latestResult?.householdContext?.householdTag}
-      />
+      <DispatchHeader />
 
-      <main className="mx-auto flex max-w-2xl flex-col items-center gap-6 px-4 py-8 sm:px-6">
+      <main className="mx-auto flex w-full max-w-[640px] flex-col items-center gap-6 px-5 py-10">
         <PresetAndLoggerPanel
           activePresetId={activePresetId}
           householdSetup={householdSetup}
@@ -285,6 +278,13 @@ export default function App() {
           onExportCsv={handleExportCsv}
         />
       </main>
+
+      <footer className="border-t border-[#EBEBED] bg-[#F7F7F8]">
+        <div className="mx-auto flex max-w-[640px] flex-col items-center gap-1 px-5 py-6 text-center text-xs font-medium text-[#0F0F0F]/60">
+          <span>Built for peaceful year-end hosting &amp; borderless living.</span>
+          <span>No UC login · No discounts or promo spam · No auto-booking</span>
+        </div>
+      </footer>
     </div>
   );
 }

@@ -29,17 +29,17 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-alabaster text-slateink">
+    <div className="min-h-screen bg-canvas text-jet">
       <Header activeTab={activeTab} onNavigate={handleNavigate} />
 
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <main className="mx-auto max-w-5xl px-6 py-8">
         {activeTab === 'discovery' ? <DiscoveryDashboard /> : <GoldenSetView />}
       </main>
 
-      <footer className="mt-12 border-t border-hairline bg-ivory">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 font-mono text-[11px] text-slateink/65 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-          <span>HomeLog by UC · 01-discovery-engine · Modern Field Dispatch</span>
-          <span>Scope: Customer-side 90-day retention levers (no pricing, discounts, or supply changes)</span>
+      <footer className="mt-12 border-t border-uchairline bg-surface">
+        <div className="mx-auto flex max-w-5xl flex-col gap-2 px-6 py-5 text-xs font-medium text-mutedink sm:flex-row sm:items-center sm:justify-between">
+          <span>HomeLog by UC · Repeat Discovery &amp; Evaluation Studio</span>
+          <span>Customer-side retention levers only · Zero discounts, zero supply changes</span>
         </div>
       </footer>
     </div>

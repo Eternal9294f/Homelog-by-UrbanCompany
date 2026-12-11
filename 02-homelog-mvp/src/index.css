@@ -9,27 +9,33 @@
     color: #0F0F0F;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
+  }
+
+  .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
 }
 
 .uc-card {
   background-color: #FFFFFF;
-  border: 1px solid #E5E7EB;
+  border: 1px solid #EBEBED;
   border-radius: 14px;
+  box-shadow: none;
 }
 
 .uc-surface {
-  background-color: #F5F5F7;
-  border: 1px solid #E5E7EB;
+  background-color: #F7F7F8;
+  border: 1px solid #EBEBED;
   border-radius: 12px;
+  box-shadow: none;
 }
 
 .uc-input {
   background-color: #FFFFFF;
-  border: 1px solid #E5E7EB;
+  border: 1px solid #EBEBED;
   border-radius: 10px;
   color: #0F0F0F;
+  box-shadow: none;
 }
 
 .uc-input:focus {

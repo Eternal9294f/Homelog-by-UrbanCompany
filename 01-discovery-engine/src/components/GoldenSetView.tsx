@@ -48,7 +48,7 @@ export function GoldenSetView() {
       try {
         if (mode === 'n8n' && !webhookUrl.trim()) {
           setErrorMsg(
-            'Enter a live N8N_WEBHOOK_URL below or switch to the Built-in Classifier (/api/analyze).'
+            'Enter a live n8n Webhook URL below or switch to the Built-in Classifier.'
           );
           setIsRunning(false);
           return;
@@ -110,7 +110,7 @@ export function GoldenSetView() {
 
     const headerLines = [
       `### UC Repeat Discovery Engine — Golden Set Evaluation (${exactMatches} / ${totalCount} = ${agreementPct}%)`,
-      `- **Engine Mode:** ${analysis?.engine_mode ?? 'deterministic-fallback'} (${analysis?.transport ?? 'api'})`,
+      `- **Engine Mode:** ${analysis?.engine_mode ?? 'deterministic-fallback'}`,
       `- **Scope Gate Accuracy (In-Scope vs. Out-of-Scope):** ${scopeMatches} / ${totalCount} (${Math.round((scopeMatches / totalCount) * 100)}%)`,
       '',
       '| Item # & Snippet | Source | Human Ground Truth | Engine Prediction | Match (Yes/No) | Failure Reason |',
@@ -141,21 +141,17 @@ export function GoldenSetView() {
     <div className="space-y-6">
       {/* Top Evaluator Summary & Controls */}
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <div className="rounded border border-hairline bg-ivory p-5 lg:col-span-8">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3">
-            <div>
-              <h2 className="font-serif text-2xl font-medium text-slateink">
-                Golden Set Audit (20 Ground-Truth Items)
-              </h2>
-              <p className="mt-0.5 text-xs text-slateink/75">
-                Evaluates <code className="font-mono text-[11px]">shared-research/golden_set_20.json</code>{' '}
-                across Play Store, App Store, Reddit, YouTube, and Trustpilot through the exact
-                same classifier used in <code className="font-mono text-[11px]">POST /api/analyze</code>.
-              </p>
-            </div>
+        <div className="rounded-xl border border-uchairline bg-canvas p-6 lg:col-span-8">
+          <div className="border-b border-uchairline pb-4">
+            <h2 className="text-lg font-bold tracking-tight text-jet">
+              Golden Set Audit (20 Ground-Truth Items)
+            </h2>
+            <p className="mt-1 text-xs text-mutedink">
+              Benchmarks 20 labeled customer feedback items across Play Store, App Store, Reddit,
+              YouTube, and Trustpilot through the discovery classifier.
+            </p>
           </div>
 
-          {/* Target Backend Toggle */}
           <div className="mt-4 flex flex-col gap-3">
             <div className="flex flex-wrap items-center gap-2">
               <button
@@ -164,46 +160,46 @@ export function GoldenSetView() {
                   setBackendMode('builtin');
                   void runGoldenEvaluation('builtin', '');
                 }}
-                className={`rounded border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                className={`rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
                   backendMode === 'builtin'
-                    ? 'border-glacier bg-glacier text-ivory'
-                    : 'border-hairline bg-alabaster text-slateink hover:bg-limestone'
+                    ? 'border-ucindigo bg-ucindigo text-canvas'
+                    : 'border-uchairline bg-surface text-jet hover:bg-canvas'
                 }`}
               >
-                Built-in Classifier (/api/analyze)
+                Built-in Classifier
               </button>
 
               <button
                 type="button"
                 onClick={() => setBackendMode('n8n')}
-                className={`inline-flex items-center gap-1.5 rounded border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
                   backendMode === 'n8n'
-                    ? 'border-glacier bg-glacier text-ivory'
-                    : 'border-hairline bg-alabaster text-slateink hover:bg-limestone'
+                    ? 'border-ucindigo bg-ucindigo text-canvas'
+                    : 'border-uchairline bg-surface text-jet hover:bg-canvas'
                 }`}
               >
                 <Webhook className="h-3.5 w-3.5" />
-                Live n8n Webhook (N8N_WEBHOOK_URL)
+                Webhook Mode
               </button>
             </div>
 
             {backendMode === 'n8n' && (
-              <div className="flex flex-col gap-2 rounded border border-hairline bg-alabaster p-3 sm:flex-row sm:items-center">
+              <div className="flex flex-col gap-2 rounded-xl border border-uchairline bg-surface p-3 sm:flex-row sm:items-center">
                 <input
                   type="url"
                   value={n8nUrl}
                   onChange={(e) => setN8nUrl(e.target.value)}
                   placeholder="https://your-n8n-instance.app.n8n.cloud/webhook/homelog-discovery-analyze"
-                  className="flex-1 rounded border border-hairline bg-ivory px-3 py-1.5 font-mono text-xs text-slateink placeholder:text-slateink/40 focus:border-glacier focus:outline-none"
+                  className="flex-1 rounded-lg border border-uchairline bg-canvas px-3 py-2 font-mono text-xs text-jet placeholder:text-mutedink/50 focus:border-ucindigo focus:outline-none"
                 />
                 <button
                   type="button"
                   disabled={isRunning}
                   onClick={() => void runGoldenEvaluation('n8n', n8nUrl)}
-                  className="inline-flex items-center justify-center gap-1.5 rounded bg-glacier px-3.5 py-1.5 text-xs font-semibold text-ivory hover:opacity-95 disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full bg-jet px-4 py-2 text-xs font-semibold text-canvas hover:opacity-90 disabled:opacity-60"
                 >
                   <Play className="h-3.5 w-3.5" />
-                  <span>Evaluate n8n</span>
+                  <span>Evaluate</span>
                 </button>
               </div>
             )}
@@ -213,7 +209,7 @@ export function GoldenSetView() {
                 type="button"
                 disabled={isRunning}
                 onClick={() => void runGoldenEvaluation(backendMode, n8nUrl)}
-                className="inline-flex items-center gap-2 rounded bg-glacier px-4 py-2 text-xs font-semibold text-ivory hover:opacity-95 disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-full bg-jet px-5 py-2.5 text-xs font-semibold text-canvas hover:opacity-90 disabled:opacity-60"
               >
                 <Play className="h-3.5 w-3.5" />
                 <span>{isRunning ? 'Evaluating 20 Items...' : 'Re-run Golden Set Audit'}</span>
@@ -223,12 +219,12 @@ export function GoldenSetView() {
                 type="button"
                 disabled={auditRows.length === 0}
                 onClick={handleCopyMarkdown}
-                className="inline-flex items-center gap-2 rounded border border-hairline bg-alabaster px-4 py-2 text-xs font-semibold text-slateink hover:bg-limestone disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-full bg-jet px-5 py-2.5 text-xs font-semibold text-canvas hover:opacity-90 disabled:opacity-50"
               >
                 {copied ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-glacier" />
-                    <span className="text-glacier">Copied Markdown Table!</span>
+                    <Check className="h-3.5 w-3.5 text-[#BBF7D0]" />
+                    <span>Copied Markdown Table</span>
                   </>
                 ) : (
                   <>
@@ -237,16 +233,10 @@ export function GoldenSetView() {
                   </>
                 )}
               </button>
-
-              {analysis && (
-                <span className="rounded border border-hairline bg-alabaster px-2.5 py-1 font-mono text-[11px] text-slateink/75">
-                  Engine: {analysis.engine_mode}
-                </span>
-              )}
             </div>
 
             {errorMsg && (
-              <div className="rounded border border-terracotta bg-terracotta/10 px-3 py-2 text-xs text-terracotta">
+              <div className="rounded-lg border border-alertcoral bg-alertcoral/10 px-3.5 py-2.5 text-xs text-alertcoral">
                 {errorMsg}
               </div>
             )}
@@ -254,30 +244,30 @@ export function GoldenSetView() {
         </div>
 
         {/* Agreement Score Card */}
-        <div className="flex flex-col justify-between rounded border border-glacier bg-glacier p-5 text-ivory lg:col-span-4">
+        <div className="flex flex-col justify-between rounded-xl border border-jet bg-jet p-6 text-canvas lg:col-span-4">
           <div>
-            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-ivory/75">
-              Exact Label Agreement Score
+            <div className="text-xs font-semibold uppercase tracking-wider text-canvas/70">
+              Exact Label Agreement
             </div>
-            <div className="mt-2 font-mono text-4xl font-semibold tabular-nums">
+            <div className="mt-2 font-mono text-3xl font-semibold tabular-nums">
               {exactMatches} / {totalCount} = {agreementPct}%
             </div>
-            <p className="mt-2 text-xs leading-relaxed text-ivory/85">
-              Measures exact 5-class agreement between human APM ground-truth labels and the
-              engine prediction across all 20 benchmark items.
+            <p className="mt-2 text-xs leading-relaxed text-canvas/80">
+              Exact 5-class agreement between human ground-truth labels and classifier output across
+              all 20 benchmark items.
             </p>
           </div>
 
-          <div className="mt-4 grid grid-cols-2 gap-2 border-t border-ivory/20 pt-3 font-mono text-xs">
+          <div className="mt-4 grid grid-cols-2 gap-2 border-t border-canvas/15 pt-3 font-mono text-xs tabular-nums">
             <div>
-              <div className="text-[10px] uppercase text-ivory/70">Scope Gate Match</div>
-              <div className="mt-0.5 text-base font-semibold tabular-nums">
+              <div className="text-[10px] uppercase text-canvas/65">Scope Gate</div>
+              <div className="mt-0.5 text-base font-semibold text-emeraldmatch">
                 {scopeMatches} / {totalCount}
               </div>
             </div>
             <div>
-              <div className="text-[10px] uppercase text-ivory/70">Mismatches</div>
-              <div className="mt-0.5 text-base font-semibold tabular-nums">
+              <div className="text-[10px] uppercase text-canvas/65">Mismatches</div>
+              <div className="mt-0.5 text-base font-semibold">
                 {totalCount - exactMatches}
               </div>
             </div>
@@ -286,79 +276,79 @@ export function GoldenSetView() {
       </section>
 
       {/* Side-by-Side Audit Table */}
-      <section className="rounded border border-hairline bg-ivory">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline px-5 py-4">
-          <h3 className="font-serif text-xl font-medium text-slateink">
-            Side-by-Side AI Evidence Log Audit Table
+      <section className="rounded-xl border border-uchairline bg-canvas">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-uchairline p-6">
+          <h3 className="text-base font-bold tracking-tight text-jet">
+            Human vs. Engine Benchmark Table
           </h3>
-          <span className="font-mono text-[11px] text-slateink/70">
-            Ready to paste into public Google Doc Evidence Log
+          <span className="font-mono text-[11px] text-mutedink tabular-nums">
+            {totalCount} ground-truth items
           </span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-hairline bg-limestone/60 font-mono text-[11px] uppercase tracking-wider text-slateink/75">
+              <tr className="border-b border-uchairline bg-surface text-[11px] font-semibold uppercase tracking-wider text-mutedink">
                 <th className="px-4 py-3">Item # &amp; Snippet</th>
                 <th className="px-4 py-3">Source</th>
                 <th className="px-4 py-3">Human Ground Truth</th>
                 <th className="px-4 py-3">Engine Prediction</th>
-                <th className="px-4 py-3">Match (Yes/No)</th>
+                <th className="px-4 py-3">Match</th>
                 <th className="px-4 py-3">Failure Reason</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-hairline">
+            <tbody className="divide-y divide-uchairline">
               {auditRows.map(({ item, predictedLabel, match, failureReason, confidence }) => (
-                <tr key={item.id} className="align-top hover:bg-alabaster/70">
-                  <td className="max-w-md px-4 py-3.5">
+                <tr key={item.id} className="align-top hover:bg-surface/60">
+                  <td className="max-w-md px-4 py-4">
                     <div className="mb-1 flex items-center gap-2 font-mono text-[11px]">
-                      <span className="font-semibold text-slateink">#{item.id}</span>
-                      <span className="rounded border border-hairline bg-alabaster px-1.5 py-0.5 text-slateink/70">
+                      <span className="font-semibold text-jet">#{item.id}</span>
+                      <span className="rounded-full border border-uchairline bg-surface px-2 py-0.5 text-mutedink">
                         {item.category}
                       </span>
                       {item.rating !== null && (
-                        <span className="text-slateink/60">{item.rating}★</span>
+                        <span className="tabular-nums text-mutedink">{item.rating}★</span>
                       )}
                     </div>
-                    <p className="leading-relaxed text-slateink/85">{item.text}</p>
+                    <p className="leading-relaxed text-jet/85">{item.text}</p>
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3.5 font-mono text-[11px] text-slateink/80">
+                  <td className="whitespace-nowrap px-4 py-4 font-mono text-[11px] text-mutedink">
                     {item.source}
                   </td>
-                  <td className="px-4 py-3.5">
-                    <span className="inline-block rounded border border-hairline bg-alabaster px-2 py-0.5 font-mono text-[11px] font-medium text-slateink">
+                  <td className="px-4 py-4">
+                    <span className="inline-block rounded-full border border-uchairline bg-surface px-2.5 py-0.5 font-mono text-[11px] font-medium text-jet">
                       {item.human_label}
                     </span>
                   </td>
-                  <td className="px-4 py-3.5">
+                  <td className="px-4 py-4">
                     <span
-                      className={`inline-block rounded border px-2 py-0.5 font-mono text-[11px] font-medium ${
+                      className={`inline-block rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium ${
                         predictedLabel === 'OUT_OF_SCOPE_SUPPLY_OR_PRICING'
-                          ? 'border-terracotta/40 bg-terracotta/10 text-terracotta'
-                          : 'border-glacier/40 bg-glacier/10 text-glacier'
+                          ? 'border-alertcoral/35 bg-alertcoral/10 text-alertcoral'
+                          : 'border-ucindigo/30 bg-ucindigo/10 text-ucindigo'
                       }`}
                     >
                       {predictedLabel}
                     </span>
-                    <div className="mt-1 font-mono text-[10px] text-slateink/55">
-                      conf: {Math.round(confidence * 100)}%
+                    <div className="mt-1 font-mono text-[10px] tabular-nums text-mutedink">
+                      {Math.round(confidence * 100)}%
                     </div>
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3.5 font-mono text-xs font-semibold">
+                  <td className="whitespace-nowrap px-4 py-4 font-mono text-xs font-semibold">
                     {match ? (
-                      <span className="inline-flex items-center gap-1 text-glacier">
-                        <CheckCircle2 className="h-4 w-4" />
+                      <span className="inline-flex items-center gap-1 rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-2.5 py-0.5 text-emeraldmatch">
+                        <CheckCircle2 className="h-3.5 w-3.5" />
                         Yes
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 text-terracotta">
-                        <XCircle className="h-4 w-4" />
+                      <span className="inline-flex items-center gap-1 rounded-full border border-alertcoral/30 bg-alertcoral/10 px-2.5 py-0.5 text-alertcoral">
+                        <XCircle className="h-3.5 w-3.5" />
                         No
                       </span>
                     )}
                   </td>
-                  <td className="max-w-xs px-4 py-3.5 leading-relaxed text-slateink/75">
+                  <td className="max-w-xs px-4 py-4 leading-relaxed text-mutedink">
                     {failureReason}
                   </td>
                 </tr>

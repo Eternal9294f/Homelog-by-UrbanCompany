@@ -34,24 +34,24 @@ export default function PresetAndLoggerPanel({
 
   return (
     <section aria-labelledby="step-1-heading" className="uc-card w-full p-6">
-      {/* Centered Section Title */}
       <div className="text-center">
-        <span className="inline-block rounded-full bg-[#F5F5F7] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#6E42E5]">
-          Step 1 • Quick Scenarios
-        </span>
-        <h2 id="step-1-heading" className="mt-2 text-xl font-extrabold tracking-tight text-[#0F0F0F]">
-          Choose a Household Scenario or Log a Past Service
+        <h2 id="step-1-heading" className="text-lg font-extrabold tracking-tight text-[#0F0F0F]">
+          Your Home Service History
         </h2>
-        <p className="mt-1 text-sm font-medium text-[#0F0F0F]/70">
-          Tap a preset to run the ledger check instantly, or log your own visits below.
+        <p className="mt-1 text-sm font-medium text-[#0F0F0F]/65">
+          Pick a household example or log a completed visit below.
         </p>
       </div>
 
-      {/* Symmetrical 2-Column Equal-Height Preset Grid */}
+      {/* Balanced 2-Column Equal-Height Preset Grid */}
       <div className="mt-5 grid w-full grid-cols-1 gap-4 sm:grid-cols-2">
         {DEMO_PRESETS.map((preset, idx) => {
           const isSelected = activePresetId === preset.id;
           const Icon = idx === 0 ? ShieldCheck : Wrench;
+          const consumerSummary =
+            idx === 0
+              ? 'Active 30-day UC warranty coverage and healthy interval check.'
+              : 'Preventive AC & RO filter reminders with a single combined visit.';
 
           return (
             <button
@@ -59,10 +59,10 @@ export default function PresetAndLoggerPanel({
               type="button"
               onClick={() => onSelectPreset(preset)}
               disabled={isRunning}
-              className={`flex h-full flex-col items-center justify-between rounded-xl p-5 text-center transition-colors ${
+              className={`flex h-full flex-col items-center justify-between rounded-xl border p-6 text-center transition-colors ${
                 isSelected
-                  ? 'border-2 border-[#6E42E5] bg-[#F5F5F7]'
-                  : 'border border-[#E5E7EB] bg-[#FFFFFF] hover:border-[#6E42E5]/60 hover:bg-[#F5F5F7]/60'
+                  ? 'border-[#6E42E5] bg-[#F7F7F8] ring-2 ring-[#6E42E5]'
+                  : 'border-[#EBEBED] bg-[#FFFFFF] hover:border-[#6E42E5]/50 hover:bg-[#F7F7F8]/60'
               }`}
             >
               <div className="flex flex-col items-center">
@@ -70,40 +70,40 @@ export default function PresetAndLoggerPanel({
                   className={`flex h-10 w-10 items-center justify-center rounded-xl ${
                     isSelected
                       ? 'bg-[#6E42E5] text-[#FFFFFF]'
-                      : 'border border-[#E5E7EB] bg-[#F5F5F7] text-[#6E42E5]'
+                      : 'border border-[#EBEBED] bg-[#F7F7F8] text-[#6E42E5]'
                   }`}
                 >
                   <Icon className="h-5 w-5" />
                 </div>
 
-                <span className="mt-3 text-xs font-bold uppercase tracking-wider text-[#6E42E5]">
-                  {preset.label} • {preset.householdSetup}
+                <span className="mt-3 text-xs font-bold text-[#6E42E5]">
+                  {preset.householdSetup} • {preset.cityTier}
                 </span>
 
-                <div className="mt-1.5 text-sm font-bold leading-snug text-[#0F0F0F]">
+                <div className="mt-1 text-sm font-bold leading-snug text-[#0F0F0F]">
                   {preset.title}
                 </div>
 
-                <p className="mt-1.5 text-xs font-medium leading-relaxed text-[#0F0F0F]/70">
-                  {preset.subtitle}
+                <p className="mt-1.5 text-xs font-medium leading-relaxed text-[#0F0F0F]/65">
+                  {consumerSummary}
                 </p>
               </div>
 
-              <div className="mt-4 w-full border-t border-[#E5E7EB] pt-3 text-xs font-bold text-[#6E42E5]">
-                {isSelected ? 'Selected Scenario' : 'Run This Scenario'}
+              <div className="mt-4 w-full border-t border-[#EBEBED] pt-3 text-xs font-bold text-[#6E42E5]">
+                {isSelected ? 'Selected' : 'View Ledger'}
               </div>
             </button>
           );
         })}
       </div>
 
-      {/* Centered Full-Width Toggle Button in #0F0F0F Jet Black */}
-      <div className="mt-5 w-full">
+      {/* Centered Pill-Shaped Toggle Button */}
+      <div className="mt-6 flex w-full justify-center">
         <button
           type="button"
           onClick={() => setIsLoggerOpen((prev) => !prev)}
           aria-expanded={isLoggerOpen}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0F0F0F] px-5 py-3.5 text-sm font-bold text-[#FFFFFF] transition-opacity hover:opacity-90"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0F0F0F] px-6 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
         >
           <span>+ Log a Past Household Service</span>
           {isLoggerOpen ? (
@@ -116,20 +116,20 @@ export default function PresetAndLoggerPanel({
 
       {/* Collapsible Manual Service Logger */}
       {isLoggerOpen && (
-        <div className="uc-surface mt-4 w-full p-5">
+        <div className="uc-surface mt-5 w-full p-6">
           <div className="text-center">
             <h3 className="text-base font-bold text-[#0F0F0F]">
-              Manual Service Logger (1–3 Services)
+              Add Completed Visits (1–3 Services)
             </h3>
-            <p className="mt-0.5 text-xs font-medium text-[#0F0F0F]/65">
-              Zero logins or personal details required — never enter phone numbers or addresses.
+            <p className="mt-0.5 text-xs font-medium text-[#0F0F0F]/60">
+              Private to this session — zero UC login, phone numbers, or addresses required.
             </p>
           </div>
 
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label className="mb-1.5 block text-center text-xs font-bold text-[#0F0F0F]">
-                Household Setup
+                Household Size
               </label>
               <div className="grid grid-cols-3 gap-1.5">
                 {HOUSEHOLD_SETUPS.map((setup) => {
@@ -142,7 +142,7 @@ export default function PresetAndLoggerPanel({
                       className={`rounded-lg border px-2 py-2 text-center text-[11px] font-semibold transition-colors ${
                         active
                           ? 'border-[#0F0F0F] bg-[#0F0F0F] text-[#FFFFFF]'
-                          : 'border-[#E5E7EB] bg-[#FFFFFF] text-[#0F0F0F] hover:bg-[#F5F5F7]'
+                          : 'border-[#EBEBED] bg-[#FFFFFF] text-[#0F0F0F] hover:bg-[#F7F7F8]'
                       }`}
                     >
                       {setup}
@@ -167,7 +167,7 @@ export default function PresetAndLoggerPanel({
                       className={`rounded-lg border px-3 py-2 text-center text-xs font-semibold transition-colors ${
                         active
                           ? 'border-[#0F0F0F] bg-[#0F0F0F] text-[#FFFFFF]'
-                          : 'border-[#E5E7EB] bg-[#FFFFFF] text-[#0F0F0F] hover:bg-[#F5F5F7]'
+                          : 'border-[#EBEBED] bg-[#FFFFFF] text-[#0F0F0F] hover:bg-[#F7F7F8]'
                       }`}
                     >
                       {tier}
@@ -182,10 +182,10 @@ export default function PresetAndLoggerPanel({
             {services.map((entry, idx) => (
               <div
                 key={entry.id}
-                className="rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] p-4"
+                className="rounded-xl border border-[#EBEBED] bg-[#FFFFFF] p-4"
               >
                 <div className="mb-2 flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#6E42E5]">
+                  <span className="font-mono text-xs font-semibold tabular-nums text-[#6E42E5]">
                     Service #{idx + 1}
                   </span>
                   {services.length > 1 && (
@@ -193,7 +193,7 @@ export default function PresetAndLoggerPanel({
                       type="button"
                       onClick={() => onRemoveService(entry.id)}
                       aria-label={`Remove service ${idx + 1}`}
-                      className="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] bg-[#F5F5F7] px-2 py-1 text-[11px] font-semibold text-[#0F0F0F]/75 hover:text-[#0F0F0F]"
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#EBEBED] bg-[#F7F7F8] px-2 py-1 text-[11px] font-semibold text-[#0F0F0F]/75 hover:text-[#0F0F0F]"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                       Remove
@@ -207,7 +207,7 @@ export default function PresetAndLoggerPanel({
                       htmlFor={`service-select-${entry.id}`}
                       className="mb-1 block text-xs font-semibold text-[#0F0F0F]/80"
                     >
-                      Service Category
+                      Service
                     </label>
                     <select
                       id={`service-select-${entry.id}`}
@@ -230,7 +230,7 @@ export default function PresetAndLoggerPanel({
                       htmlFor={`elapsed-val-${entry.id}`}
                       className="mb-1 block text-xs font-semibold text-[#0F0F0F]/80"
                     >
-                      Time Since Last Service
+                      Completed
                     </label>
                     <div className="flex gap-2">
                       <input
@@ -244,7 +244,7 @@ export default function PresetAndLoggerPanel({
                             elapsedValue: Math.max(0, Number(e.target.value) || 0),
                           })
                         }
-                        className="uc-input w-20 px-3 py-2 text-center text-sm font-bold"
+                        className="uc-input w-20 px-3 py-2 text-center font-mono text-sm font-semibold tabular-nums"
                       />
                       <select
                         aria-label={`Elapsed unit for service ${idx + 1}`}
@@ -266,7 +266,7 @@ export default function PresetAndLoggerPanel({
                     htmlFor={`notes-${entry.id}`}
                     className="mb-1 block text-xs font-semibold text-[#0F0F0F]/80"
                   >
-                    Optional Warranty or Technician Notes
+                    Visit Notes (Optional)
                   </label>
                   <input
                     id={`notes-${entry.id}`}
@@ -288,14 +288,14 @@ export default function PresetAndLoggerPanel({
               <button
                 type="button"
                 onClick={onAddService}
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] px-4 py-2.5 text-xs font-bold text-[#6E42E5] hover:border-[#6E42E5]"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#EBEBED] bg-[#FFFFFF] px-4 py-2 text-xs font-bold text-[#6E42E5] hover:border-[#6E42E5]"
               >
                 <Plus className="h-4 w-4" />
                 Add Another Service ({services.length}/3)
               </button>
             ) : (
-              <span className="text-center text-xs font-medium text-[#0F0F0F]/65">
-                Maximum 3 services logged
+              <span className="text-center text-xs font-medium text-[#0F0F0F]/60">
+                Up to 3 services per check
               </span>
             )}
 
@@ -304,7 +304,7 @@ export default function PresetAndLoggerPanel({
                 type="button"
                 onClick={onResetManual}
                 disabled={isRunning}
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] px-4 py-2.5 text-xs font-bold text-[#0F0F0F] hover:bg-[#F5F5F7]"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#EBEBED] bg-[#FFFFFF] px-4 py-2 text-xs font-bold text-[#0F0F0F] hover:bg-[#F7F7F8]"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Reset
@@ -313,9 +313,9 @@ export default function PresetAndLoggerPanel({
                 type="button"
                 onClick={onRunAgent}
                 disabled={isRunning || services.length === 0}
-                className="inline-flex items-center justify-center rounded-xl bg-[#0F0F0F] px-5 py-2.5 text-xs font-bold text-[#FFFFFF] hover:opacity-90 disabled:opacity-60"
+                className="inline-flex items-center justify-center rounded-full bg-[#0F0F0F] px-5 py-2 text-xs font-semibold text-[#FFFFFF] hover:opacity-90 disabled:opacity-60"
               >
-                {isRunning ? 'Evaluating…' : 'Update My Ledger'}
+                {isRunning ? 'Updating…' : 'Update My Ledger'}
               </button>
             </div>
           </div>

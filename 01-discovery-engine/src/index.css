@@ -4,13 +4,9 @@
 
 @layer base {
   html {
-    background-color: #F6F4EF;
-    color: #182026;
+    background-color: #FFFFFF;
+    color: #0F0F0F;
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  }
-
-  h1, h2, h3, .font-editorial {
-    font-family: 'Newsreader', Georgia, serif;
   }
 
   .tabular-nums {

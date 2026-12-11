@@ -5,16 +5,24 @@ export default {
     extend: {
       colors: {
         ucWhite: '#FFFFFF',
-        ucGray: '#F5F5F7',
-        ucBorder: '#E5E7EB',
+        ucSoft: '#F7F7F8',
+        ucBorder: '#EBEBED',
         ucBlack: '#0F0F0F',
         ucIndigo: '#6E42E5',
         ucEmerald: '#16A34A',
         ucMint: '#ECFDF5',
-        ucMintBorder: '#A7F3D0',
+        ucMintBorder: '#BBF7D0',
       },
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+      },
+      boxShadow: {
+        none: 'none',
+        sm: 'none',
+        DEFAULT: 'none',
+        md: 'none',
+        lg: 'none',
       },
     },
   },
