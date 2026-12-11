@@ -6,20 +6,8 @@ export default function PreVisitPreparationCard({
   hasUpcomingItems,
   onClose,
 }) {
-  if (!hasUpcomingItems && !selectedItem) {
-    return (
-      <section aria-labelledby="step-3-heading" className="uc-card w-full p-6 text-center">
-        <h2
-          id="step-3-heading"
-          className="text-lg font-extrabold tracking-tight text-[#0F0F0F] dark:text-[#FFFFFF]"
-        >
-          Before You Schedule Checklist
-        </h2>
-        <p className="mt-1.5 text-sm font-medium text-[#52525B] dark:text-[#A1A1AA]">
-          Nothing is due right now. Choose the second scenario above or log an older visit to see quick self-checks and visit duration.
-        </p>
-      </section>
-    );
+  if (!hasUpcomingItems) {
+    return null;
   }
 
   if (!selectedItem) {
@@ -27,12 +15,12 @@ export default function PreVisitPreparationCard({
       <section aria-labelledby="step-3-heading" className="uc-card w-full p-6 text-center">
         <h2
           id="step-3-heading"
-          className="text-lg font-extrabold tracking-tight text-[#0F0F0F] dark:text-[#FFFFFF]"
+          className="text-base font-extrabold tracking-tight text-[#0F0F0F] dark:text-[#FFFFFF]"
         >
           Before You Schedule Checklist
         </h2>
-        <p className="mt-1.5 text-sm font-medium text-[#52525B] dark:text-[#A1A1AA]">
-          Tap any upcoming item above to view quick self-checks, realistic duration, and parts to verify.
+        <p className="mt-1 text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
+          Tap any upcoming service above to view quick self-checks, visit duration, and parts to verify.
         </p>
       </section>
     );
@@ -44,7 +32,7 @@ export default function PreVisitPreparationCard({
     <section
       id="pre-visit-preparation-card"
       aria-labelledby="step-3-heading"
-      className="uc-card w-full border-[#6E42E5] p-6 ring-2 ring-[#6E42E5]"
+      className="uc-card w-full border-2 border-[#6E42E5] p-6"
     >
       <div className="relative text-center">
         <button

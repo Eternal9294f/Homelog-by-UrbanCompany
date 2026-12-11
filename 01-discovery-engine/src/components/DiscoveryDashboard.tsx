@@ -223,7 +223,7 @@ export function DiscoveryDashboard({ showSnow, theme }: DiscoveryDashboardProps)
       </section>
 
       {/* Row 1: Customer Research + Ingestion Funnel */}
-      <section className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+      <section className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
         <div className="rounded-xl border border-uchairline bg-canvas p-6 lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-uchairline pb-4">
             <div className="flex items-center gap-2">
@@ -358,13 +358,30 @@ export function DiscoveryDashboard({ showSnow, theme }: DiscoveryDashboardProps)
           <div className="mt-4 rounded-lg border border-uchairline bg-canvas px-3.5 py-2.5 text-[11px] leading-relaxed text-mutedink">
             {ingestionStats.reddit_status_note}
           </div>
+
+          {/* Corpus Category Breakdown */}
+          <div className="mt-4 border-t border-uchairline pt-4">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-mutedink">
+              Saved 200-Item Corpus by Category
+            </div>
+            <div className="mt-2.5 space-y-2">
+              {Object.entries(ingestionStats.saved_corpus_breakdown.by_category).map(
+                ([cat, count]) => (
+                  <div key={cat} className="flex items-center justify-between text-xs">
+                    <span className="text-jet/85">{cat}</span>
+                    <span className="font-mono font-semibold tabular-nums text-jet">{count}</span>
+                  </div>
+                )
+              )}
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Row 2: Live Runner & Paste Input */}
       <section className="relative rounded-xl border border-uchairline bg-canvas p-6">
         <SnowRidgeCap showSnow={showSnow} theme={theme} />
-        <div className="flex flex-col gap-3 border-b border-uchairline pb-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-b border-uchairline pb-4">
           <div>
             <h2 className="text-base font-bold tracking-tight text-jet">Discovery Analyzer</h2>
             <p className="mt-0.5 text-xs text-mutedink">
@@ -587,58 +604,60 @@ export function DiscoveryDashboard({ showSnow, theme }: DiscoveryDashboardProps)
               <>
                 <div className="hidden overflow-x-auto md:block">
                   <table className="w-full border-collapse text-left text-xs">
-                  <thead>
-                    <tr className="border-b border-uchairline bg-surface text-[11px] font-semibold uppercase tracking-wider text-mutedink">
-                      <th className="px-4 py-3">Rank</th>
-                      <th className="px-4 py-3">Theme</th>
-                      <th className="px-4 py-3">Share</th>
-                      <th className="px-4 py-3">External Workaround</th>
-                      <th className="px-4 py-3">Root Cause Hypothesis</th>
-                      <th className="px-4 py-3">Controllability</th>
-                      <th className="px-4 py-3">Target Segment</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-uchairline">
-                    {result.opportunities.map((row) => (
-                      <tr key={row.theme_key} className="align-top hover:bg-surface/60">
-                        <td className="px-4 py-4 font-mono font-semibold tabular-nums text-ucindigo">
-                          #{row.rank}
-                        </td>
-                        <td className="px-4 py-4">
-                          <div className="font-semibold text-jet">{row.theme_name}</div>
-                          <div className="mt-0.5 font-mono text-[10px] text-mutedink">
-                            {row.theme_key}
-                          </div>
-                        </td>
-                        <td className="px-4 py-4 font-mono tabular-nums">
-                          <div className="font-semibold text-jet">
-                            {row.mention_count}{' '}
-                            <span className="text-ucindigo">({row.share_pct}%)</span>
-                          </div>
-                          <div className="mt-1.5 h-1.5 w-24 overflow-hidden rounded-full bg-surface">
-                            <div
-                              className="h-full bg-ucindigo"
-                              style={{ width: `${Math.min(100, row.share_pct)}%` }}
-                            />
-                          </div>
-                        </td>
-                        <td className="px-4 py-4 leading-relaxed text-jet/80">
-                          {row.external_workaround}
-                        </td>
-                        <td className="px-4 py-4 leading-relaxed text-jet/80">
-                          {row.root_cause_hypothesis}
-                        </td>
-                        <td className="px-4 py-4 font-semibold text-emeraldmatch">
-                          {row.controllability}
-                        </td>
-                        <td className="px-4 py-4 leading-relaxed text-jet/80">
-                          {row.recommended_target_segment}
-                        </td>
+                    <thead>
+                      <tr className="border-b border-uchairline bg-surface text-[11px] font-semibold uppercase tracking-wider text-mutedink">
+                        <th className="w-48 px-4 py-3">Rank &amp; Theme</th>
+                        <th className="w-28 px-4 py-3">Share</th>
+                        <th className="px-4 py-3">Customer Workaround &amp; Root Cause</th>
+                        <th className="w-44 px-4 py-3">Controllability</th>
+                        <th className="w-48 px-4 py-3">Target Segment</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody className="divide-y divide-uchairline">
+                      {result.opportunities.map((row) => (
+                        <tr key={row.theme_key} className="align-top hover:bg-surface/60">
+                          <td className="px-4 py-4">
+                            <span className="font-mono text-xs font-bold tabular-nums text-ucindigo">
+                              #{row.rank}
+                            </span>
+                            <div className="mt-0.5 font-bold text-jet">{row.theme_name}</div>
+                            <div className="mt-0.5 font-mono text-[10px] text-mutedink">
+                              {row.theme_key}
+                            </div>
+                          </td>
+                          <td className="px-4 py-4 font-mono tabular-nums">
+                            <div className="font-semibold text-jet">
+                              {row.mention_count}{' '}
+                              <span className="text-ucindigo">({row.share_pct}%)</span>
+                            </div>
+                            <div className="mt-1.5 h-1.5 w-20 overflow-hidden rounded-full bg-surface">
+                              <div
+                                className="h-full bg-ucindigo"
+                                style={{ width: `${Math.min(100, row.share_pct)}%` }}
+                              />
+                            </div>
+                          </td>
+                          <td className="space-y-1.5 px-4 py-4 leading-relaxed text-jet/85">
+                            <div>
+                              <span className="font-semibold text-jet">Workaround: </span>
+                              {row.external_workaround}
+                            </div>
+                            <div>
+                              <span className="font-semibold text-jet">Root cause: </span>
+                              {row.root_cause_hypothesis}
+                            </div>
+                          </td>
+                          <td className="px-4 py-4 font-semibold leading-relaxed text-emeraldmatch">
+                            {row.controllability}
+                          </td>
+                          <td className="px-4 py-4 leading-relaxed text-jet/80">
+                            {row.recommended_target_segment}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
 
               <div className="divide-y divide-uchairline md:hidden">
                 {result.opportunities.map((row) => (
