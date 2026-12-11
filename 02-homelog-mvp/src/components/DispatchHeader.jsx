@@ -6,9 +6,9 @@ export default function DispatchHeader({ theme, onChangeTheme, showSnow, onToggl
 
   return (
     <header className="w-full border-b border-[#EBEBED] bg-[#FFFFFF] dark:border-[#27272A] dark:bg-[#0F0F0F]">
-      <div className="mx-auto flex max-w-[720px] flex-col items-center px-5 pt-6 pb-8 text-center">
+      <div className="mx-auto flex max-w-[720px] flex-col items-center px-5 pt-5 pb-7 text-center">
         {/* Top-Right Controls: Light/Dark Switcher + Hide/Show Snow Pill */}
-        <div className="mb-6 flex w-full flex-wrap items-center justify-center gap-2 sm:justify-end">
+        <div className="mb-5 flex w-full flex-wrap items-center justify-center gap-2 sm:justify-end">
           <div
             role="group"
             aria-label="Theme switcher"
@@ -62,16 +62,16 @@ export default function DispatchHeader({ theme, onChangeTheme, showSnow, onToggl
           </button>
         </div>
 
-        {/* Centered Urban Company Consumer Lockup */}
-        <div className="mb-5 flex flex-col items-center text-center">
-          <div className="flex items-center justify-center gap-3">
+        {/* Centered Lockup: Icon + HomeLog, BY URBAN COMPANY below in bold capitals, 1-line layman summary */}
+        <div className="mb-4 flex flex-col items-center text-center">
+          <div className="flex items-center justify-center gap-2.5">
             <svg
-              width="38"
-              height="38"
+              width="36"
+              height="36"
               viewBox="0 0 38 38"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-              aria-label="HomeLog by UC logo"
+              aria-label="HomeLog logo"
               className="shrink-0"
             >
               <rect width="38" height="38" rx="10" fill={isDark ? '#FFFFFF' : '#0F0F0F'} />
@@ -98,28 +98,28 @@ export default function DispatchHeader({ theme, onChangeTheme, showSnow, onToggl
               />
             </svg>
 
-            <div className="flex items-center gap-2">
-              <h1 className="text-[24px] font-extrabold leading-none tracking-tight text-[#0F0F0F] dark:text-[#FFFFFF]">
-                HomeLog
-              </h1>
-              <span className="rounded-full border border-[#EBEBED] bg-[#F7F7F8] px-2.5 py-0.5 text-xs font-semibold text-[#52525B] dark:border-[#27272A] dark:bg-[#17171A] dark:text-[#A1A1AA]">
-                by UC
-              </span>
-            </div>
+            <h1 className="text-[28px] font-extrabold leading-none tracking-tight text-[#0F0F0F] dark:text-[#FFFFFF]">
+              HomeLog
+            </h1>
           </div>
 
-          <p className="mt-3 text-sm font-medium text-[#52525B] dark:text-[#A1A1AA]">
-            Track past home services, 30-day warranties, and when appliances need care.
+          <div className="mt-1.5 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#6E42E5]">
+            BY URBAN COMPANY
+          </div>
+
+          <p className="mt-3 max-w-md text-sm font-medium leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
+            Your home&apos;s service diary — see what was fixed, check your 30-day warranty, and
+            know when appliances actually need care.
           </p>
         </div>
 
-        {/* Compact Winter & Holiday Hosting Strip */}
-        <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-[#EBEBED] bg-[#F7F7F8] px-4 py-2 text-xs font-medium text-[#52525B] dark:border-[#27272A] dark:bg-[#17171A] dark:text-[#A1A1AA]">
+        {/* Compact Winter Hosting Strip */}
+        <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-[#EBEBED] bg-[#F7F7F8] px-4 py-1.5 text-xs font-medium text-[#52525B] dark:border-[#27272A] dark:bg-[#17171A] dark:text-[#A1A1AA]">
           <Snowflake className="h-3.5 w-3.5 shrink-0 text-[#6E42E5]" strokeWidth={1.5} />
           <span className="font-semibold text-[#0F0F0F] dark:text-[#FFFFFF]">
             Winter Hosting Check:
           </span>
-          <span>Track geyser heating, RO filters, and pre-guest deep cleaning.</span>
+          <span>Geyser heating, RO filters &amp; pre-guest deep cleaning.</span>
         </div>
       </div>
     </header>

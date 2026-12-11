@@ -332,7 +332,7 @@ export default function App() {
         onToggleSnow={() => setShowSnow((prev) => !prev)}
       />
 
-      <main className="mx-auto flex w-full max-w-[720px] flex-col items-center gap-6 px-5 py-10">
+      <main className="mx-auto flex w-full max-w-[720px] flex-col items-center gap-5 px-5 py-8">
         <PresetAndLoggerPanel
           activePresetId={activePresetId}
           householdSetup={householdSetup}

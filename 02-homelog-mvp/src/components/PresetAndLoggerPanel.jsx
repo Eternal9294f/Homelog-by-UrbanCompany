@@ -36,30 +36,50 @@ export default function PresetAndLoggerPanel({
   const [isLoggerOpen, setIsLoggerOpen] = useState(false);
 
   return (
-    <section aria-labelledby="step-1-heading" className="uc-card relative w-full p-6">
+    <section aria-labelledby="step-1-heading" className="uc-card relative w-full p-5">
       <SnowRidgeCap showSnow={showSnow} theme={theme} />
 
-      <div className="text-center">
-        <h2
-          id="step-1-heading"
-          className="text-lg font-extrabold tracking-tight text-[#0F0F0F] dark:text-[#FFFFFF]"
+      <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
+        <div className="text-center sm:text-left">
+          <h2
+            id="step-1-heading"
+            className="text-sm font-extrabold tracking-tight text-[#0F0F0F] dark:text-[#FFFFFF]"
+          >
+            Choose a sample home or add your own visit
+          </h2>
+          <p className="mt-0.5 text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
+            {householdSetup} · {cityTier}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setIsLoggerOpen((prev) => !prev)}
+          aria-expanded={isLoggerOpen}
+          className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#0F0F0F] px-4 py-2 text-xs font-semibold text-[#FFFFFF] transition-opacity hover:opacity-90 dark:bg-[#FFFFFF] dark:text-[#0F0F0F]"
         >
-          Your Home Service History
-        </h2>
-        <p className="mt-1 text-sm font-medium text-[#52525B] dark:text-[#A1A1AA]">
-          Pick a sample household or log a completed visit below.
-        </p>
+          <span>+ Log a Service</span>
+          {isLoggerOpen ? (
+            <ChevronUp className="h-3.5 w-3.5" />
+          ) : (
+            <ChevronDown className="h-3.5 w-3.5" />
+          )}
+        </button>
       </div>
 
-      {/* Balanced 2-Column Equal-Height Preset Grid */}
-      <div className="mt-5 grid w-full grid-cols-1 gap-4 sm:grid-cols-2">
+      {/* Compact 2-Column Sample Switcher */}
+      <div className="mt-4 grid w-full grid-cols-1 gap-3 sm:grid-cols-2">
         {DEMO_PRESETS.map((preset, idx) => {
           const isSelected = activePresetId === preset.id;
           const Icon = idx === 0 ? ShieldCheck : Wrench;
-          const consumerSummary =
+          const shortTitle =
             idx === 0
-              ? '30-day UC warranty active · No service needed yet.'
-              : '5 months since last visit · AC & RO filter check due together.';
+              ? 'Split AC Serviced 2 Weeks Ago'
+              : 'AC & RO Serviced 5 Months Ago';
+          const shortSub =
+            idx === 0
+              ? '30-day warranty active · Healthy'
+              : 'Filter & upkeep check due together';
 
           return (
             <button
@@ -67,70 +87,44 @@ export default function PresetAndLoggerPanel({
               type="button"
               onClick={() => onSelectPreset(preset)}
               disabled={isRunning}
-              className={`flex h-full flex-col items-center justify-between rounded-xl p-6 text-center transition-colors ${
+              className={`flex items-center gap-3 rounded-xl px-4 py-3 text-left transition-colors ${
                 isSelected
                   ? 'border-2 border-[#6E42E5] bg-[#F7F7F8] dark:bg-[#17171A]'
                   : 'border border-[#EBEBED] bg-[#FFFFFF] hover:border-[#6E42E5]/50 hover:bg-[#F7F7F8]/60 dark:border-[#27272A] dark:bg-[#0F0F0F] dark:hover:bg-[#17171A]'
               }`}
             >
-              <div className="flex flex-col items-center">
-                <div
-                  className={`flex h-10 w-10 items-center justify-center rounded-xl ${
-                    isSelected
-                      ? 'bg-[#6E42E5] text-[#FFFFFF]'
-                      : 'border border-[#EBEBED] bg-[#F7F7F8] text-[#6E42E5] dark:border-[#27272A] dark:bg-[#17171A]'
-                  }`}
-                >
-                  <Icon className="h-5 w-5" />
-                </div>
-
-                <span className="mt-3 text-xs font-bold text-[#6E42E5]">
-                  {preset.householdSetup} • {preset.cityTier}
-                </span>
-
-                <div className="mt-1 text-sm font-bold leading-snug text-[#0F0F0F] dark:text-[#FFFFFF]">
-                  {preset.title}
-                </div>
-
-                <p className="mt-1.5 text-xs font-medium leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
-                  {consumerSummary}
-                </p>
+              <div
+                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
+                  isSelected
+                    ? 'bg-[#6E42E5] text-[#FFFFFF]'
+                    : 'border border-[#EBEBED] bg-[#F7F7F8] text-[#6E42E5] dark:border-[#27272A] dark:bg-[#17171A]'
+                }`}
+              >
+                <Icon className="h-4 w-4" />
               </div>
 
-              <div className="mt-4 w-full border-t border-[#EBEBED] pt-3 text-xs font-bold text-[#6E42E5] dark:border-[#27272A]">
-                {isSelected ? 'Selected' : 'View Ledger'}
+              <div className="min-w-0 flex-1">
+                <div className="truncate text-xs font-bold text-[#0F0F0F] dark:text-[#FFFFFF]">
+                  {shortTitle}
+                </div>
+                <div className="mt-0.5 truncate text-[11px] font-medium text-[#52525B] dark:text-[#A1A1AA]">
+                  {shortSub}
+                </div>
               </div>
             </button>
           );
         })}
       </div>
 
-      {/* Centered Pill-Shaped Toggle Button */}
-      <div className="mt-6 flex w-full justify-center">
-        <button
-          type="button"
-          onClick={() => setIsLoggerOpen((prev) => !prev)}
-          aria-expanded={isLoggerOpen}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0F0F0F] px-6 py-2.5 text-sm font-semibold text-[#FFFFFF] transition-opacity hover:opacity-90 dark:bg-[#FFFFFF] dark:text-[#0F0F0F]"
-        >
-          <span>+ Log a Past Household Service</span>
-          {isLoggerOpen ? (
-            <ChevronUp className="h-4 w-4" />
-          ) : (
-            <ChevronDown className="h-4 w-4" />
-          )}
-        </button>
-      </div>
-
       {/* Collapsible Manual Service Logger */}
       {isLoggerOpen && (
-        <div className="uc-surface mt-5 w-full p-6">
+        <div className="uc-surface mt-4 w-full p-5">
           <div className="text-center">
-            <h3 className="text-base font-bold text-[#0F0F0F] dark:text-[#FFFFFF]">
-              Add Completed Visits (1–3 Services)
+            <h3 className="text-sm font-bold text-[#0F0F0F] dark:text-[#FFFFFF]">
+              Log Completed Home Visits (1–3 Services)
             </h3>
             <p className="mt-0.5 text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
-              Saved locally in this browser — zero UC login, phone numbers, or addresses required.
+              Saved in this browser only — no UC login, phone numbers, or addresses required.
             </p>
           </div>
 
@@ -356,11 +350,14 @@ export default function PresetAndLoggerPanel({
               </button>
               <button
                 type="button"
-                onClick={onRunAgent}
+                onClick={() => {
+                  onRunAgent();
+                  setIsLoggerOpen(false);
+                }}
                 disabled={isRunning || services.length === 0}
                 className="inline-flex items-center justify-center rounded-full bg-[#0F0F0F] px-5 py-2 text-xs font-semibold text-[#FFFFFF] hover:opacity-90 disabled:opacity-60 dark:bg-[#FFFFFF] dark:text-[#0F0F0F]"
               >
-                {isRunning ? 'Updating…' : 'Update My Ledger'}
+                {isRunning ? 'Updating…' : 'Save & Check Home'}
               </button>
             </div>
           </div>
