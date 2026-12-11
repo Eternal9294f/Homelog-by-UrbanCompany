@@ -177,7 +177,7 @@ export async function handleHomelogAgentRequest(body, env = process.env) {
     deterministic.agentSummary =
       upcomingCount === 0
         ? `Evaluated ${healthyCount} logged service${healthyCount === 1 ? '' : 's'}. All items remain inside healthy lifecycle windows; ${deterministic.metrics.blockedNudgeCount} premature nudge${deterministic.metrics.blockedNudgeCount === 1 ? ' was' : 's were'} blocked.`
-        : `Evaluated ${healthyCount + upcomingCount} logged services: ${upcomingCount} entering preventive 30–60 day recall window and ${healthyCount} protected by anti-nudge guardrail.`;
+        : `Evaluated ${healthyCount + upcomingCount} logged services: ${upcomingCount} entering preventive 30 to 60 day recall window and ${healthyCount} protected by anti-nudge guardrail.`;
   }
 
   deterministic.engineMode = activeEngine;

@@ -27,7 +27,7 @@ export default function AgentToolLogDrawer({
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}
-        className="flex w-full flex-col items-center justify-between gap-3 bg-[#F7F7F8] px-6 py-4 text-center transition-colors hover:bg-[#F7F7F8]/80 dark:bg-[#17171A] dark:hover:bg-[#17171A]/80 sm:flex-row sm:text-left"
+        className="flex w-full flex-col items-center justify-between gap-3 bg-[#FFFFFF] px-6 py-4 text-center transition-colors hover:bg-[#F8F8FA] dark:bg-[#16161A] dark:hover:bg-[#1F1F24] sm:flex-row sm:text-left"
       >
         <div className="flex items-center justify-center gap-2 sm:justify-start">
           <ShieldCheck className="h-4 w-4 shrink-0 text-[#6E42E5]" />
@@ -37,7 +37,7 @@ export default function AgentToolLogDrawer({
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-2">
-          <span className="rounded-full border border-[#EBEBED] bg-[#FFFFFF] px-2.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-[#0F0F0F] dark:border-[#27272A] dark:bg-[#0F0F0F] dark:text-[#FFFFFF]">
+          <span className="rounded-full border border-[#E4E4E7] bg-[#F8F8FA] px-2.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-[#0F0F0F] dark:border-[#27272A] dark:bg-[#1F1F24] dark:text-[#FFFFFF]">
             {latestAccuracy}% Accuracy
           </span>
           <span className="rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-2.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-[#16A34A] dark:border-[#16A34A] dark:bg-[#052E16] dark:text-[#4ADE80]">
@@ -58,7 +58,7 @@ export default function AgentToolLogDrawer({
       </button>
 
       {isOpen && (
-        <div className="border-t border-[#EBEBED] bg-[#FFFFFF] p-6 dark:border-[#27272A] dark:bg-[#0F0F0F]">
+        <div className="border-t border-[#E4E4E7] bg-[#FFFFFF] p-6 dark:border-[#27272A] dark:bg-[#16161A]">
           <div className="mb-4 flex flex-col items-center justify-between gap-2 sm:flex-row">
             <p className="text-center text-xs font-medium text-[#52525B] dark:text-[#A1A1AA] sm:text-left">
               Tool calls: read_user_service_log, check_lifecycle_interval, enforce_anti_nudge_guardrail ({totalExecutions} total).
@@ -83,9 +83,9 @@ export default function AgentToolLogDrawer({
               {sessionRuns.map((run, runIndex) => (
                 <div
                   key={`${run.generatedAt}-${runIndex}`}
-                  className="overflow-hidden rounded-xl border border-[#EBEBED] bg-[#F7F7F8] dark:border-[#27272A] dark:bg-[#17171A]"
+                  className="overflow-hidden rounded-xl border border-[#E4E4E7] bg-[#F8F8FA] dark:border-[#27272A] dark:bg-[#1F1F24]"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EBEBED] px-4 py-2.5 text-xs font-semibold text-[#0F0F0F] dark:border-[#27272A] dark:text-[#FFFFFF]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E4E4E7] px-4 py-2.5 text-xs font-semibold text-[#0F0F0F] dark:border-[#27272A] dark:text-[#FFFFFF]">
                     <span>
                       Run #{sessionRuns.length - runIndex} · {run.householdContext.householdTag}
                     </span>
@@ -94,7 +94,7 @@ export default function AgentToolLogDrawer({
                     </span>
                   </div>
 
-                  <div className="divide-y divide-[#EBEBED] bg-[#FFFFFF] dark:divide-[#27272A] dark:bg-[#0F0F0F]">
+                  <div className="divide-y divide-[#E4E4E7] bg-[#FFFFFF] dark:divide-[#27272A] dark:bg-[#16161A]">
                     {run.toolExecutions.map((exec, idx) => (
                       <div
                         key={`${exec.tool}-${exec.target}-${idx}`}
@@ -112,15 +112,15 @@ export default function AgentToolLogDrawer({
                               blocked_nudge
                             </span>
                           ) : exec.status === 'skipped_out_of_scope' ? (
-                            <span className="rounded-full border border-[#6E42E5]/35 bg-[#F7F7F8] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#6E42E5] dark:bg-[#17171A]">
+                            <span className="rounded-full border border-[#6E42E5]/35 bg-[#F8F8FA] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#6E42E5] dark:bg-[#1F1F24]">
                               skipped_out_of_scope
                             </span>
                           ) : exec.status === 'approved_recall' ? (
-                            <span className="rounded-full bg-[#F7F7F8] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#6E42E5] dark:bg-[#17171A]">
+                            <span className="rounded-full bg-[#F8F8FA] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#6E42E5] dark:bg-[#1F1F24]">
                               approved_recall
                             </span>
                           ) : (
-                            <span className="rounded-full border border-[#EBEBED] bg-[#F7F7F8] px-2 py-0.5 font-mono text-[10px] font-medium text-[#52525B] dark:border-[#27272A] dark:bg-[#17171A] dark:text-[#A1A1AA]">
+                            <span className="rounded-full border border-[#E4E4E7] bg-[#F8F8FA] px-2 py-0.5 font-mono text-[10px] font-medium text-[#52525B] dark:border-[#27272A] dark:bg-[#1F1F24] dark:text-[#A1A1AA]">
                               executed
                             </span>
                           )}

@@ -9,10 +9,16 @@ import {
   DEMO_PRESETS,
   SERVICE_NAMES,
   evaluateHouseholdDeterministic,
+  normalizeHouseholdSetup,
+  normalizeServiceName,
+  resolveCityTier,
 } from './engine/lifecycleEngine.js';
 
 function cloneServices(services) {
-  return services.map((s) => ({ ...s }));
+  return services.map((s) => ({
+    ...s,
+    serviceName: normalizeServiceName(s.serviceName),
+  }));
 }
 
 function escapeCsvCell(value) {
@@ -41,6 +47,7 @@ function readInitialSnow() {
 }
 
 const LEDGER_STORAGE_KEY = 'homelog-ledger-state-v1';
+const REMINDERS_STORAGE_KEY = 'homelog-reminders-v1';
 
 function readInitialLedgerState(initialPreset) {
   try {
@@ -48,11 +55,13 @@ function readInitialLedgerState(initialPreset) {
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && Array.isArray(parsed.services) && parsed.services.length > 0) {
+        const city = parsed.city || 'Bengaluru';
         return {
           activePresetId: parsed.activePresetId ?? null,
-          householdSetup: parsed.householdSetup || initialPreset.householdSetup,
-          cityTier: parsed.cityTier || initialPreset.cityTier,
-          householdTag: parsed.householdTag || initialPreset.householdTag,
+          householdSetup: normalizeHouseholdSetup(parsed.householdSetup),
+          city,
+          cityTier: resolveCityTier(parsed.cityTier || city),
+          householdTag: parsed.householdTag || `${city} (${normalizeHouseholdSetup(parsed.householdSetup)})`,
           services: cloneServices(parsed.services),
         };
       }
@@ -63,10 +72,20 @@ function readInitialLedgerState(initialPreset) {
   return {
     activePresetId: initialPreset.id,
     householdSetup: initialPreset.householdSetup,
+    city: initialPreset.city,
     cityTier: initialPreset.cityTier,
     householdTag: initialPreset.householdTag,
     services: cloneServices(initialPreset.services),
   };
+}
+
+function readInitialReminders() {
+  try {
+    const raw = localStorage.getItem(REMINDERS_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
 }
 
 export default function App() {
@@ -75,9 +94,11 @@ export default function App() {
 
   const [theme, setTheme] = useState(readInitialTheme);
   const [showSnow, setShowSnow] = useState(readInitialSnow);
+  const [remindersMap, setRemindersMap] = useState(readInitialReminders);
 
   const [activePresetId, setActivePresetId] = useState(savedInitial.activePresetId);
   const [householdSetup, setHouseholdSetup] = useState(savedInitial.householdSetup);
+  const [city, setCity] = useState(savedInitial.city);
   const [cityTier, setCityTier] = useState(savedInitial.cityTier);
   const [householdTag, setHouseholdTag] = useState(savedInitial.householdTag);
   const [services, setServices] = useState(savedInitial.services);
@@ -86,6 +107,7 @@ export default function App() {
   const [latestResult, setLatestResult] = useState(() =>
     evaluateHouseholdDeterministic({
       householdSetup: savedInitial.householdSetup,
+      city: savedInitial.city,
       cityTier: savedInitial.cityTier,
       householdTag: savedInitial.householdTag,
       services: savedInitial.services,
@@ -111,6 +133,32 @@ export default function App() {
       // ignore storage errors
     }
   }, [showSnow]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(REMINDERS_STORAGE_KEY, JSON.stringify(remindersMap));
+    } catch {
+      // ignore storage errors
+    }
+  }, [remindersMap]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        LEDGER_STORAGE_KEY,
+        JSON.stringify({
+          activePresetId,
+          householdSetup,
+          city,
+          cityTier,
+          householdTag,
+          services,
+        })
+      );
+    } catch {
+      // ignore storage errors
+    }
+  }, [activePresetId, householdSetup, city, cityTier, householdTag, services]);
 
   async function executeAgent(payload) {
     setIsRunning(true);
@@ -150,27 +198,11 @@ export default function App() {
   }
 
   useEffect(() => {
-    try {
-      localStorage.setItem(
-        LEDGER_STORAGE_KEY,
-        JSON.stringify({
-          activePresetId,
-          householdSetup,
-          cityTier,
-          householdTag,
-          services,
-        })
-      );
-    } catch {
-      // ignore storage errors
-    }
-  }, [activePresetId, householdSetup, cityTier, householdTag, services]);
-
-  useEffect(() => {
     if (didAutoInit.current) return;
     didAutoInit.current = true;
     executeAgent({
       householdSetup: savedInitial.householdSetup,
+      city: savedInitial.city,
       cityTier: savedInitial.cityTier,
       householdTag: savedInitial.householdTag,
       services: savedInitial.services,
@@ -181,6 +213,7 @@ export default function App() {
     const cloned = cloneServices(preset.services);
     setActivePresetId(preset.id);
     setHouseholdSetup(preset.householdSetup);
+    setCity(preset.city);
     setCityTier(preset.cityTier);
     setHouseholdTag(preset.householdTag);
     setServices(cloned);
@@ -188,6 +221,7 @@ export default function App() {
 
     executeAgent({
       householdSetup: preset.householdSetup,
+      city: preset.city,
       cityTier: preset.cityTier,
       householdTag: preset.householdTag,
       services: cloned,
@@ -197,18 +231,20 @@ export default function App() {
   function handleChangeHouseholdSetup(setup) {
     setActivePresetId(null);
     setHouseholdSetup(setup);
-    setHouseholdTag(`${cityTier} • ${setup}`);
+    setHouseholdTag(`${city} (${setup})`);
   }
 
-  function handleChangeCityTier(tier) {
+  function handleChangeCity(nextCity) {
+    const nextTier = resolveCityTier(nextCity);
     setActivePresetId(null);
-    setCityTier(tier);
-    setHouseholdTag(`${tier} • ${householdSetup}`);
+    setCity(nextCity);
+    setCityTier(nextTier);
+    setHouseholdTag(`${nextCity} (${householdSetup})`);
   }
 
   function handleUpdateService(id, patch) {
     setActivePresetId(null);
-    setHouseholdTag(`${cityTier} • ${householdSetup}`);
+    setHouseholdTag(`${city} (${householdSetup})`);
     setServices((prev) =>
       prev.map((item) => (item.id === id ? { ...item, ...patch } : item))
     );
@@ -217,7 +253,7 @@ export default function App() {
   function handleAddService() {
     if (services.length >= 3) return;
     setActivePresetId(null);
-    setHouseholdTag(`${cityTier} • ${householdSetup}`);
+    setHouseholdTag(`${city} (${householdSetup})`);
     const usedNames = new Set(services.map((s) => s.serviceName));
     const nextServiceName =
       SERVICE_NAMES.find((name) => !usedNames.has(name)) || SERVICE_NAMES[0];
@@ -251,14 +287,16 @@ export default function App() {
     ];
     setActivePresetId(null);
     setHouseholdSetup('Solo / Flatmates');
+    setCity('Bengaluru');
     setCityTier('Tier-1 Metro');
-    setHouseholdTag('Tier-1 Metro • Solo / Flatmates');
+    setHouseholdTag('Bengaluru (Solo / Flatmates)');
     setServices(blankServices);
     setSelectedUpcomingItem(null);
     executeAgent({
       householdSetup: 'Solo / Flatmates',
+      city: 'Bengaluru',
       cityTier: 'Tier-1 Metro',
-      householdTag: 'Tier-1 Metro • Solo / Flatmates',
+      householdTag: 'Bengaluru (Solo / Flatmates)',
       services: blankServices,
     });
   }
@@ -266,8 +304,9 @@ export default function App() {
   function handleRunManualAgent() {
     executeAgent({
       householdSetup,
+      city,
       cityTier,
-      householdTag: householdTag || `${cityTier} • ${householdSetup}`,
+      householdTag: householdTag || `${city} (${householdSetup})`,
       services,
     });
   }
@@ -280,6 +319,13 @@ export default function App() {
         el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     }, 50);
+  }
+
+  function handleToggleReminder(itemId) {
+    setRemindersMap((prev) => ({
+      ...prev,
+      [itemId]: !prev[itemId],
+    }));
   }
 
   function handleExportCsv() {
@@ -322,7 +368,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#0F0F0F] dark:bg-[#0F0F0F] dark:text-[#FFFFFF]">
+    <div className="min-h-screen bg-[#F4F4F6] text-[#0F0F0F] dark:bg-[#09090B] dark:text-[#FFFFFF]">
       <WinterSnowOverlay showSnow={showSnow} theme={theme} />
 
       <DispatchHeader
@@ -336,14 +382,14 @@ export default function App() {
         <PresetAndLoggerPanel
           activePresetId={activePresetId}
           householdSetup={householdSetup}
-          cityTier={cityTier}
+          city={city}
           services={services}
           isRunning={isRunning}
           showSnow={showSnow}
           theme={theme}
           onSelectPreset={handleSelectPreset}
           onChangeHouseholdSetup={handleChangeHouseholdSetup}
-          onChangeCityTier={handleChangeCityTier}
+          onChangeCity={handleChangeCity}
           onUpdateService={handleUpdateService}
           onAddService={handleAddService}
           onRemoveService={handleRemoveService}
@@ -354,6 +400,8 @@ export default function App() {
         <UpkeepRecallLedger
           result={latestResult}
           selectedItemId={selectedUpcomingItem?.id || null}
+          remindersMap={remindersMap}
+          onToggleReminder={handleToggleReminder}
           onSelectUpcomingItem={handleSelectUpcomingItem}
         />
 
@@ -370,7 +418,7 @@ export default function App() {
         />
       </main>
 
-      <footer className="border-t border-[#EBEBED] bg-[#F7F7F8] dark:border-[#27272A] dark:bg-[#17171A]">
+      <footer className="border-t border-[#E4E4E7] bg-[#FFFFFF] dark:border-[#27272A] dark:bg-[#16161A]">
         <div className="mx-auto flex max-w-[720px] flex-col items-center gap-1 px-5 py-6 text-center text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
           <span>Built for year-end hosting · No UC login, no promos, no auto-booking</span>
         </div>

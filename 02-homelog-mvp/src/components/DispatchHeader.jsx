@@ -5,14 +5,14 @@ export default function DispatchHeader({ theme, onChangeTheme, showSnow, onToggl
   const isDark = theme === 'dark';
 
   return (
-    <header className="w-full border-b border-[#EBEBED] bg-[#FFFFFF] dark:border-[#27272A] dark:bg-[#0F0F0F]">
+    <header className="w-full border-b border-[#E4E4E7] bg-[#FFFFFF] dark:border-[#27272A] dark:bg-[#16161A]">
       <div className="mx-auto flex max-w-[720px] flex-col items-center px-5 pt-5 pb-7 text-center">
         {/* Top-Right Controls: Light/Dark Switcher + Hide/Show Snow Pill */}
         <div className="mb-5 flex w-full flex-wrap items-center justify-center gap-2 sm:justify-end">
           <div
             role="group"
             aria-label="Theme switcher"
-            className="inline-flex items-center rounded-full border border-[#EBEBED] bg-[#F7F7F8] p-0.5 dark:border-[#27272A] dark:bg-[#17171A]"
+            className="inline-flex items-center rounded-full border border-[#E4E4E7] bg-[#F4F4F6] p-0.5 dark:border-[#27272A] dark:bg-[#1F1F24]"
           >
             <button
               type="button"
@@ -46,7 +46,7 @@ export default function DispatchHeader({ theme, onChangeTheme, showSnow, onToggl
             type="button"
             onClick={onToggleSnow}
             aria-pressed={showSnow}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#EBEBED] bg-[#F7F7F8]/90 px-3 py-1.5 text-xs font-semibold text-[#0F0F0F] backdrop-blur-sm transition-colors hover:border-[#6E42E5] dark:border-[#27272A] dark:bg-[#17171A]/90 dark:text-[#FFFFFF]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#E4E4E7] bg-[#F4F4F6] px-3 py-1.5 text-xs font-semibold text-[#0F0F0F] transition-colors hover:border-[#6E42E5] dark:border-[#27272A] dark:bg-[#1F1F24] dark:text-[#FFFFFF]"
           >
             {showSnow ? (
               <>
@@ -62,7 +62,7 @@ export default function DispatchHeader({ theme, onChangeTheme, showSnow, onToggl
           </button>
         </div>
 
-        {/* Centered Lockup: Icon + HomeLog, BY URBAN COMPANY below in bold capitals, 1-line layman summary */}
+        {/* Centered Brand Lockup */}
         <div className="mb-4 flex flex-col items-center text-center">
           <div className="flex items-center justify-center gap-2.5">
             <svg
@@ -108,13 +108,26 @@ export default function DispatchHeader({ theme, onChangeTheme, showSnow, onToggl
           </div>
 
           <p className="mt-3 max-w-md text-sm font-medium leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
-            Your home&apos;s service diary — see what was fixed, check your 30-day warranty, and
-            know when appliances actually need care.
+            Your home service diary. See what was fixed, check your 30 day warranty, and know when
+            appliances need care.
           </p>
         </div>
 
+        {/* Clear 3-Step Visual Guide */}
+        <div className="mb-3 flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold text-[#0F0F0F] dark:text-[#FFFFFF]">
+          <span className="rounded-full border border-[#E4E4E7] bg-[#F8F8FA] px-3 py-1 dark:border-[#27272A] dark:bg-[#1F1F24]">
+            1. Log a past UC visit
+          </span>
+          <span className="rounded-full border border-[#E4E4E7] bg-[#F8F8FA] px-3 py-1 dark:border-[#27272A] dark:bg-[#1F1F24]">
+            2. Check warranty &amp; health
+          </span>
+          <span className="rounded-full border border-[#E4E4E7] bg-[#F8F8FA] px-3 py-1 dark:border-[#27272A] dark:bg-[#1F1F24]">
+            3. Prep before booking
+          </span>
+        </div>
+
         {/* Compact Winter Hosting Strip */}
-        <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-[#EBEBED] bg-[#F7F7F8] px-4 py-1.5 text-xs font-medium text-[#52525B] dark:border-[#27272A] dark:bg-[#17171A] dark:text-[#A1A1AA]">
+        <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-[#E4E4E7] bg-[#F8F8FA] px-4 py-1.5 text-xs font-medium text-[#52525B] dark:border-[#27272A] dark:bg-[#1F1F24] dark:text-[#A1A1AA]">
           <Snowflake className="h-3.5 w-3.5 shrink-0 text-[#6E42E5]" strokeWidth={1.5} />
           <span className="font-semibold text-[#0F0F0F] dark:text-[#FFFFFF]">
             Winter Hosting Check:

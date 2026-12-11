@@ -1,9 +1,39 @@
 /**
  * Shared Indian Household Lifecycle & Anti-Nudge Rule Engine
- * Grounded in primary research (N=17 Tally survey + 4 WhatsApp Round-2 interviews):
- * eliminates the "Done-and-Dusted" Post-Service Memory Gap via customer-owned history,
- * 30-day UC service warranty visibility, and preventive upkeep windows.
+ * Grounded in primary research (N=17 Tally survey + 5 Round-2 interviews):
+ * eliminates the "Done and Dusted" Post-Service Memory Gap via customer-owned history,
+ * 30 day UC service warranty visibility, and preventive upkeep windows.
  */
+
+export const HOUSEHOLD_SETUPS = [
+  'Solo / Flatmates',
+  'Couple / Small Family',
+  'Large / Joint Family',
+];
+
+export const CITIES = [
+  'Bengaluru',
+  'Delhi NCR',
+  'Mumbai',
+  'Hyderabad',
+  'Pune',
+  'Chennai',
+  'Other City',
+];
+
+export const CITY_TIERS = ['Tier-1 Metro', 'Tier-2'];
+
+export function normalizeHouseholdSetup(setup) {
+  if (setup === 'Nuclear Family') return 'Couple / Small Family';
+  if (setup === 'Joint Family') return 'Large / Joint Family';
+  if (HOUSEHOLD_SETUPS.includes(setup)) return setup;
+  return 'Solo / Flatmates';
+}
+
+export function resolveCityTier(cityOrTier) {
+  if (cityOrTier === 'Tier-2' || cityOrTier === 'Other City') return 'Tier-2';
+  return 'Tier-1 Metro';
+}
 
 export const SERVICE_CATALOG = {
   'Split AC Service': {
@@ -14,21 +44,21 @@ export const SERVICE_CATALOG = {
     tierAdjustmentWeeks: { 'Tier-1 Metro': -2, 'Tier-2': 0 },
     householdAdjustmentWeeks: {
       'Solo / Flatmates': 0,
-      'Nuclear Family': -1,
-      'Joint Family': -2,
+      'Couple / Small Family': -1,
+      'Large / Joint Family': -2,
     },
     silentDegradation:
-      'Fine urban dust and humidity bio-slime coat mesh filters, evaporator fins, and drain trays before monsoon/summer peaks, cutting cooling efficiency by 15–20% before water drips.',
+      'Fine urban dust and humidity bio-slime coat mesh filters, evaporator fins, and drain trays before peak heat, cutting cooling efficiency by 15 to 20% before water leaks.',
     preventiveValue:
-      'A planned pre-summer/monsoon filter & foam-jet coil clean preserves airflow, stops compressor strain, and avoids last-minute calls to random local technicians.',
+      'A planned filter and foam-jet coil clean preserves airflow, stops compressor strain, and avoids last-minute calls to unverified local technicians.',
     bundleGroup: 'Seasonal Home Appliance Care',
     checklist: {
       selfChecks:
-        'Slide out and rinse the washable mesh pre-filters under tap water; confirm remote is on Cool mode (not Dry) at 24°C and outdoor fan blades spin unobstructed.',
-      realisticDuration: '45–60 minutes per Split AC unit (indoor foam wash + outdoor condenser rinse).',
+        'Slide out and rinse the washable mesh pre-filters under tap water. Confirm the remote is on Cool mode at 24C and the outdoor fan spins freely.',
+      realisticDuration: '45 to 60 minutes per Split AC unit (indoor foam wash and outdoor condenser rinse).',
       partsToVerify:
-        'Verify clear condensate drain flow after wash, intact copper-pipe insulation tape, and avoid R32 gas top-up upsells unless sub-cooling pressure is actually below spec.',
-      disclaimer: 'Planning aid only — open your preferred service app when you decide to schedule.',
+        'Verify clear drain flow after wash, intact copper-pipe insulation tape, and skip R32 gas top-ups unless sub-cooling pressure is actually low.',
+      disclaimer: 'Planning aid only. Open your preferred service app when you decide to schedule.',
     },
   },
   'RO Water Purifier': {
@@ -39,21 +69,96 @@ export const SERVICE_CATALOG = {
     tierAdjustmentWeeks: { 'Tier-1 Metro': -2, 'Tier-2': 0 },
     householdAdjustmentWeeks: {
       'Solo / Flatmates': 2,
-      'Nuclear Family': -1,
-      'Joint Family': -3,
+      'Couple / Small Family': -1,
+      'Large / Joint Family': -3,
     },
     silentDegradation:
-      'In mixed municipal and borewell TDS water, sediment and pre-carbon cartridges saturate around month 4–5, stressing the booster pump before tap flow visibly drops.',
+      'In mixed municipal and borewell TDS water, sediment and pre-carbon cartridges saturate around month 4 or 5, stressing the pump before tap flow visibly slows.',
     preventiveValue:
       'Timely pre-filter replacement protects the primary RO membrane from fouling and keeps households from calling unverified neighborhood repair numbers.',
     bundleGroup: 'Seasonal Home Appliance Care',
     checklist: {
       selfChecks:
-        'Taste output water for any flat/metallic shift, inspect the external pre-filter bowl for rust-brown sediment, and check that reject water is not running continuously.',
-      realisticDuration: '35–50 minutes (raw vs. output TDS test, pre-filter swap, and storage tank rinse).',
+        'Taste output water for any flat or metallic shift, check the external pre-filter bowl for sediment discoloration, and verify reject water stops when full.',
+      realisticDuration: '35 to 50 minutes (raw vs. output TDS test, pre-filter swap, and storage tank rinse).',
       partsToVerify:
-        'Ask to inspect raw vs. purified TDS readings (target 50–120 ppm), sealed sediment/carbon cartridges, and membrane flush valve.',
-      disclaimer: 'Planning aid only — open your preferred service app when you decide to schedule.',
+        'Ask to inspect raw vs. purified TDS readings (target 50 to 120 ppm), sealed sediment and carbon cartridges, and membrane flush valve.',
+      disclaimer: 'Planning aid only. Open your preferred service app when you decide to schedule.',
+    },
+  },
+  'Bathroom & Kitchen Clean': {
+    id: 'bathroom-kitchen-clean',
+    name: 'Bathroom & Kitchen Clean',
+    category: 'Home Deep Cleaning',
+    baseIntervalWeeks: 11,
+    tierAdjustmentWeeks: { 'Tier-1 Metro': -1, 'Tier-2': 0 },
+    householdAdjustmentWeeks: {
+      'Solo / Flatmates': 1,
+      'Couple / Small Family': -1,
+      'Large / Joint Family': -3,
+    },
+    silentDegradation:
+      'Hard-water mineral haze and soap film bond into tile grout and floor traps over 8 to 10 weeks, dulling chrome fittings and holding damp odors.',
+    preventiveValue:
+      'Scheduled descaling prevents permanent glass water spots and keeps exhaust airflow clear before hosting guests.',
+    bundleGroup: 'Wet-Zone & Kitchen Hygiene',
+    checklist: {
+      selfChecks:
+        'Clear toiletries, bath mats, and loose bottles beforehand, and note any slow-draining floor traps or peeling silicone edges near the basin.',
+      realisticDuration: '60 to 90 minutes per bathroom (rotary scrub, descaling, exhaust and fixture detailing).',
+      partsToVerify:
+        'Confirm non-acidic cleaner is used on matte-black, brass, or natural stone fittings, and verify floor-trap covers sit cleanly afterward.',
+      disclaimer: 'Planning aid only. Open your preferred service app when you decide to schedule.',
+    },
+  },
+  'Sofa & Carpet Cleaning': {
+    id: 'sofa-carpet-clean',
+    name: 'Sofa & Carpet Cleaning',
+    category: 'Upholstery & Living Room',
+    baseIntervalWeeks: 22,
+    tierAdjustmentWeeks: { 'Tier-1 Metro': -2, 'Tier-2': 0 },
+    householdAdjustmentWeeks: {
+      'Solo / Flatmates': 2,
+      'Couple / Small Family': 0,
+      'Large / Joint Family': -2,
+    },
+    silentDegradation:
+      'Fine particulate dust, skin oils, and humidity allergens settle deep inside fabric weaves over 4 to 5 months even when upholstery looks clean on the surface.',
+    preventiveValue:
+      'Periodic dry-vacuum and low-moisture shampoo extraction keeps fabric fibers fresh ahead of family gatherings.',
+    bundleGroup: 'Home Deep Cleaning',
+    checklist: {
+      selfChecks:
+        'Vacuum loose crumbs between cushions and check fabric care tags (water-safe vs. dry-clean only) on velvet or linen upholstery.',
+      realisticDuration: '45 to 75 minutes for a 5-seater sofa plus 3 to 4 hours of natural fan drying.',
+      partsToVerify:
+        'Confirm mild upholstery shampoo and wet-extraction suction pass so cushions do not stay damp overnight.',
+      disclaimer: 'Planning aid only. Open your preferred service app when you decide to schedule.',
+    },
+  },
+  'Pest Control': {
+    id: 'pest-control',
+    name: 'Pest Control',
+    category: 'Home Protection',
+    baseIntervalWeeks: 18,
+    tierAdjustmentWeeks: { 'Tier-1 Metro': -2, 'Tier-2': 0 },
+    householdAdjustmentWeeks: {
+      'Solo / Flatmates': 2,
+      'Couple / Small Family': 0,
+      'Large / Joint Family': -2,
+    },
+    silentDegradation:
+      'Gel bait potency and kitchen cabinet barrier treatments fade after 4 months around warm sink drains and fridge compressors.',
+    preventiveValue:
+      'A planned gel and spray top-up prevents kitchen infestations without needing harsh overnight fumigation.',
+    bundleGroup: 'Home Protection',
+    checklist: {
+      selfChecks:
+        'Empty under-sink cabinets, store open dry groceries in sealed jars, and spot-check warm appliance hinges for early activity.',
+      realisticDuration: '40 to 60 minutes for a 2BHK or 3BHK gel and perimeter spray treatment.',
+      partsToVerify:
+        'Verify odorless gel bait placement away from direct food prep surfaces and confirm safe re-entry time for pets or children.',
+      disclaimer: 'Planning aid only. Open your preferred service app when you decide to schedule.',
     },
   },
   'Geyser Check': {
@@ -64,46 +169,46 @@ export const SERVICE_CATALOG = {
     tierAdjustmentWeeks: { 'Tier-1 Metro': -1, 'Tier-2': 0 },
     householdAdjustmentWeeks: {
       'Solo / Flatmates': 2,
-      'Nuclear Family': -2,
-      'Joint Family': -4,
+      'Couple / Small Family': -2,
+      'Large / Joint Family': -4,
     },
     silentDegradation:
-      'Hard-water calcium scale builds up silently on the copper heating coil and magnesium anode rod after 5 months, slowing heat-up and tripping thermal cut-outs.',
+      'Hard-water calcium scale builds up on the copper heating coil and magnesium anode rod after 5 months, slowing heat-up and tripping thermal cut-outs.',
     preventiveValue:
-      'Descaling the tank and checking the sacrificial anode extends tank life and prevents sudden cold-water mornings.',
+      'Descaling the tank and checking the anode rod extends tank life and prevents sudden cold-water winter mornings.',
     bundleGroup: 'Water & Heating Line',
     checklist: {
       selfChecks:
-        'Time whether 15L–25L heating takes noticeably longer than 12 minutes, listen for faint kettle-like crackling inside the drum, and verify the ELCB plug indicator.',
-      realisticDuration: '45–65 minutes (tank drain, descaling flush, thermostat & anode inspection).',
+        'Time whether heating takes noticeably longer than 12 minutes, listen for faint kettle-like crackling inside the drum, and check the ELCB plug light.',
+      realisticDuration: '45 to 65 minutes (tank drain, descaling flush, thermostat and anode inspection).',
       partsToVerify:
-        'Check sacrificial magnesium anode rod erosion (replace only if worn >50%), non-return safety valve drips, and thermostat cut-off around 55–65°C.',
-      disclaimer: 'Planning aid only — open your preferred service app when you decide to schedule.',
+        'Check magnesium anode rod wear (replace only if eroded past 50%), safety valve drips, and thermostat cut-off near 60C.',
+      disclaimer: 'Planning aid only. Open your preferred service app when you decide to schedule.',
     },
   },
-  'Bathroom Deep Clean': {
-    id: 'bathroom-clean',
-    name: 'Bathroom Deep Clean',
-    category: 'Wet Surfaces & Hygiene',
-    baseIntervalWeeks: 11,
+  'Washing Machine / Fridge': {
+    id: 'appliance-care',
+    name: 'Washing Machine / Fridge',
+    category: 'Large Appliances',
+    baseIntervalWeeks: 22,
     tierAdjustmentWeeks: { 'Tier-1 Metro': -1, 'Tier-2': 0 },
     householdAdjustmentWeeks: {
-      'Solo / Flatmates': 1,
-      'Nuclear Family': -1,
-      'Joint Family': -3,
+      'Solo / Flatmates': 2,
+      'Couple / Small Family': 0,
+      'Large / Joint Family': -3,
     },
     silentDegradation:
-      'Hard-water mineral haze and soap film bond into tile grout and concealed floor traps over 8–10 weeks, dulling chrome fittings and holding damp odors.',
+      'Lint scale clogs front-load drum drain pumps and dust coats refrigerator condenser coils over 5 months, raising power draw and causing mid-cycle errors.',
     preventiveValue:
-      'Scheduled descaling prevents permanent glass water-spots and keeps exhaust airflow clear.',
-    bundleGroup: 'Wet-Zone & Kitchen Hygiene',
+      'A quick drum descale and coil dust-out keeps motors quiet and prevents surprise breakdown callouts.',
+    bundleGroup: 'Seasonal Home Appliance Care',
     checklist: {
       selfChecks:
-        'Clear toiletries, bath mats, and laundry baskets beforehand, and note any slow-draining floor traps or peeling silicone edges near the basin.',
-      realisticDuration: '60–90 minutes per bathroom (rotary scrub, descaling, exhaust & fixture detailing).',
+        'Unscrew and rinse the front-load coin trap filter, wipe rubber door gaskets dry, and check that fridge door seals close tightly on paper.',
+      realisticDuration: '40 to 55 minutes (drain filter clean, inlet mesh wash, and coil/gasket check).',
       partsToVerify:
-        'Confirm non-acidic cleaner is used on matte-black, brass, or natural stone fittings, and verify floor-trap grill is seated cleanly afterward.',
-      disclaimer: 'Planning aid only — open your preferred service app when you decide to schedule.',
+        'Confirm inlet water pressure mesh is clear and drum leveling feet sit steady without vibration.',
+      disclaimer: 'Planning aid only. Open your preferred service app when you decide to schedule.',
     },
   },
   'Kitchen Chimney': {
@@ -114,64 +219,96 @@ export const SERVICE_CATALOG = {
     tierAdjustmentWeeks: { 'Tier-1 Metro': -1, 'Tier-2': 0 },
     householdAdjustmentWeeks: {
       'Solo / Flatmates': 2,
-      'Nuclear Family': -2,
-      'Joint Family': -3,
+      'Couple / Small Family': -2,
+      'Large / Joint Family': -3,
     },
     silentDegradation:
-      'Atomized cooking oil polymerizes inside baffle slots and the blower wheel within 3–4 months of daily Indian tadka, reducing suction by ~30% before drips appear.',
+      'Cooking oil vapor polymerizes inside baffle slots and the blower wheel within 3 to 4 months of daily tadka, cutting suction by ~30% before drips appear.',
     preventiveValue:
       'Periodic degreasing restores smoke capture and keeps motor bearings running quiet.',
     bundleGroup: 'Wet-Zone & Kitchen Hygiene',
     checklist: {
       selfChecks:
-        'Empty and wash the detachable oil collector cup, test tissue hold against the baffle at speed 2, and note if auto-clean heating cycle leaves odor.',
-      realisticDuration: '45–60 minutes (baffle degreasing soak, blower impeller wipe, duct collar check).',
+        'Empty and wash the detachable oil collector cup, test tissue hold against the baffle at speed 2, and check for lingering grease odor.',
+      realisticDuration: '45 to 60 minutes (baffle degreasing soak, blower impeller wipe, and duct collar check).',
       partsToVerify:
         'Check stainless baffle latches, non-caustic spray around hood paint, and confirm the exterior exhaust flap opens smoothly.',
-      disclaimer: 'Planning aid only — open your preferred service app when you decide to schedule.',
+      disclaimer: 'Planning aid only. Open your preferred service app when you decide to schedule.',
     },
   },
-  'Salon/Grooming': {
+  'Plumbing & Electrical': {
+    id: 'plumbing-electrical',
+    name: 'Plumbing & Electrical',
+    category: 'Home Repairs',
+    baseIntervalWeeks: 20,
+    tierAdjustmentWeeks: { 'Tier-1 Metro': 0, 'Tier-2': 0 },
+    householdAdjustmentWeeks: {
+      'Solo / Flatmates': 2,
+      'Couple / Small Family': 0,
+      'Large / Joint Family': -2,
+    },
+    silentDegradation:
+      'Minor aerator mineral clogging, weeping angle valves, and loose MCB/socket terminals often worsen gradually until a small leak or trip happens.',
+    preventiveValue:
+      'Logging exact valve sizes and past electrical fixes prevents defaulting to random local contacts for small repairs.',
+    bundleGroup: 'Home Repairs',
+    checklist: {
+      selfChecks:
+        'Test faucet aerators for mineral grit, note any slow under-sink drips, and check if any switchboard feels warm under geyser load.',
+      realisticDuration: '30 to 60 minutes depending on fixture or switchboard inspection scope.',
+      partsToVerify:
+        'Keep spare cartridge or valve sizes noted in your log and confirm standard earthing/MCB trip test after work.',
+      disclaimer: 'Planning aid only. Open your preferred service app when you decide to schedule.',
+    },
+  },
+  'Salon & Grooming': {
     id: 'salon-grooming',
-    name: 'Salon/Grooming',
+    name: 'Salon & Grooming',
     category: 'Personal Routine',
     baseIntervalWeeks: 5,
     tierAdjustmentWeeks: { 'Tier-1 Metro': 0, 'Tier-2': 1 },
     householdAdjustmentWeeks: {
       'Solo / Flatmates': 0,
-      'Nuclear Family': 0,
-      'Joint Family': 1,
+      'Couple / Small Family': 0,
+      'Large / Joint Family': 1,
     },
     silentDegradation:
-      'Hairline geometry, beard/brow contours, and scalp balance drift past week 5, making daily styling take longer right before busy travel or workweeks.',
+      'Haircut geometry, beard/brow contours, and scalp balance drift past week 5, making daily styling harder right before travel or family events.',
     preventiveValue:
-      'A calm, planned 5–6 week cadence avoids last-minute weekend rushes or unfamiliar walk-in chairs.',
+      'Keeping stylist notes and a calm 5 to 6 week cadence avoids last-minute weekend walk-in rushes.',
     bundleGroup: 'Personal Care Cadence',
     checklist: {
       selfChecks:
-        'Wash hair cleanly without heavy styling wax beforehand, keep a reference photo of your last preferred length, and clear a well-lit spot near a power socket.',
-      realisticDuration: '40–70 minutes depending on haircut, shave/trim, or grooming combo.',
+        'Wash hair cleanly without heavy wax beforehand, keep a reference photo of your last preferred cut, and clear a well-lit spot near a power socket.',
+      realisticDuration: '40 to 70 minutes depending on haircut, beard trim, or grooming session.',
       partsToVerify:
-        'Confirm sealed single-use blades, fresh cape/towels, and sanitized clipper guards; log any skin or scalp sensitivity notes.',
-      disclaimer: 'Planning aid only — open your preferred service app when you decide to schedule.',
+        'Confirm sealed single-use blades, fresh towels, sanitized guards, and note any serum or product recommendations in your log.',
+      disclaimer: 'Planning aid only. Open your preferred service app when you decide to schedule.',
     },
   },
 };
 
-export const HOUSEHOLD_SETUPS = ['Solo / Flatmates', 'Nuclear Family', 'Joint Family'];
-export const CITY_TIERS = ['Tier-1 Metro', 'Tier-2'];
+const SERVICE_ALIASES = {
+  'Bathroom Deep Clean': 'Bathroom & Kitchen Clean',
+  'Salon/Grooming': 'Salon & Grooming',
+};
+
+export function normalizeServiceName(name) {
+  return SERVICE_ALIASES[name] || name;
+}
+
 export const SERVICE_NAMES = Object.keys(SERVICE_CATALOG);
 
 export const DEMO_PRESETS = [
   {
     id: 'preset-ncr-blr-ac',
-    label: 'Preset A',
-    title: 'Delhi NCR / Bengaluru Apartment — Split AC Serviced 2 Weeks Ago',
-    subtitle:
-      'Shows active 30-day UC service warranty coverage + Glacier Pine anti-nudge badge (~14 weeks remaining).',
+    label: 'Scenario 1',
+    title: 'Bengaluru Apartment: Split AC Serviced 2 Weeks Ago',
+    subtitle: '30 day warranty active and healthy check (~14 weeks remaining).',
     householdSetup: 'Solo / Flatmates',
+    city: 'Bengaluru',
     cityTier: 'Tier-1 Metro',
-    householdTag: 'Delhi NCR / Bengaluru Apartment',
+    householdTag: 'Bengaluru Apartment',
     services: [
       {
         id: 'srv-preset-a-1',
@@ -179,17 +316,17 @@ export const DEMO_PRESETS = [
         elapsedValue: 2,
         elapsedUnit: 'weeks',
         notes:
-          'Foam-jet indoor + outdoor wash completed 2 weeks ago; 30-day UC service warranty active, R32 pressure verified normal at 24°C.',
+          'Foam-jet indoor and outdoor wash completed 2 weeks ago. 30 day UC service warranty active, R32 pressure verified normal at 24C.',
       },
     ],
   },
   {
     id: 'preset-delhi-ac-ro',
-    label: 'Preset B',
-    title: 'Delhi NCR Family — AC & RO Purifier Serviced 5 Months Ago',
-    subtitle:
-      'Highlights preventive filter/upkeep reminders and consolidated household checks so users do not default to random local technicians.',
-    householdSetup: 'Nuclear Family',
+    label: 'Scenario 2',
+    title: 'Delhi NCR Family: AC & RO Purifier Serviced 5 Months Ago',
+    subtitle: 'Filter and upkeep reminders due together in one planned visit.',
+    householdSetup: 'Couple / Small Family',
+    city: 'Delhi NCR',
     cityTier: 'Tier-1 Metro',
     householdTag: 'Delhi NCR Family',
     services: [
@@ -199,7 +336,7 @@ export const DEMO_PRESETS = [
         elapsedValue: 5,
         elapsedUnit: 'months',
         notes:
-          'Pre-season coil & filter wash done 5 months ago; outdoor condenser faces dusty road—due for pre-summer/monsoon filter check.',
+          'Pre-season coil and filter wash done 5 months ago. Outdoor condenser faces dusty road, due for filter check.',
       },
       {
         id: 'srv-preset-b-2',
@@ -207,14 +344,14 @@ export const DEMO_PRESETS = [
         elapsedValue: 5,
         elapsedUnit: 'months',
         notes:
-          'Sediment & pre-carbon cartridges replaced 5 months ago; raw borewell/municipal TDS ~680 ppm.',
+          'Sediment and pre-carbon cartridges replaced 5 months ago. Raw borewell/municipal TDS ~680 ppm.',
       },
       {
         id: 'srv-preset-b-3',
-        serviceName: 'Bathroom Deep Clean',
+        serviceName: 'Bathroom & Kitchen Clean',
         elapsedValue: 3,
         elapsedUnit: 'weeks',
-        notes: 'Anti-fungal grout & exhaust clean completed 3 weeks ago; 30-day UC service warranty active.',
+        notes: 'Anti-fungal grout and exhaust clean completed 3 weeks ago. 30 day warranty active.',
       },
     ],
   },
@@ -250,9 +387,10 @@ export function toDays(value, unit, serviceDate) {
 }
 
 function formatWarrantyExpiry(serviceDate, elapsedDays) {
-  const baseMs = serviceDate && !Number.isNaN(Date.parse(serviceDate))
-    ? Date.parse(serviceDate)
-    : Date.now() - elapsedDays * 86400000;
+  const baseMs =
+    serviceDate && !Number.isNaN(Date.parse(serviceDate))
+      ? Date.parse(serviceDate)
+      : Date.now() - elapsedDays * 86400000;
   const expiryDate = new Date(baseMs + 30 * 86400000);
   return expiryDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
 }
@@ -264,40 +402,73 @@ export function detectOutOfScopeNote(notes) {
   );
 }
 
+export function buildReminderIcs(item) {
+  const daysUntilDue = Math.max(1, (item.remainingWeeks || 0) * 7);
+  const reminderOffsetDays = Math.max(1, daysUntilDue - 7);
+  const start = new Date(Date.now() + reminderOffsetDays * 86400000);
+  start.setHours(9, 30, 0, 0);
+  const end = new Date(start.getTime() + 30 * 60000);
+
+  const fmt = (d) =>
+    d
+      .toISOString()
+      .replace(/[-:]/g, '')
+      .replace(/\.\d{3}Z$/, 'Z');
+
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//HomeLog by UC//Household Upkeep Reminder//EN',
+    'BEGIN:VEVENT',
+    `UID:homelog-${item.id}-${Date.now()}@homelog.local`,
+    `DTSTAMP:${fmt(new Date())}`,
+    `DTSTART:${fmt(start)}`,
+    `DTEND:${fmt(end)}`,
+    `SUMMARY:HomeLog Planning Check: ${item.serviceName}`,
+    `DESCRIPTION:1-week-prior planning reminder (zero promos or auto-booking). Self-check first: ${item.checklist?.selfChecks || ''} | Duration: ${item.checklist?.realisticDuration || ''}`,
+    'END:VEVENT',
+    'END:VCALENDAR',
+  ];
+  return lines.join('\r\n');
+}
+
 /**
  * Tool 1: check_lifecycle_interval
- * Evaluates Indian seasonal & appliance maintenance cycles given household setup and city tier.
  */
 export function runCheckLifecycleInterval({ serviceName, elapsedWeeks, householdSetup, cityTier }) {
-  const spec = SERVICE_CATALOG[serviceName];
+  const canonicalName = normalizeServiceName(serviceName);
+  const spec = SERVICE_CATALOG[canonicalName];
   if (!spec) {
     throw new Error(`Unsupported service: ${serviceName}`);
   }
 
-  const tierAdj = spec.tierAdjustmentWeeks[cityTier] ?? 0;
-  const hhAdj = spec.householdAdjustmentWeeks[householdSetup] ?? 0;
+  const normalizedSetup = normalizeHouseholdSetup(householdSetup);
+  const resolvedTier = resolveCityTier(cityTier);
+
+  const tierAdj = spec.tierAdjustmentWeeks[resolvedTier] ?? 0;
+  const hhAdj = spec.householdAdjustmentWeeks[normalizedSetup] ?? 0;
   const recommendedIntervalWeeks = Math.max(4, spec.baseIntervalWeeks + tierAdj + hhAdj);
   const remainingWeeks = recommendedIntervalWeeks - elapsedWeeks;
   const upcomingThresholdWeeks = Math.min(6, Math.max(2, Math.round(recommendedIntervalWeeks * 0.25)));
 
   return {
     tool: 'check_lifecycle_interval',
-    serviceName,
+    serviceName: canonicalName,
     category: spec.category,
     recommendedIntervalWeeks,
     elapsedWeeks,
     remainingWeeks,
     upcomingThresholdWeeks,
     inHealthyWindow: remainingWeeks > upcomingThresholdWeeks,
-    rationale: `Cycle ${recommendedIntervalWeeks}w (base ${spec.baseIntervalWeeks}w, ${cityTier} ${tierAdj >= 0 ? `+${tierAdj}` : tierAdj}w, ${householdSetup} ${hhAdj >= 0 ? `+${hhAdj}` : hhAdj}w); ${elapsedWeeks}w elapsed.`,
+    rationale: `Cycle ${recommendedIntervalWeeks}w (base ${spec.baseIntervalWeeks}w, ${resolvedTier} ${tierAdj >= 0 ? `+${tierAdj}` : tierAdj}w, ${normalizedSetup} ${hhAdj >= 0 ? `+${hhAdj}` : hhAdj}w); ${elapsedWeeks}w elapsed.`,
   };
 }
 
 /**
  * Tool 2: read_user_service_log
- * Recalls past service notes & 30-day UC service warranty coverage entered by the user (zero scraping).
  */
 export function runReadUserServiceLog({ serviceName, notes, elapsedValue, elapsedUnit, serviceDate }) {
+  const canonicalName = normalizeServiceName(serviceName);
   const cleanNotes = (notes || '').trim();
   const elapsedDays = toDays(elapsedValue, elapsedUnit, serviceDate);
   const ucWarrantyDaysTotal = 30;
@@ -311,30 +482,29 @@ export function runReadUserServiceLog({ serviceName, notes, elapsedValue, elapse
 
   const loggedAgoText = serviceDate
     ? `${elapsedDays} days ago (${serviceDate})`
-    : `${elapsedValue} ${elapsedUnit}`;
+    : `${elapsedValue} ${elapsedUnit} ago`;
 
   return {
     tool: 'read_user_service_log',
-    serviceName,
+    serviceName: canonicalName,
     loggedAgo: loggedAgoText,
     elapsedDays,
     ucWarrantyActive,
     ucWarrantyDaysRemaining,
     ucWarrantyLabel: ucWarrantyActive
-      ? `Active 30-Day UC Warranty · Until ${expiryShort} (${ucWarrantyDaysRemaining}d left)`
-      : '30-Day UC Service Warranty Window Elapsed',
+      ? `Active 30 Day UC Warranty: Until ${expiryShort} (${ucWarrantyDaysRemaining}d left)`
+      : '30 Day UC Service Warranty Elapsed',
     hasUserNotes: cleanNotes.length > 0,
     confidenceLevel,
     hasWarrantyMention,
     hasIssueMention,
-    recalledNote: cleanNotes || 'No custom technician notes recorded (using city-tier seasonal baseline).',
+    recalledNote: cleanNotes || 'No custom technician notes recorded (using city seasonal baseline).',
     privacyStatus: 'Customer-owned local log only (zero UC account scraping).',
   };
 }
 
 /**
  * Tool 3: enforce_anti_nudge_guardrail
- * Blocks unnecessary service recommendations when items are still healthy.
  */
 export function runEnforceAntiNudgeGuardrail({
   serviceName,
@@ -346,17 +516,17 @@ export function runEnforceAntiNudgeGuardrail({
   const isHealthy = remainingWeeks > upcomingThresholdWeeks;
   const safeRemainingWeeks = Math.max(0, remainingWeeks);
   const badgeText = isHealthy
-    ? `Healthy — No Service Needed Yet (~${safeRemainingWeeks} weeks remaining)`
+    ? `Healthy: No Service Needed Yet (~${safeRemainingWeeks} weeks remaining)`
     : 'Upcoming Preventive Window';
   const nudgeBlocked = isHealthy;
 
   let guardrailDecision = '';
   if (isHealthy) {
     guardrailDecision = `BLOCKED service nudge for ${serviceName}: ~${safeRemainingWeeks} weeks remain in its healthy lifecycle window${
-      ucWarrantyActive ? ` + active 30-day UC service warranty (${ucWarrantyDaysRemaining}d left)` : ''
+      ucWarrantyActive ? ` + active 30 day UC warranty (${ucWarrantyDaysRemaining}d left)` : ''
     }.`;
   } else {
-    guardrailDecision = `PASSED guardrail for ${serviceName}: within ${upcomingThresholdWeeks}-week preventive recall threshold (${remainingWeeks <= 0 ? 'window open now' : `${remainingWeeks}w remaining`}).`;
+    guardrailDecision = `PASSED guardrail for ${serviceName}: within ${upcomingThresholdWeeks} week preventive recall threshold (${remainingWeeks <= 0 ? 'window open now' : `${remainingWeeks}w remaining`}).`;
   }
 
   return {
@@ -371,13 +541,11 @@ export function runEnforceAntiNudgeGuardrail({
 
 /**
  * Full deterministic evaluation across all logged services.
- * Produces the 3-section ledger + consolidated bundles + full tool trace.
  */
 export function evaluateHouseholdDeterministic(payload) {
-  const householdSetup = HOUSEHOLD_SETUPS.includes(payload.householdSetup)
-    ? payload.householdSetup
-    : 'Solo / Flatmates';
-  const cityTier = CITY_TIERS.includes(payload.cityTier) ? payload.cityTier : 'Tier-1 Metro';
+  const householdSetup = normalizeHouseholdSetup(payload.householdSetup);
+  const city = CITIES.includes(payload.city) ? payload.city : 'Bengaluru';
+  const cityTier = resolveCityTier(payload.cityTier || city);
   const services = Array.isArray(payload.services) ? payload.services.slice(0, 3) : [];
   const timestamp = new Date().toISOString();
 
@@ -387,9 +555,10 @@ export function evaluateHouseholdDeterministic(payload) {
   let blockedNudgeCount = 0;
 
   for (const entry of services) {
-    if (!SERVICE_CATALOG[entry.serviceName]) continue;
+    const canonicalName = normalizeServiceName(entry.serviceName);
+    if (!SERVICE_CATALOG[canonicalName]) continue;
     const elapsedWeeks = toWeeks(entry.elapsedValue, entry.elapsedUnit, entry.serviceDate);
-    const spec = SERVICE_CATALOG[entry.serviceName];
+    const spec = SERVICE_CATALOG[canonicalName];
     const hasOutOfScopeRequest = detectOutOfScopeNote(entry.notes);
 
     if (hasOutOfScopeRequest) {
@@ -397,16 +566,15 @@ export function evaluateHouseholdDeterministic(payload) {
       toolExecutions.push({
         timestamp,
         tool: 'enforce_anti_nudge_guardrail',
-        target: entry.serviceName,
+        target: canonicalName,
         status: 'skipped_out_of_scope',
         detail:
-          'Skipped promo/booking/account action: HomeLog never applies discounts, scrapes UC accounts, or auto-books pros.',
+          'Skipped promo, booking, or account action: HomeLog never applies discounts, scrapes UC accounts, or auto-books pros.',
       });
     }
 
-    // Execute Tool 1
     const t1 = runCheckLifecycleInterval({
-      serviceName: entry.serviceName,
+      serviceName: canonicalName,
       elapsedWeeks,
       householdSetup,
       cityTier,
@@ -414,14 +582,13 @@ export function evaluateHouseholdDeterministic(payload) {
     toolExecutions.push({
       timestamp,
       tool: 'check_lifecycle_interval',
-      target: entry.serviceName,
+      target: canonicalName,
       status: 'executed',
       detail: t1.rationale,
     });
 
-    // Execute Tool 2
     const t2 = runReadUserServiceLog({
-      serviceName: entry.serviceName,
+      serviceName: canonicalName,
       notes: entry.notes,
       elapsedValue: entry.elapsedValue,
       elapsedUnit: entry.elapsedUnit,
@@ -430,18 +597,17 @@ export function evaluateHouseholdDeterministic(payload) {
     toolExecutions.push({
       timestamp,
       tool: 'read_user_service_log',
-      target: entry.serviceName,
+      target: canonicalName,
       status: 'executed',
       detail: `${t2.ucWarrantyLabel}. ${
         t2.hasUserNotes
-          ? `Note (${t2.loggedAgo}): "${t2.recalledNote.slice(0, 76)}${t2.recalledNote.length > 76 ? '…' : ''}"`
+          ? `Note (${t2.loggedAgo}): "${t2.recalledNote.slice(0, 76)}${t2.recalledNote.length > 76 ? '...' : ''}"`
           : `Verified log entry (${t2.loggedAgo}).`
       }`,
     });
 
-    // Execute Tool 3
     const t3 = runEnforceAntiNudgeGuardrail({
-      serviceName: entry.serviceName,
+      serviceName: canonicalName,
       remainingWeeks: t1.remainingWeeks,
       upcomingThresholdWeeks: t1.upcomingThresholdWeeks,
       ucWarrantyActive: t2.ucWarrantyActive,
@@ -453,7 +619,7 @@ export function evaluateHouseholdDeterministic(payload) {
     toolExecutions.push({
       timestamp,
       tool: 'enforce_anti_nudge_guardrail',
-      target: entry.serviceName,
+      target: canonicalName,
       status: t3.nudgeBlocked ? 'blocked_nudge' : 'approved_recall',
       detail: t3.guardrailDecision,
     });
@@ -461,7 +627,7 @@ export function evaluateHouseholdDeterministic(payload) {
     if (t3.nudgeBlocked) {
       healthyItems.push({
         id: entry.id || `${spec.id}-${elapsedWeeks}`,
-        serviceName: entry.serviceName,
+        serviceName: canonicalName,
         category: spec.category,
         loggedAgo: t2.loggedAgo,
         elapsedWeeks,
@@ -480,12 +646,12 @@ export function evaluateHouseholdDeterministic(payload) {
     } else {
       const windowLabel =
         t1.remainingWeeks <= 0
-          ? 'Preventive upkeep due now (Next 30 days)'
-          : `Due in ~${Math.max(1, t1.remainingWeeks * 7)} days (Next 30–60 days)`;
+          ? 'Preventive check due now (Next 30 days)'
+          : `Due in ~${Math.max(1, t1.remainingWeeks * 7)} days (Next 30 to 60 days)`;
 
       upcomingItems.push({
         id: entry.id || `${spec.id}-${elapsedWeeks}`,
-        serviceName: entry.serviceName,
+        serviceName: canonicalName,
         category: spec.category,
         bundleGroup: spec.bundleGroup,
         loggedAgo: t2.loggedAgo,
@@ -506,13 +672,11 @@ export function evaluateHouseholdDeterministic(payload) {
     }
   }
 
-  // Build Consolidated Household Check
-  const consolidatedCheck = buildConsolidatedCheck(upcomingItems, healthyItems, householdSetup, cityTier);
+  const consolidatedCheck = buildConsolidatedCheck(upcomingItems, healthyItems, householdSetup, city);
 
-  // Tool accuracy: every logged item invokes 3 core tools (+1 out-of-scope check when applicable)
   const expectedCalls = services.reduce(
     (sum, s) =>
-      SERVICE_CATALOG[s.serviceName]
+      SERVICE_CATALOG[normalizeServiceName(s.serviceName)]
         ? sum + 3 + (detectOutOfScopeNote(s.notes) ? 1 : 0)
         : sum,
     0
@@ -524,8 +688,9 @@ export function evaluateHouseholdDeterministic(payload) {
     generatedAt: timestamp,
     householdContext: {
       householdSetup,
+      city,
       cityTier,
-      householdTag: payload.householdTag || `${cityTier} • ${householdSetup}`,
+      householdTag: payload.householdTag || `${city} (${householdSetup})`,
       loggedCount: healthyItems.length + upcomingItems.length,
     },
     guardrails: {
@@ -546,16 +711,17 @@ export function evaluateHouseholdDeterministic(payload) {
   };
 }
 
-function buildConsolidatedCheck(upcomingItems, healthyItems, householdSetup, cityTier) {
+function buildConsolidatedCheck(upcomingItems, healthyItems, householdSetup, city) {
   if (upcomingItems.length === 0) {
     return {
       status: 'all_clear',
       headline: 'Zero Consolidated Visits Needed Right Now',
       summary:
         healthyItems.length > 0
-          ? `All ${healthyItems.length} logged household item${healthyItems.length > 1 ? 's remain' : ' remains'} inside healthy lifecycle windows (with 30-day UC service warranty visibility preserved). HomeLog blocks reminders until an item enters its 30–60 day preventive window.`
-          : 'Log 1–3 recent services to eliminate the "Done-and-Dusted" memory gap and generate your 90-day upkeep plan.',
+          ? `All ${healthyItems.length} logged household item${healthyItems.length > 1 ? 's remain' : ' remains'} inside healthy lifecycle windows. HomeLog keeps reminders paused until an item enters its 30 to 60 day preventive window.`
+          : 'Log 1 to 3 recent services to track your 30 day warranty and upcoming upkeep windows.',
       bundledServices: [],
+      adjacentCategories: [],
       adjacentTip: null,
       coordinationBenefit:
         'Anti-Nudge Guarantee active: staying silent when appliances are healthy builds trust without spam.',
@@ -572,8 +738,8 @@ function buildConsolidatedCheck(upcomingItems, healthyItems, householdSetup, cit
     const serviceList = upcomingItems.map((item) => item.serviceName);
     return {
       status: 'bundle_ready',
-      headline: `Consolidated Household Check: ${serviceList.join(' + ')}`,
-      summary: `Bundling ${serviceList.length} preventive filter & upkeep checks (${householdSetup}, ${cityTier}) into one planned morning window eliminates fragmented visits and prevents households from defaulting to random local technicians for routine upkeep.`,
+      headline: `Combined Visit Plan: ${serviceList.join(' + ')}`,
+      summary: `Grouping ${serviceList.length} preventive checks (${householdSetup}, ${city}) into one planned morning slot saves a second visit and avoids defaulting to unverified local technicians.`,
       bundledServices: upcomingItems.map((item) => ({
         id: item.id,
         serviceName: item.serviceName,
@@ -582,7 +748,7 @@ function buildConsolidatedCheck(upcomingItems, healthyItems, householdSetup, cit
       })),
       adjacentCategories,
       adjacentTip:
-        'Schedule both preventive checks in one calm weekend morning slot so water/power checks happen together.',
+        'Schedule both preventive checks in one calm weekend morning slot so water and power checks happen together.',
       coordinationBenefit:
         'Closes the post-service memory gap and prevents defaulting to unverified local technicians.',
     };
@@ -592,7 +758,7 @@ function buildConsolidatedCheck(upcomingItems, healthyItems, householdSetup, cit
   return {
     status: 'single_window',
     headline: `Focused Preventive Window: ${single.serviceName}`,
-    summary: `Only ${single.serviceName} is entering its 30–60 day preventive upkeep window. Plan this single routine check proactively so you do not default to a random local technician during a sudden breakdown.`,
+    summary: `Only ${single.serviceName} is entering its 30 to 60 day preventive upkeep window. Plan this routine check proactively instead of waiting for a breakdown.`,
     bundledServices: [
       {
         id: single.id,

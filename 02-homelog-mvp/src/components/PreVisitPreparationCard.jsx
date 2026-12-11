@@ -39,7 +39,7 @@ export default function PreVisitPreparationCard({
           type="button"
           onClick={onClose}
           aria-label="Close checklist"
-          className="absolute right-0 top-0 inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#EBEBED] bg-[#F7F7F8] text-[#52525B] hover:text-[#0F0F0F] dark:border-[#27272A] dark:bg-[#17171A] dark:text-[#A1A1AA] dark:hover:text-[#FFFFFF]"
+          className="absolute right-0 top-0 inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E4E4E7] bg-[#F8F8FA] text-[#52525B] hover:text-[#0F0F0F] dark:border-[#27272A] dark:bg-[#1F1F24] dark:text-[#A1A1AA] dark:hover:text-[#FFFFFF]"
         >
           <X className="h-4 w-4" />
         </button>
@@ -94,13 +94,13 @@ export default function PreVisitPreparationCard({
           </div>
           <p className="mt-2 text-xs font-medium leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
             {selectedItem.recalledNote ||
-              'Keep your previous visit details handy — zero auto-booking or surprise add-ons.'}
+              'Keep your previous visit details handy. Zero auto-booking or surprise add-ons.'}
           </p>
         </div>
       </div>
 
       {/* Centered Disclaimer */}
-      <div className="mt-4 rounded-xl border border-[#EBEBED] bg-[#F7F7F8] px-4 py-3 text-center text-xs font-bold text-[#0F0F0F] dark:border-[#27272A] dark:bg-[#17171A] dark:text-[#FFFFFF]">
+      <div className="mt-4 rounded-xl border border-[#E4E4E7] bg-[#F8F8FA] px-4 py-3 text-center text-xs font-bold text-[#0F0F0F] dark:border-[#27272A] dark:bg-[#1F1F24] dark:text-[#FFFFFF]">
         {checklist.disclaimer}
       </div>
     </section>

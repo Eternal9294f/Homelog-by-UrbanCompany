@@ -3,9 +3,10 @@
 @tailwind utilities;
 
 :root {
-  --bg-canvas: #FFFFFF;
-  --bg-surface: #F7F7F8;
-  --border-hairline: #EBEBED;
+  --bg-canvas: #F4F4F6;
+  --bg-card: #FFFFFF;
+  --bg-surface: #F8F8FA;
+  --border-hairline: #E4E4E7;
   --ink-primary: #0F0F0F;
   --ink-muted: #52525B;
   --cta-bg: #0F0F0F;
@@ -16,8 +17,9 @@
 }
 
 html.dark {
-  --bg-canvas: #0F0F0F;
-  --bg-surface: #17171A;
+  --bg-canvas: #09090B;
+  --bg-card: #16161A;
+  --bg-surface: #1F1F24;
   --border-hairline: #27272A;
   --ink-primary: #FFFFFF;
   --ink-muted: #A1A1AA;
@@ -44,9 +46,9 @@ html.dark {
 }
 
 .uc-card {
-  background-color: var(--bg-canvas);
+  background-color: var(--bg-card);
   border: 1px solid var(--border-hairline);
-  border-radius: 14px;
+  border-radius: 16px;
   box-shadow: none;
   transition: background-color 180ms ease, border-color 180ms ease;
 }
@@ -60,7 +62,7 @@ html.dark {
 }
 
 .uc-input {
-  background-color: var(--bg-canvas);
+  background-color: var(--bg-card);
   border: 1px solid var(--border-hairline);
   border-radius: 10px;
   color: var(--ink-primary);
