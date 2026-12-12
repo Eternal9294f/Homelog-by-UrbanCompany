@@ -214,7 +214,7 @@ export default function App() {
       <div className="relative z-10 max-w-[560px] mx-auto px-4 py-8">
         <DispatchHeader
           theme={theme}
-          onToggleTheme={() => setTheme(isDark ? 'light' : 'dark')}
+          onChangeTheme={setTheme}
           showSnow={showSnow}
           onToggleSnow={() => setShowSnow((s) => !s)}
         />
