@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post-Booking Save Entry | HomeLog by UC</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cool-mist': '#F4F4F6',
+        'crisp-white': '#FFFFFF',
+        'hairline-border': '#E4E4E7',
+        'jet-black': '#0F0F0F',
+        'on-jet-black': '#FFFFFF',
+        'royal-indigo': '#6E42E5',
+        'on-royal-indigo': '#FFFFFF',
+        'indigo-tint': '#F3EFFE',
+        'on-indigo-tint': '#5B21B6',
+        'indigo-border': '#DDD6FE',
+        'emerald-fill': '#ECFDF5',
+        'on-emerald-fill': '#15803D',
+        'emerald-dot': '#16A34A',
+        'emerald-border': '#BBF7D0',
+        'muted-ink': '#52525B',
+        'subtle-ink': '#63636E',
+        'light-primary': '#0F0F0F',
+        'light-on-primary': '#FFFFFF',
+        'light-accent': '#6E42E5',
+        'light-on-accent': '#FFFFFF',
+        'light-surface': '#F4F4F6',
+        'light-on-surface': '#0F0F0F',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#0F0F0F',
+        'light-surface-muted': '#F4F4F6',
+        'light-on-surface-muted': '#52525B',
+        'light-outline': '#E4E4E7',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+        'section': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '800' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-cool-mist text-jet-black font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-cool-mist flex flex-col justify-between px-page-margin py-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div class="flex flex-col gap-gutter-md">
+      <!-- Centered Top Brand Header -->
+      <div class="relative flex flex-col items-center">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close receipt" class="absolute left-0 top-0 inline-flex items-center justify-center w-9 h-9 rounded-full bg-crisp-white border border-hairline-border text-jet-black transition-colors duration-state-change ease-state-change hover:bg-hairline-border">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+
+        <header class="text-center flex flex-col items-center gap-1 pt-gutter-xs">
+          <div class="flex items-center justify-center gap-2.5">
+            <div class="w-10 h-10 rounded-DEFAULT bg-jet-black text-on-jet-black flex flex-col items-center justify-center shrink-0" aria-hidden="true">
+              <svg width="20" height="7" viewBox="0 0 20 7" fill="none" xmlns="http://www.w3.org/2000/svg" class="mb-0.5">
+                <path d="M2 5.5L10 1.5L18 5.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+              <span class="font-headline text-label-md leading-none tracking-tight text-on-jet-black" data-design-text-token="label-md">HL</span>
+            </div>
+            <span class="font-headline text-headline-lg text-jet-black leading-none" data-design-text-token="headline-lg">HomeLog</span>
+          </div>
+          <span class="font-label text-label-sm uppercase tracking-widest text-royal-indigo mt-0.5" data-design-text-token="label-sm">BY URBAN COMPANY</span>
+          <p class="font-body text-body-sm text-subtle-ink" data-design-text-token="body-sm">Post-service home diary</p>
+        </header>
+      </div>
+
+      <!-- Service Completed Badge -->
+      <section class="flex flex-col items-center text-center gap-1">
+        <div class="inline-flex items-center gap-1.5 bg-emerald-fill border border-emerald-border rounded-full px-3.5 py-1.5 text-on-emerald-fill">
+          <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Service Completed</span>
+        </div>
+        <p class="font-body text-body-sm text-subtle-ink tabular-nums" data-design-text-token="body-sm">UC Booking #UC-84920 • Delhi NCR</p>
+      </section>
+
+      <!-- Split AC Foam-Jet Service Receipt Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-crisp-white border border-hairline-border rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex flex-col gap-0.5">
+            <h1 class="font-title text-title-md text-jet-black" data-design-text-token="title-md">Split AC Foam-Jet Service</h1>
+            <p class="font-body text-body-sm text-muted-ink tabular-nums" data-design-text-token="body-sm">Master Bedroom • Dec 12, 2026</p>
+          </div>
+          <span class="inline-flex items-center gap-1 bg-emerald-fill border border-emerald-border rounded-full px-2.5 py-1 font-label text-label-md text-on-emerald-fill tabular-nums" data-design-text-token="label-md">
+            Rs. 599 Paid
+          </span>
+        </div>
+
+        <div class="h-px bg-hairline-border w-full"></div>
+
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <div class="flex items-center text-jet-black" aria-label="5 out of 5 stars">
+              <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            </div>
+            <span class="font-label text-label-md text-jet-black tabular-nums" data-design-text-token="label-md">5★ Rating Submitted</span>
+          </div>
+          <span class="font-body text-body-sm text-subtle-ink" data-design-text-token="body-sm">UPI Verified</span>
+        </div>
+      </article>
+
+      <!-- Save to HomeLog Note Box Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-crisp-white border border-hairline-border rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+        <header class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-sm bg-jet-black text-on-jet-black font-headline text-label-md" data-design-text-token="label-md">HL</span>
+            <h2 class="font-title text-title-md text-jet-black" data-design-text-token="title-md">Save to HomeLog</h2>
+          </div>
+          <span class="font-label text-label-md text-royal-indigo tabular-nums" data-design-text-token="label-md">180-Day Cadence</span>
+        </header>
+
+        <p class="font-body text-body-sm text-muted-ink text-pretty" data-design-text-token="body-sm">
+          Keep a local record of what was serviced and pause booking nudges until routine upkeep is due.
+        </p>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="receipt-visit-notes" class="font-label text-label-md text-jet-black" data-design-text-token="label-md">Visit Notes (Optional)</label>
+          <textarea id="receipt-visit-notes" rows="2" class="w-full rounded-md border border-hairline-border bg-cool-mist px-3 py-2 font-body text-body-sm text-jet-black focus:border-royal-indigo focus:ring-0">Indoor coil cleaned, cooling verified at 24C</textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm pt-1">
+          <div class="bg-cool-mist border border-hairline-border rounded-md px-3 py-2 flex flex-col gap-0.5">
+            <span class="font-label text-label-sm uppercase tracking-wider text-subtle-ink" data-design-text-token="label-sm">Next Check</span>
+            <span class="font-label text-label-md text-jet-black tabular-nums" data-design-text-token="label-md">~180 days</span>
+          </div>
+          <div class="bg-cool-mist border border-hairline-border rounded-md px-3 py-2 flex flex-col gap-0.5">
+            <span class="font-label text-label-sm uppercase tracking-wider text-subtle-ink" data-design-text-token="label-sm">Prompt Mode</span>
+            <span class="font-label text-label-md text-on-emerald-fill" data-design-text-token="label-md">Nudges Paused</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Guardrail Note + Full-Width Save Visit to HomeLog CTA -->
+    <footer class="mt-auto pt-gutter-md flex flex-col gap-gutter-sm text-center">
+      <p class="font-body text-body-sm text-subtle-ink text-pretty" data-design-text-token="body-sm">
+        Protected by HomeLog Guardrails: Zero discounts, zero auto-booking, zero spam.
+      </p>
+      <a href="../homelog-tab/HomeLogTab.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 bg-jet-black text-on-jet-black font-label px-5 py-3.5 rounded-md transition-opacity duration-state-change ease-state-change hover:opacity-90">
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Save Visit to HomeLog</span>
+      </a>
+    </footer>
+
+  </div>
+
+</body></html>

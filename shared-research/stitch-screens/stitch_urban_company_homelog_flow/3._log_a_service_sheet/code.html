@@ -1,0 +1,260 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log a Service Sheet | HomeLog by UC</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cool-mist': '#F4F4F6',
+        'crisp-white': '#FFFFFF',
+        'hairline-border': '#E4E4E7',
+        'jet-black': '#0F0F0F',
+        'on-jet-black': '#FFFFFF',
+        'royal-indigo': '#6E42E5',
+        'on-royal-indigo': '#FFFFFF',
+        'indigo-tint': '#F3EFFE',
+        'on-indigo-tint': '#5B21B6',
+        'indigo-border': '#DDD6FE',
+        'emerald-fill': '#ECFDF5',
+        'on-emerald-fill': '#15803D',
+        'emerald-dot': '#16A34A',
+        'emerald-border': '#BBF7D0',
+        'muted-ink': '#52525B',
+        'subtle-ink': '#63636E',
+        'light-primary': '#0F0F0F',
+        'light-on-primary': '#FFFFFF',
+        'light-accent': '#6E42E5',
+        'light-on-accent': '#FFFFFF',
+        'light-surface': '#F4F4F6',
+        'light-on-surface': '#0F0F0F',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#0F0F0F',
+        'light-surface-muted': '#F4F4F6',
+        'light-on-surface-muted': '#52525B',
+        'light-outline': '#E4E4E7',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+        'section': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '800' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-cool-mist text-jet-black font-body antialiased">
+  <div class="relative min-h-[884px] w-full max-w-[390px] mx-auto bg-cool-mist flex flex-col justify-end overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Dimmed Master Ledger Backdrop Behind Top of Sheet -->
+    <div aria-hidden="true" class="absolute inset-0 px-page-margin pt-gutter-lg flex flex-col gap-gutter-md select-none pointer-events-none">
+      <div class="text-center flex flex-col items-center gap-1 pt-gutter-xs">
+        <div class="flex items-center justify-center gap-2.5">
+          <div class="w-10 h-10 rounded-DEFAULT bg-jet-black text-on-jet-black flex flex-col items-center justify-center shrink-0">
+            <svg width="20" height="7" viewBox="0 0 20 7" fill="none" xmlns="http://www.w3.org/2000/svg" class="mb-0.5">
+              <path d="M2 5.5L10 1.5L18 5.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span class="font-headline text-label-md leading-none tracking-tight text-on-jet-black">HL</span>
+          </div>
+          <span class="font-headline text-headline-lg text-jet-black leading-none">HomeLog</span>
+        </div>
+        <span class="font-label text-label-sm uppercase tracking-widest text-royal-indigo mt-0.5">BY URBAN COMPANY</span>
+        <p class="font-body text-body-sm text-subtle-ink">Post-service home diary</p>
+      </div>
+
+      <div class="flex items-center justify-between gap-2">
+        <div class="inline-flex items-center gap-1.5 bg-crisp-white border border-hairline-border rounded-full px-3 py-1.5">
+          <span class="font-label text-label-md text-jet-black">Delhi NCR • Solo / Flatmates</span>
+        </div>
+        <div class="bg-jet-black text-on-jet-black font-label text-label-md px-3.5 py-2 rounded-full">+ Log a Service</div>
+      </div>
+
+      <div class="bg-crisp-white border border-hairline-border rounded-md px-4 py-3 flex items-center justify-between">
+        <span class="font-title text-title-md text-jet-black">Split AC (Bedroom)</span>
+        <span class="bg-emerald-fill text-on-emerald-fill rounded-full px-2.5 py-1 font-label text-label-md">Healthy</span>
+      </div>
+    </div>
+
+    <!-- Dimming Scrim (bg-black/40) -->
+    <div aria-hidden="true" class="absolute inset-0 bg-black/40"></div>
+
+    <!-- Bottom Sheet Container -->
+    <main class="relative z-10 bg-crisp-white border-t border-hairline-border rounded-t-lg px-page-margin pt-gutter-md pb-gutter-lg flex flex-col gap-gutter-md mt-20">
+
+      <!-- Sheet Handle & Header -->
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="w-10 h-1 rounded-full bg-hairline-border mx-auto"></div>
+        <header class="flex items-center justify-between gap-2 pt-0.5">
+          <h1 class="font-headline text-headline-md text-jet-black" data-design-text-token="headline-md">Log a Service</h1>
+          <a href="../homelog-tab/HomeLogTab.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Close sheet" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-crisp-white border border-hairline-border text-jet-black">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </a>
+        </header>
+
+        <!-- Privacy Banner -->
+        <div class="bg-cool-mist border border-hairline-border rounded-md px-3 py-2 flex items-center gap-2">
+          <span class="material-symbols-outlined text-[16px] text-subtle-ink shrink-0" aria-hidden="true">lock</span>
+          <p class="font-body text-body-sm text-muted-ink text-pretty" data-design-text-token="body-sm">
+            Private to your home diary. Zero auto-booking, zero promo spam.
+          </p>
+        </div>
+      </div>
+
+      <!-- Form Inputs -->
+      <form class="flex flex-col gap-gutter-md" onsubmit="return false;">
+
+        <!-- Household Type (Single 3-Column Equal-Width Row) -->
+        <div class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-jet-black" data-design-text-token="label-md">Household Type</span>
+          <div class="grid grid-cols-3 gap-2" id="household-pills">
+            <button type="button" class="hh-pill py-2 px-2 rounded-md border border-jet-black bg-jet-black text-on-jet-black font-label text-label-md text-center" data-design-text-token="label-md">Solo</button>
+            <button type="button" class="hh-pill py-2 px-2 rounded-md border border-hairline-border bg-cool-mist text-jet-black font-label text-label-md text-center" data-design-text-token="label-md">Small Family</button>
+            <button type="button" class="hh-pill py-2 px-2 rounded-md border border-hairline-border bg-cool-mist text-jet-black font-label text-label-md text-center" data-design-text-token="label-md">Joint Family</button>
+          </div>
+        </div>
+
+        <!-- City Selector & Completion Date Row -->
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-1.5">
+            <label for="city-select" class="font-label text-label-md text-jet-black" data-design-text-token="label-md">City</label>
+            <select id="city-select" class="w-full rounded-md border border-hairline-border bg-cool-mist px-3 py-2.5 font-body text-body-sm text-jet-black focus:border-royal-indigo focus:ring-0">
+              <option value="Delhi NCR" selected>Delhi NCR</option>
+              <option value="Bengaluru">Bengaluru</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Hyderabad">Hyderabad</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="weeks-ago-select" class="font-label text-label-md text-jet-black" data-design-text-token="label-md">Completed</label>
+            <select id="weeks-ago-select" class="w-full rounded-md border border-hairline-border bg-cool-mist px-3 py-2.5 font-body text-body-sm text-jet-black tabular-nums focus:border-royal-indigo focus:ring-0">
+              <option value="2 weeks ago" selected>2 weeks ago</option>
+              <option value="1 month ago">1 month ago</option>
+              <option value="3 months ago">3 months ago</option>
+              <option value="5 months ago">5 months ago</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- UC Service Category Dropdown (All 12 Core Categories) -->
+        <div class="flex flex-col gap-1.5">
+          <label for="category-select" class="font-label text-label-md text-jet-black" data-design-text-token="label-md">UC Service Category (12 Core Services)</label>
+          <select id="category-select" class="w-full rounded-md border border-hairline-border bg-cool-mist px-3 py-2.5 font-body text-body-sm text-jet-black focus:border-royal-indigo focus:ring-0">
+            <option value="Split/Window AC" selected>Split/Window AC</option>
+            <option value="RO Water Purifier">RO Water Purifier</option>
+            <option value="Geyser">Geyser</option>
+            <option value="Kitchen Chimney">Kitchen Chimney</option>
+            <option value="Washing Machine/Fridge">Washing Machine/Fridge</option>
+            <option value="Bathroom &amp; Kitchen Deep Clean">Bathroom &amp; Kitchen Deep Clean</option>
+            <option value="Sofa &amp; Carpet Shampooing">Sofa &amp; Carpet Shampooing</option>
+            <option value="Full Home Pest Control">Full Home Pest Control</option>
+            <option value="Plumbing">Plumbing</option>
+            <option value="Electrician">Electrician</option>
+            <option value="Salon at Home Women">Salon at Home Women</option>
+            <option value="Men&#39;s Haircut &amp; Grooming">Men&#39;s Haircut &amp; Grooming</option>
+          </select>
+        </div>
+
+        <!-- Optional Visit Notes -->
+        <div class="flex flex-col gap-1.5">
+          <label for="visit-notes" class="font-label text-label-md text-jet-black" data-design-text-token="label-md">Visit Notes (Optional)</label>
+          <textarea id="visit-notes" rows="2" placeholder="e.g., Indoor coil cleaned, cooling verified at 24C" class="w-full rounded-md border border-hairline-border bg-cool-mist px-3 py-2 font-body text-body-sm text-jet-black focus:border-royal-indigo focus:ring-0"></textarea>
+        </div>
+
+        <!-- Primary CTA -->
+        <div class="pt-1">
+          <a href="../homelog-tab/HomeLogTab.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 bg-jet-black text-on-jet-black font-label px-5 py-3.5 rounded-md transition-opacity duration-state-change ease-state-change hover:opacity-90">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Save &amp; Check Home</span>
+          </a>
+        </div>
+
+      </form>
+
+      <!-- Pinned Subtle Guardrail Footer Note -->
+      <p class="mt-auto text-center font-body text-body-sm text-subtle-ink text-pretty" data-design-text-token="body-sm">
+        Protected by HomeLog Guardrails: Zero discounts, zero auto-booking, zero spam.
+      </p>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var pills = document.querySelectorAll('.hh-pill');
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          pills.forEach(function (p) {
+            p.classList.remove('bg-jet-black', 'text-on-jet-black', 'border-jet-black');
+            p.classList.add('bg-cool-mist', 'text-jet-black', 'border-hairline-border');
+          });
+          pill.classList.remove('bg-cool-mist', 'text-jet-black', 'border-hairline-border');
+          pill.classList.add('bg-jet-black', 'text-on-jet-black', 'border-jet-black');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

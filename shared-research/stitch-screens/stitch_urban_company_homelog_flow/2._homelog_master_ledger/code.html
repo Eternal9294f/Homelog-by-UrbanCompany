@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HomeLog Master Ledger | HomeLog by UC</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cool-mist': '#F4F4F6',
+        'crisp-white': '#FFFFFF',
+        'hairline-border': '#E4E4E7',
+        'jet-black': '#0F0F0F',
+        'on-jet-black': '#FFFFFF',
+        'royal-indigo': '#6E42E5',
+        'on-royal-indigo': '#FFFFFF',
+        'indigo-tint': '#F3EFFE',
+        'on-indigo-tint': '#5B21B6',
+        'indigo-border': '#DDD6FE',
+        'emerald-fill': '#ECFDF5',
+        'on-emerald-fill': '#15803D',
+        'emerald-dot': '#16A34A',
+        'emerald-border': '#BBF7D0',
+        'muted-ink': '#52525B',
+        'subtle-ink': '#63636E',
+        'light-primary': '#0F0F0F',
+        'light-on-primary': '#FFFFFF',
+        'light-accent': '#6E42E5',
+        'light-on-accent': '#FFFFFF',
+        'light-surface': '#F4F4F6',
+        'light-on-surface': '#0F0F0F',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#0F0F0F',
+        'light-surface-muted': '#F4F4F6',
+        'light-on-surface-muted': '#52525B',
+        'light-outline': '#E4E4E7',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+        'section': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '800' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-cool-mist text-jet-black font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-cool-mist flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-gutter-md flex flex-col gap-gutter-md">
+
+      <!-- Centered Top Brand Header -->
+      <header class="text-center flex flex-col items-center gap-1 pt-gutter-xs">
+        <div class="flex items-center justify-center gap-2.5">
+          <div class="w-10 h-10 rounded-DEFAULT bg-jet-black text-on-jet-black flex flex-col items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="20" height="7" viewBox="0 0 20 7" fill="none" xmlns="http://www.w3.org/2000/svg" class="mb-0.5">
+              <path d="M2 5.5L10 1.5L18 5.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span class="font-headline text-label-md leading-none tracking-tight text-on-jet-black" data-design-text-token="label-md">HL</span>
+          </div>
+          <span class="font-headline text-headline-lg text-jet-black leading-none" data-design-text-token="headline-lg">HomeLog</span>
+        </div>
+        <span class="font-label text-label-sm uppercase tracking-widest text-royal-indigo mt-0.5" data-design-text-token="label-sm">BY URBAN COMPANY</span>
+        <p class="font-body text-body-sm text-subtle-ink" data-design-text-token="body-sm">Post-service home diary</p>
+      </header>
+
+      <!-- Top Bar: City/Household Pill + Log a Service CTA -->
+      <section class="flex items-center justify-between gap-2">
+        <div class="inline-flex items-center gap-1.5 bg-crisp-white border border-hairline-border rounded-full px-3 py-1.5 min-w-0">
+          <span class="material-symbols-outlined text-[15px] text-subtle-ink shrink-0" aria-hidden="true">location_on</span>
+          <span class="font-label text-label-md text-jet-black truncate" data-design-text-token="label-md">Delhi NCR • Solo / Flatmates</span>
+        </div>
+
+        <a href="../log-service-sheet/LogServiceSheet.html" data-component-id="button-primary-pill" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-1 bg-jet-black text-on-jet-black font-label px-3.5 py-2 rounded-full shrink-0 transition-opacity duration-state-change ease-state-change hover:opacity-90">
+          <span class="font-label text-label-md" data-design-text-token="label-md">+ Log a Service</span>
+        </a>
+      </section>
+
+      <!-- 2-Option Sample Switcher -->
+      <div class="grid grid-cols-2 gap-1.5 bg-crisp-white border border-hairline-border rounded-md p-1" role="tablist" aria-label="Sample household profiles">
+        <button type="button" role="tab" aria-selected="true" class="sample-tab py-1.5 px-3 rounded-sm bg-jet-black text-on-jet-black font-label text-label-md text-center transition-colors duration-state-change" data-design-text-token="label-md">
+          Renter 2BHK
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="sample-tab py-1.5 px-3 rounded-sm bg-crisp-white text-muted-ink font-label text-label-md text-center transition-colors duration-state-change hover:bg-cool-mist" data-design-text-token="label-md">
+          Family Home
+        </button>
+      </div>
+
+      <!-- 3 Compact Service Cards -->
+      <section class="flex flex-col gap-gutter-sm" aria-label="Logged household services">
+
+        <!-- Card 1: Split AC (Bedroom) -->
+        <a href="../healthy-state-shield/HealthyStateShield.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-crisp-white border border-hairline-border rounded-md px-4 py-3 flex items-center justify-between gap-2.5 transition-colors duration-state-change ease-state-change hover:border-jet-black/30">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-DEFAULT bg-cool-mist border border-hairline-border flex items-center justify-center text-jet-black shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">ac_unit</span>
+            </div>
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <h1 class="font-title text-title-md text-jet-black" data-design-text-token="title-md">Split AC (Bedroom)</h1>
+              <p class="font-body text-body-sm text-subtle-ink tabular-nums" data-design-text-token="body-sm">Serviced 14 days ago</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="inline-flex items-center gap-1.5 bg-emerald-fill border border-emerald-border text-on-emerald-fill rounded-full px-2.5 py-1 font-label text-label-md" data-design-text-token="label-md">
+              <span class="w-2 h-2 rounded-full bg-emerald-dot shrink-0"></span>
+              Healthy
+            </span>
+            <span class="material-symbols-outlined text-[18px] text-subtle-ink" aria-hidden="true">chevron_right</span>
+          </div>
+        </a>
+
+        <!-- Card 2: RO Water Purifier -->
+        <a href="../upcoming-care-window/UpcomingCareWindow.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-crisp-white border border-hairline-border rounded-md px-4 py-3 flex items-center justify-between gap-2.5 transition-colors duration-state-change ease-state-change hover:border-jet-black/30">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-DEFAULT bg-cool-mist border border-hairline-border flex items-center justify-center text-jet-black shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">water_drop</span>
+            </div>
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <h2 class="font-title text-title-md text-jet-black" data-design-text-token="title-md">RO Water Purifier</h2>
+              <p class="font-body text-body-sm text-subtle-ink tabular-nums" data-design-text-token="body-sm">Serviced 142 days ago</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="inline-flex items-center gap-1.5 bg-indigo-tint border border-indigo-border text-on-indigo-tint rounded-full px-2.5 py-1 font-label text-label-md tabular-nums" data-design-text-token="label-md">
+              <span class="w-2 h-2 rounded-full bg-royal-indigo shrink-0"></span>
+              Due in 8 days
+            </span>
+            <span class="material-symbols-outlined text-[18px] text-subtle-ink" aria-hidden="true">chevron_right</span>
+          </div>
+        </a>
+
+        <!-- Card 3: Kitchen Chimney -->
+        <a href="../healthy-state-shield/HealthyStateShield.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-crisp-white border border-hairline-border rounded-md px-4 py-3 flex items-center justify-between gap-2.5 transition-colors duration-state-change ease-state-change hover:border-jet-black/30">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-DEFAULT bg-cool-mist border border-hairline-border flex items-center justify-center text-jet-black shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">air</span>
+            </div>
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <h2 class="font-title text-title-md text-jet-black" data-design-text-token="title-md">Kitchen Chimney</h2>
+              <p class="font-body text-body-sm text-subtle-ink tabular-nums" data-design-text-token="body-sm">Serviced 48 days ago</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="inline-flex items-center gap-1.5 bg-emerald-fill border border-emerald-border text-on-emerald-fill rounded-full px-2.5 py-1 font-label text-label-md" data-design-text-token="label-md">
+              <span class="w-2 h-2 rounded-full bg-emerald-dot shrink-0"></span>
+              Healthy
+            </span>
+            <span class="material-symbols-outlined text-[18px] text-subtle-ink" aria-hidden="true">chevron_right</span>
+          </div>
+        </a>
+
+      </section>
+
+      <!-- Compact "How HomeLog Works" 1-Line Summary Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-crisp-white border border-hairline-border rounded-md px-4 py-3 flex items-center gap-2.5">
+        <span class="material-symbols-outlined text-[18px] text-royal-indigo shrink-0" aria-hidden="true">info</span>
+        <p class="font-body text-body-sm text-muted-ink text-pretty" data-design-text-token="body-sm">
+          <strong class="font-label text-jet-black">How HomeLog Works:</strong> Logs past visits locally and pauses nudges until upkeep is due.
+        </p>
+      </article>
+
+      <!-- Collapsed "How HomeLog Decided • Guardrail Log" Row -->
+      <div class="mt-auto flex flex-col gap-gutter-sm">
+        <button id="guardrail-toggle" type="button" aria-expanded="false" class="w-full bg-crisp-white border border-hairline-border rounded-md px-4 py-2.5 flex items-center justify-between gap-2 text-left transition-colors duration-state-change hover:bg-crisp-white/80">
+          <span class="font-label text-label-md text-jet-black" data-design-text-token="label-md">How HomeLog Decided • Guardrail Log</span>
+          <span id="guardrail-chevron" class="material-symbols-outlined text-[18px] text-subtle-ink" aria-hidden="true">expand_more</span>
+        </button>
+
+        <div id="guardrail-details" hidden class="bg-crisp-white border border-hairline-border rounded-md px-4 py-3 flex flex-col gap-1">
+          <p class="font-body text-body-sm text-muted-ink tabular-nums" data-design-text-token="body-sm">2 Healthy items suppressed from booking prompts; 1 item in 30-day care window.</p>
+        </div>
+
+        <p class="text-center font-body text-body-sm text-subtle-ink text-pretty" data-design-text-token="body-sm">
+          Protected by HomeLog Guardrails: Zero discounts, zero auto-booking, zero spam.
+        </p>
+      </div>
+
+    </main>
+
+    <!-- Sticky 4-Tab Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="sticky bottom-0 bg-crisp-white border-t border-hairline-border px-page-margin py-2.5 grid grid-cols-4 items-center">
+      <a href="../uc-order-completed/UCOrderCompleted.html" class="flex flex-col items-center gap-1 text-subtle-ink hover:text-jet-black transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Home</span>
+      </a>
+      <a href="../uc-order-completed/UCOrderCompleted.html" class="flex flex-col items-center gap-1 text-subtle-ink hover:text-jet-black transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">receipt_long</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Bookings</span>
+      </a>
+      <a href="#" aria-current="page" class="flex flex-col items-center gap-1 text-royal-indigo">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">menu_book</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">HomeLog</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-1 text-subtle-ink hover:text-jet-black transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.sample-tab');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('bg-jet-black', 'text-on-jet-black');
+            t.classList.add('bg-crisp-white', 'text-muted-ink');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.remove('bg-crisp-white', 'text-muted-ink');
+          tab.classList.add('bg-jet-black', 'text-on-jet-black');
+        });
+      });
+
+      var toggle = document.getElementById('guardrail-toggle');
+      var details = document.getElementById('guardrail-details');
+      var chevron = document.getElementById('guardrail-chevron');
+      if (toggle && details && chevron) {
+        toggle.addEventListener('click', function () {
+          var isOpen = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', String(!isOpen));
+          if (isOpen) {
+            details.setAttribute('hidden', '');
+            chevron.textContent = 'expand_more';
+          } else {
+            details.removeAttribute('hidden');
+            chevron.textContent = 'expand_less';
+          }
+        });
+      }
+    })();
+  </script>
+
+</body></html>

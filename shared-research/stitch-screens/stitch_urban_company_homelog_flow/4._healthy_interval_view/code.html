@@ -1,0 +1,207 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Healthy Interval View | HomeLog by UC</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cool-mist': '#F4F4F6',
+        'crisp-white': '#FFFFFF',
+        'hairline-border': '#E4E4E7',
+        'jet-black': '#0F0F0F',
+        'on-jet-black': '#FFFFFF',
+        'royal-indigo': '#6E42E5',
+        'on-royal-indigo': '#FFFFFF',
+        'indigo-tint': '#F3EFFE',
+        'on-indigo-tint': '#5B21B6',
+        'indigo-border': '#DDD6FE',
+        'emerald-fill': '#ECFDF5',
+        'on-emerald-fill': '#15803D',
+        'emerald-dot': '#16A34A',
+        'emerald-border': '#BBF7D0',
+        'muted-ink': '#52525B',
+        'subtle-ink': '#63636E',
+        'light-primary': '#0F0F0F',
+        'light-on-primary': '#FFFFFF',
+        'light-accent': '#6E42E5',
+        'light-on-accent': '#FFFFFF',
+        'light-surface': '#F4F4F6',
+        'light-on-surface': '#0F0F0F',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#0F0F0F',
+        'light-surface-muted': '#F4F4F6',
+        'light-on-surface-muted': '#52525B',
+        'light-outline': '#E4E4E7',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+        'section': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '800' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-cool-mist text-jet-black font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-cool-mist flex flex-col justify-between px-page-margin py-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div class="flex flex-col gap-gutter-md">
+      <!-- Centered Top Brand Header -->
+      <div class="relative flex flex-col items-center">
+        <a href="../homelog-tab/HomeLogTab.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to HomeLog" class="absolute left-0 top-0 inline-flex items-center justify-center w-9 h-9 rounded-full bg-crisp-white border border-hairline-border text-jet-black transition-colors duration-state-change ease-state-change hover:bg-hairline-border shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+
+        <header class="text-center flex flex-col items-center gap-1 pt-gutter-xs">
+          <div class="flex items-center justify-center gap-2.5">
+            <div class="w-10 h-10 rounded-DEFAULT bg-jet-black text-on-jet-black flex flex-col items-center justify-center shrink-0" aria-hidden="true">
+              <svg width="20" height="7" viewBox="0 0 20 7" fill="none" xmlns="http://www.w3.org/2000/svg" class="mb-0.5">
+                <path d="M2 5.5L10 1.5L18 5.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+              <span class="font-headline text-label-md leading-none tracking-tight text-on-jet-black" data-design-text-token="label-md">HL</span>
+            </div>
+            <span class="font-headline text-headline-lg text-jet-black leading-none" data-design-text-token="headline-lg">HomeLog</span>
+          </div>
+          <span class="font-label text-label-sm uppercase tracking-widest text-royal-indigo mt-0.5" data-design-text-token="label-sm">BY URBAN COMPANY</span>
+          <p class="font-body text-body-sm text-subtle-ink" data-design-text-token="body-sm">Post-service home diary</p>
+        </header>
+      </div>
+
+      <!-- Asset Context Title -->
+      <div class="flex flex-col items-center text-center">
+        <h1 class="font-headline text-headline-md text-jet-black" data-design-text-token="headline-md">Split AC (Bedroom)</h1>
+        <span class="font-body text-body-sm text-subtle-ink tabular-nums" data-design-text-token="body-sm">180-Day Routine Cycle • Nov 28, 2026</span>
+      </div>
+
+      <!-- Emerald Healthy Card -->
+      <div data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="flex items-center justify-between gap-2.5 bg-emerald-fill text-on-emerald-fill border border-emerald-border rounded-md px-4 py-3 w-full">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="material-symbols-outlined text-[20px] text-emerald-dot shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Healthy: No Service Needed Yet</span>
+        </div>
+        <span class="font-label text-label-sm uppercase tracking-wider bg-crisp-white border border-emerald-border rounded-full px-2 py-0.5 shrink-0 tabular-nums" data-design-text-token="label-sm">Day 14 / 180</span>
+      </div>
+
+      <!-- 2-Column Info Row (Last Serviced | Next Check) -->
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-crisp-white border border-hairline-border rounded-md p-3.5 flex flex-col gap-0.5">
+          <span class="font-label text-label-sm uppercase tracking-wider text-subtle-ink" data-design-text-token="label-sm">Last Serviced</span>
+          <span class="font-title text-title-md text-jet-black tabular-nums" data-design-text-token="title-md">14 days ago</span>
+        </article>
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-crisp-white border border-hairline-border rounded-md p-3.5 flex flex-col gap-0.5">
+          <span class="font-label text-label-sm uppercase tracking-wider text-subtle-ink" data-design-text-token="label-sm">Next Check</span>
+          <span class="font-title text-title-md text-on-emerald-fill tabular-nums" data-design-text-token="title-md">~166 days</span>
+        </article>
+      </div>
+
+      <!-- Compact "What Was Done" Note Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-crisp-white border border-hairline-border rounded-md p-gutter-lg flex flex-col gap-1.5">
+        <header class="flex items-center justify-between gap-2">
+          <h2 class="font-title text-title-md text-jet-black" data-design-text-token="title-md">What Was Done</h2>
+          <span class="font-label text-label-md text-subtle-ink tabular-nums" data-design-text-token="label-md">Nov 28, 2026</span>
+        </header>
+        <p class="font-body text-body-sm text-muted-ink text-pretty" data-design-text-token="body-sm">
+          “Indoor coil cleaned, cooling verified at 24C”
+        </p>
+      </article>
+
+      <!-- DIY Quick Checks Card (Zero Booking CTAs) -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-crisp-white border border-hairline-border rounded-md p-gutter-lg flex flex-col gap-2">
+        <header class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[18px] text-jet-black" aria-hidden="true">handyman</span>
+          <h2 class="font-title text-title-md text-jet-black" data-design-text-token="title-md">DIY Quick Checks</h2>
+        </header>
+        <ul class="flex flex-col gap-1.5 font-body text-body-sm text-muted-ink">
+          <li class="flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-dot mt-1.5 shrink-0"></span>
+            <span data-design-text-token="body-sm">Rinse indoor washable mesh filter every 3 weeks.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-dot mt-1.5 shrink-0"></span>
+            <span data-design-text-token="body-sm">Keep outdoor condenser vents clear of dust and leaves.</span>
+          </li>
+        </ul>
+      </article>
+
+      <!-- Calm Anti-Nudge Guarantee Box -->
+      <div class="bg-emerald-fill border border-emerald-border rounded-md px-4 py-3 flex items-start gap-2.5">
+        <span class="material-symbols-outlined text-[18px] text-on-emerald-fill shrink-0 mt-0.5" aria-hidden="true">notifications_paused</span>
+        <p class="font-body text-body-sm text-on-emerald-fill text-pretty" data-design-text-token="body-sm">
+          Booking prompts are paused while your AC is inside its healthy window.
+        </p>
+      </div>
+    </div>
+
+    <!-- Pinned Subtle Guardrail Footer Note -->
+    <footer class="mt-auto pt-gutter-md text-center">
+      <p class="font-body text-body-sm text-subtle-ink text-pretty" data-design-text-token="body-sm">
+        Protected by HomeLog Guardrails: Zero discounts, zero auto-booking, zero spam.
+      </p>
+    </footer>
+
+  </div>
+
+</body></html>
