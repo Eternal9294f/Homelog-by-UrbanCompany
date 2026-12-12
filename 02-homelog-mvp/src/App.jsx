@@ -203,6 +203,28 @@ export default function App() {
     }));
   }
 
+  function handleExportCsv() {
+    const rows = latestResult.toolExecutions || [];
+    const header = ['Tool', 'Service', 'Status', 'Detail'];
+    const csvRows = [
+      header.join(','),
+      ...rows.map((r) =>
+        [r.toolName || r.tool || '', r.serviceName || '', r.status || 'ok', r.detail || r.summary || '']
+          .map((v) => `"${String(v).replace(/"/g, '""')}"`)
+          .join(',')
+      ),
+    ];
+    const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'homelog-guardrail-log.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
   return (
     <div
       className={`min-h-screen transition-colors duration-200 ${
@@ -515,7 +537,7 @@ export default function App() {
           <AgentToolLogDrawer
             sessionRuns={[latestResult]}
             latestResult={latestResult}
-            onExportCsv={() => {}}
+            onExportCsv={handleExportCsv}
           />
         </div>
       </div>
