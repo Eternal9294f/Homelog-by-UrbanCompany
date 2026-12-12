@@ -514,10 +514,9 @@ export default function App() {
         {/* Collapsed Guardrail Log */}
         <div className="mt-4">
           <AgentToolLogDrawer
-            toolExecutions={latestResult.toolExecutions || []}
-            blockedNudgeCount={latestResult.metrics?.blockedNudgeCount || 0}
-            accuracy={latestResult.metrics?.toolSelectionAccuracy || 100}
-            isDark={isDark}
+            sessionRuns={[latestResult]}
+            latestResult={latestResult}
+            onExportCsv={() => {}}
           />
         </div>
       </div>
