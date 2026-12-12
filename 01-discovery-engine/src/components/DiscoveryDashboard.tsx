@@ -549,7 +549,7 @@ export function DiscoveryDashboard({ showSnow, theme }: DiscoveryDashboardProps)
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               <div>
                 <div className="text-xs font-bold uppercase tracking-wider text-alertcoral">
-                  Out-of-Scope Noise Removed
+                  Filtered Out (Ops &amp; Pricing)
                 </div>
                 <p className="mt-1 text-xs leading-relaxed text-mutedink">
                   {result.bias_mitigation.negativity_bias_note}
@@ -570,7 +570,7 @@ export function DiscoveryDashboard({ showSnow, theme }: DiscoveryDashboardProps)
 
               <div>
                 <div className="text-xs font-bold uppercase tracking-wider text-emeraldmatch">
-                  Actionable Repeat Gaps
+                  Repeat-Booking Signals
                 </div>
                 <p className="mt-1 text-xs leading-relaxed text-mutedink">
                   {result.bias_mitigation.silent_churn_note}
@@ -598,7 +598,7 @@ export function DiscoveryDashboard({ showSnow, theme }: DiscoveryDashboardProps)
 
             {result.opportunities.length === 0 ? (
               <div className="p-6 text-center text-xs text-mutedink">
-                No actionable customer-side churn signals detected in this batch.
+                No repeat-booking signals found in this batch.
               </div>
             ) : (
               <>
