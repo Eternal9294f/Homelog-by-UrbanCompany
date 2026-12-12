@@ -1,78 +1,88 @@
-# HomeLog by Urban Company (`Homelog-by-UrbanCompany`)
+<div align="center">
 
-**HomeLog by UC** is a two-part **Associate Product Manager (Consumer Growth)** product discovery and prototyping monorepo built around a single core question:
+# HomeLog by UC
 
-> **Why do satisfied first-time Urban Company core-service customers churn silently within 90 days—and what customer-side product lever fixes it without touching discounts, pricing, technician supply, InstaHelp, or refunds?**
+### *Post-Service Home Diary & 90-Day Repeat Discovery Engine (Urban Company Context)*
+*NextLeap Product Management Fellowship &bull; Capstone Project*
+
+[![HomeLog MVP](https://img.shields.io/badge/Live_MVP-HomeLog_by_UC-0F0F0F?style=for-the-badge&logo=vercel)](https://homelog-by-urban-company-maf5.vercel.app/)
+[![Discovery Engine](https://img.shields.io/badge/Live_Discovery_Engine-Evaluation_Studio-6E42E5?style=for-the-badge&logo=vercel)](https://homelog-by-urban-company.vercel.app/)
+[![Golden Set](https://img.shields.io/badge/Golden_Set-20%2F20_(100%25)-16A34A?style=for-the-badge)](./shared-research/AI_Evidence_Log.md)
+[![Stack](https://img.shields.io/badge/React_18_%7C_Vite-Tailwind_CSS-38B2AC?style=for-the-badge&logo=react)](https://react.dev)
+
+</div>
+
+> **Product Lead & Architecture:** **Aditya Naagar** (`By AN`)  
+> **Core Question:** Why do satisfied first-time Urban Company customers stop booking within 90 days, and how can a customer-side home diary lift repeat bookings without discounts, pricing changes, UC account scraping, or auto-booking?
 
 ---
 
-## Why This Project Exists
+## Live Application Links
 
-When a first-time Urban Company customer books an AC service, RO check, plumbing fix, or deep clean and rates it 4–5 stars, the job feels **"done-and-dusted."** Ninety days later, they often fail to repeat on Urban Company—not because they were unhappy, but because:
+| Deliverable | Live URL | Purpose |
+| :--- | :--- | :--- |
+| **HomeLog by UC (MVP)** | [https://homelog-by-urban-company-maf5.vercel.app/](https://homelog-by-urban-company-maf5.vercel.app/) | Customer-facing post-service home diary, anti-nudge checks, opt-in reminders, and `.ics` calendar export |
+| **AI Discovery Engine** | [https://homelog-by-urban-company.vercel.app/](https://homelog-by-urban-company.vercel.app/) | Bias-mitigated Play Store review analyzer (2,500 raw -> 200 corpus) and 20-item Golden Set evaluator |
+| **AI Evidence Log** | [shared-research/AI_Evidence_Log.md](./shared-research/AI_Evidence_Log.md) | Sources, exclusion funnel, 20 hand-labelled reviews, and 3 corrected classifier mistakes |
 
-1. **Post-Service Memory Gap:** Past order cards show generic SKU names without appliance context, parts/chemicals used, warranty notes, or technician recommendations—forcing customers to search old UPI screenshots, paper slips, or self-WhatsApp chats.
-2. **Preventive Upkeep Blind Spot:** Homeowners do not track when filters, coils, geysers, or chimneys are due for routine maintenance, so they wait until breakdown.
-3. **Cross-Category Amnesia:** Single-category users anchor UC mentally to Salon or Deep Cleaning and default to Google Maps or society groups for plumbing, electrical, or appliance needs.
-4. **Off-Platform Local Provider Lock-In:** Customers save a trusted technician's phone number on WhatsApp to preserve home context rather than starting from scratch in the app.
+---
 
-### Primary & Public Evidence Behind the Hypothesis
-- **Primary Research (`N = 17` Tally Survey + `4` Round-2 WhatsApp Interviews):** `94%` were paid UC users, yet `41%` did not repeat within 90 days and `18%` were unsure (`59%` silent lapse/amnesia), concentrated in **AC & Appliance Repair (`35%`)**, **Salon (`24%`)**, and **Plumbing & Electrical (`18%`)**.
+## The Real-World Story: Why Satisfied Customers Churn
+
+When a first-time Urban Company customer books a Split AC service or RO check and rates it 5 stars, the job feels **"done and dusted."** Ninety days later, they often do not return to UC, not because they were unhappy, but because:
+
+1. **Post-Service Memory Gap:** Past order cards show generic SKU names without appliance context, parts/chemicals used, or technician notes, forcing customers to search old UPI screenshots or paper slips.
+2. **Preventive Upkeep Blind Spot:** Homeowners do not track when filters, coils, geysers, or chimneys are due for routine care, so they wait until breakdown.
+3. **Category Amnesia:** Single-category users anchor UC mentally to Salon or Deep Cleaning and default to Google Maps or society groups for plumbing, electrical, or appliance needs.
+4. **Local Provider Lock-In:** Customers save a trusted technician's phone number on WhatsApp to preserve home context rather than starting from scratch in the app.
+
+### Evidence Behind the Hypothesis
+- **Primary Research (`N = 17` Tally Survey + `4` Round-2 WhatsApp Interviews):** `94%` were paid UC users, yet `41%` did not repeat within 90 days and `18%` were unsure, concentrated in **AC & Appliance Repair (`35%`)**, **Salon (`24%`)**, and **Plumbing & Electrical (`18%`)**.
 - **Public Review Ingestion (`2,500` Google Play Store Reviews):** Raw app store feeds are dominated by **Negativity Bias** (loud 1-star lateness, refund, pricing, and InstaHelp complaints) and generic 5-star praise. Filtering out operational noise isolates the quiet customer-side retention signals.
 
 ---
 
-## What Was Built (Monorepo Architecture)
+## Monorepo Architecture
 
 ```text
 HomeLog by UC/
-├── 01-discovery-engine/     # Part 1: Bias-Mitigated AI Discovery Engine & Golden Set Evaluator
-├── 02-homelog-mvp/          # Part 2: Customer-Owned Post-Service Upkeep & Recall Ledger MVP
-├── shared-research/         # Canonical primary survey, 20-item golden set & 200-item corpus
+├── 01-discovery-engine/     # Bias-Mitigated AI Discovery Engine & 20-Item Golden Set Evaluator
+├── 02-homelog-mvp/          # HomeLog by UC Customer-Side Upkeep Diary (Master-Detail UI)
+├── shared-research/         # Golden Set, 200-item corpus, AI Evidence Log & Stitch screens
 └── n8n-workflows/           # Exported Webhook + Form Trigger -> LLM n8n workflow
 ```
 
-### 1. [`01-discovery-engine/`](./01-discovery-engine) — AI Discovery Engine & Golden Set Evaluator
-A React + Vite + Tailwind + Serverless (`POST /api/analyze`) application built to **prove the problem quantitatively and audit the AI classifier**:
-- **Public Corpus Ingestion (`scripts/pull_playstore_and_reddit.mjs`):** Fetches 2,500 public Google Play Store reviews (`com.urbanclap.urbanclap`, `country: 'in'`, `lang: 'en'`) via `google-play-scraper` and queries public unauthenticated Reddit search endpoints (`r/india`, `r/bangalore`, `r/delhi`, `r/mumbai`), stripping 1–3 word fluff and 1–2 star operational/refund noise to curate the top 200 pre-filtered items.
-- **Two-Stage Bias Mitigation (`POST /api/analyze`):** Supports `GEMINI_API_KEY`, `OPENAI_API_KEY`, or `N8N_WEBHOOK_URL` with a deterministic keyword/scoring fallback so deployments work without API keys. Outputs a ranked Opportunity Table (`theme_name`, `mention_count`, `share_pct`, `external_workaround`, `root_cause_hypothesis`, `controllability`, `recommended_target_segment`) and downloadable JSON.
-- **Golden Set Evaluator (`/golden-set`):** Runs all 20 ground-truth items from `shared-research/golden_set_20.json` across Play Store, App Store, Reddit, YouTube, and Trustpilot through the exact same `/api/analyze` logic (or a live `N8N_WEBHOOK_URL`), computes the exact Agreement Score (`X / 20 = Y%`), and copies a formatted Markdown audit table for the public AI Evidence Log.
+### 1. [`01-discovery-engine/`](./01-discovery-engine) (AI Discovery & Evaluation Studio)
+- **Two-Stage Bias Mitigation (`POST /api/analyze`):** Supports `GEMINI_API_KEY`, `OPENAI_API_KEY`, or `N8N_WEBHOOK_URL` with a deterministic fallback so deployments work with zero API keys.
+- **Golden Set Evaluator (`/golden-set`):** Evaluates all 20 hand-labelled items from `shared-research/golden_set_20.json` across 8 public sources (`20 / 20` exact agreement) and exports a Markdown audit table.
 
-### 2. [`02-homelog-mvp/`](./02-homelog-mvp) — HomeLog by UC Product Prototype
-A React + Vite + Tailwind + Serverless (`POST /api/homelog-agent`) customer-facing prototype built to **solve the discovered Memory & Upkeep Gap**:
-- **Customer-Owned Service & Asset Ledger (`UpkeepRecallLedger`):** Turns past UC visits into structured household asset records (parts, chemicals, specs, warranty windows, and visit notes).
-- **Lifecycle Engine & Anti-Nudge Guardrail (`lifecycleEngine.js`):** Evaluates household setups and logged services to surface timely **30–60 day preventive recall windows** and **Pre-Visit Preparation Cards**, while explicitly blocking premature or noisy promotional nudges (`blockedNudgeCount`).
-- **Agent Tool Log (`AgentToolLogDrawer`):** Transparently logs the agent's lifecycle evaluation steps and preset/custom household simulations.
+### 2. [`02-homelog-mvp/`](./02-homelog-mvp) (HomeLog by UC MVP)
+- **Master-Detail Home Diary:** Clean ledger of logged services with 1-click sample household presets (`Renter 2BHK` / `Family Home`) and a modal `Log a Service` sheet covering all 12 core UC categories.
+- **Anti-Nudge Guardrail (`lifecycleEngine.js`):** Explicitly surfaces `"Healthy: No Service Needed Yet"` with remaining weeks when an appliance is inside its healthy window, blocking premature nudges.
+- **Opt-In Controls & Prep:** Includes `"Remind me 1 week before due (no promos)"`, 1-click `.ics` calendar export, a 4-point **Before You Schedule** prep grid, and a collapsed `"How Timing & Warranty Checks Work"` guardrail log.
 
-### 3. [`shared-research/`](./shared-research) — Shared Evidence Layer
-- `golden_set_20.json`: 20 human-labeled multi-source feedback items (`human_label`, `in_scope_human`).
-- `primary_research_summary.json`: Anonymized N=17 Tally survey metrics and 4 Round-2 WhatsApp interview records.
-- `ingestion_stats.json`: Raw vs. pre-filtered funnel counts from the 2,500-review ingestion script.
-- `public_feedback_corpus.csv`: Top 200 pre-filtered public feedback items.
-
-### 4. [`n8n-workflows/`](./n8n-workflows)
-- `01-discovery-engine.json`: Importable n8n workflow (`Webhook Trigger` + `Form Trigger` → `Code` normalization → `LLM` bias-mitigation classifier → `Code` opportunity aggregation → `Respond to Webhook`).
+### 3. [`shared-research/`](./shared-research)
+- `AI_Evidence_Log.md`: Public AI Evidence Log (sources, 20-item Golden Set, 3 real corrected classifier mistakes).
+- `golden_set_20.json`: 20 human-labelled multi-source feedback items.
+- `public_feedback_corpus.csv` & `ingestion_stats.json`: Top 200 pre-filtered Play Store reviews and funnel counts.
+- `stitch-screens/`: Master-Detail UI reference screens and design system.
 
 ---
 
 ## Local Setup & Deployment
 
-Both apps are configured for zero-config **Vercel** (`vercel.json`) and **Netlify** (`netlify.toml`) deployment—simply set the platform **Root Directory** to either `01-discovery-engine` or `02-homelog-mvp`.
+Both apps are configured for zero-config **Vercel** (`vercel.json`) deployment. Set the project **Root Directory** to either `01-discovery-engine` or `02-homelog-mvp`.
 
-### Run `01-discovery-engine` locally
 ```bash
+# Run 01-discovery-engine locally
 cd 01-discovery-engine
 npm install
-npm run pull-reviews   # Optional: refresh 2,500-review ingestion into ../shared-research/
-npm run dev            # Vite UI + local POST /api/analyze middleware
-npm run build          # TypeScript check + production bundle
-```
+npm run dev
 
-### Run `02-homelog-mvp` locally
-```bash
+# Run 02-homelog-mvp locally
 cd 02-homelog-mvp
 npm install
-npm run dev            # Vite UI + local POST /api/homelog-agent middleware
-npm run build          # Production bundle
+npm run dev
 ```
 
-> **Optional Environment Variables:** Set `GEMINI_API_KEY`, `OPENAI_API_KEY`, or `N8N_WEBHOOK_URL` in `.env` (see each app's `.env.example`). Both applications ship with deterministic fallback engines and run cleanly with zero external keys.
+> **Optional Environment Variables:** Set `GEMINI_API_KEY`, `OPENAI_API_KEY`, or `N8N_WEBHOOK_URL` in `.env`. Both apps ship with deterministic fallback engines and run cleanly with zero external keys.
