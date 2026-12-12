@@ -78,7 +78,7 @@ function readInitialReminders() {
 }
 
 function downloadIcsFile(item) {
-  const daysUntilDue = Math.max(1, (item.weeksUntilDue || 1) * 7);
+  const daysUntilDue = Math.max(1, (item.remainingWeeks || 1) * 7);
   const dueDate = new Date(Date.now() + daysUntilDue * 86400000);
   const pad = (n) => String(n).padStart(2, '0');
   const ymd = `${dueDate.getUTCFullYear()}${pad(dueDate.getUTCMonth() + 1)}${pad(dueDate.getUTCDate())}`;
@@ -153,6 +153,7 @@ export default function App() {
   const selectedItem = allItems.find((item) => item.id === selectedItemId) || null;
 
   useEffect(() => {
+    document.documentElement.classList.toggle('dark', isDark);
     try {
       localStorage.setItem('homelog-theme', theme);
       localStorage.setItem('homelog-show-snow', String(showSnow));
@@ -207,36 +208,15 @@ export default function App() {
         isDark ? 'bg-[#0F0F0F] text-white' : 'bg-[#F4F4F6] text-[#0F0F0F]'
       }`}
     >
-      {showSnow && <WinterSnowOverlay isDark={isDark} />}
+      <WinterSnowOverlay enabled={showSnow} theme={theme} />
 
       <div className="relative z-10 max-w-[560px] mx-auto px-4 py-8">
-        {/* Top Utility Controls */}
-        <div className="flex items-center justify-end gap-2 mb-4">
-          <button
-            type="button"
-            onClick={() => setShowSnow((s) => !s)}
-            className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors ${
-              isDark
-                ? 'bg-[#17171A] border-[#27272A] text-zinc-300 hover:text-white'
-                : 'bg-white border-[#E4E4E7] text-zinc-600 hover:text-[#0F0F0F]'
-            }`}
-          >
-            {showSnow ? 'hide snow ×' : 'show snow ❄'}
-          </button>
-          <button
-            type="button"
-            onClick={() => setTheme(isDark ? 'light' : 'dark')}
-            className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors ${
-              isDark
-                ? 'bg-[#17171A] border-[#27272A] text-zinc-300 hover:text-white'
-                : 'bg-white border-[#E4E4E7] text-zinc-600 hover:text-[#0F0F0F]'
-            }`}
-          >
-            {isDark ? 'Light' : 'Dark'}
-          </button>
-        </div>
-
-        <DispatchHeader isDark={isDark} />
+        <DispatchHeader
+          theme={theme}
+          onToggleTheme={() => setTheme(isDark ? 'light' : 'dark')}
+          showSnow={showSnow}
+          onToggleSnow={() => setShowSnow((s) => !s)}
+        />
 
         {/* DETAIL VIEW (Screens 4, 5, 6) */}
         {selectedItem ? (
@@ -279,7 +259,7 @@ export default function App() {
 
               {selectedItem.statusType === 'healthy' ? (
                 <div className="p-4 rounded-xl bg-[#ECFDF5] border border-[#BBF7D0] text-[#15803D] text-sm font-medium mb-4">
-                  Healthy: No Service Needed Yet (~{selectedItem.weeksRemaining} weeks remaining before next routine check).
+                  Healthy: No Service Needed Yet (~{selectedItem.remainingWeeks} weeks remaining before next routine check).
                 </div>
               ) : (
                 <div className="p-4 rounded-xl bg-[#F3EFFE] border border-[#DDD6FE] text-[#5B21B6] text-sm font-medium mb-4">
@@ -310,8 +290,8 @@ export default function App() {
                   </div>
                   <div className="text-sm font-bold mt-0.5 tabular-nums">
                     {selectedItem.statusType === 'healthy'
-                      ? `In ~${selectedItem.weeksRemaining} weeks`
-                      : `Every ${selectedItem.cycleWeeks} weeks`}
+                      ? `In ~${selectedItem.remainingWeeks} weeks`
+                      : `Every ${selectedItem.recommendedIntervalWeeks} weeks`}
                   </div>
                 </div>
               </div>
@@ -484,7 +464,7 @@ export default function App() {
                         {item.statusType === 'healthy' ? (
                           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#ECFDF5] text-[#15803D] border border-[#BBF7D0]">
                             <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" />
-                            Healthy (~{item.weeksRemaining}w left)
+                            Healthy (~{item.remainingWeeks}w left)
                           </span>
                         ) : (
                           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F3EFFE] text-[#5B21B6] border border-[#DDD6FE]">
