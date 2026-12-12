@@ -315,11 +315,11 @@ export function GoldenSetView() {
           <table className="w-full table-fixed border-collapse text-left text-xs">
             <thead>
               <tr className="border-b border-uchairline bg-surface text-[11px] font-semibold uppercase tracking-wider text-mutedink">
-                <th className="w-[42%] px-4 py-3">Item # &amp; Snippet</th>
+                <th className="w-[36%] px-4 py-3">Item # &amp; Snippet</th>
                 <th className="w-[13%] whitespace-nowrap px-4 py-3">Source</th>
-                <th className="w-[16%] px-4 py-3">Human Ground Truth</th>
-                <th className="w-[16%] px-4 py-3">Engine Prediction</th>
-                <th className="w-[6%] px-2 py-3 text-center">Match</th>
+                <th className="w-[15%] px-4 py-3">Human Ground Truth</th>
+                <th className="w-[22%] px-4 py-3">Engine Prediction</th>
+                <th className="w-[7%] px-2 py-3 text-center">Match</th>
                 <th className="w-[7%] px-2 py-3 text-center">Failure Reason</th>
               </tr>
             </thead>
@@ -348,7 +348,7 @@ export function GoldenSetView() {
                   </td>
                   <td className="px-4 py-4">
                     <span
-                      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
+                      className={`inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
                         predictedLabel === 'OUT_OF_SCOPE_SUPPLY_OR_PRICING'
                           ? 'border-alertcoral/35 bg-alertcoral/10 text-alertcoral'
                           : 'border-ucindigo/30 bg-ucindigo/10 text-ucindigo'
