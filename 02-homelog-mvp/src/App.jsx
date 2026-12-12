@@ -126,6 +126,7 @@ export default function App() {
 
   const [selectedItemId, setSelectedItemId] = useState(null);
   const [showLogSheet, setShowLogSheet] = useState(false);
+  const [showPrepGrid, setShowPrepGrid] = useState(false);
 
   // Log a Service form state
   const [formSetup, setFormSetup] = useState(savedInitial.householdSetup);
@@ -208,7 +209,7 @@ export default function App() {
         isDark ? 'bg-[#0F0F0F] text-white' : 'bg-[#F4F4F6] text-[#0F0F0F]'
       }`}
     >
-      <WinterSnowOverlay enabled={showSnow} theme={theme} />
+      <WinterSnowOverlay showSnow={showSnow} theme={theme} />
 
       <div className="relative z-10 max-w-[560px] mx-auto px-4 py-8">
         <DispatchHeader
@@ -223,7 +224,10 @@ export default function App() {
           <div className="space-y-4">
             <button
               type="button"
-              onClick={() => setSelectedItemId(null)}
+              onClick={() => {
+                setSelectedItemId(null);
+                setShowPrepGrid(false);
+              }}
               className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border ${
                 isDark
                   ? 'bg-[#17171A] border-[#27272A] text-zinc-200 hover:bg-[#27272A]'
@@ -339,10 +343,24 @@ export default function App() {
                   Add Calendar Check (.ics)
                 </button>
               </div>
+
+              {selectedItem.checklist && (
+                <button
+                  type="button"
+                  onClick={() => setShowPrepGrid((p) => !p)}
+                  className={`w-full mt-4 py-2.5 px-4 rounded-full text-xs font-bold transition-colors ${
+                    isDark
+                      ? 'bg-white text-[#0F0F0F] hover:bg-zinc-200'
+                      : 'bg-[#0F0F0F] text-white hover:bg-zinc-800'
+                  }`}
+                >
+                  {showPrepGrid ? 'Hide Before You Schedule Prep' : 'View Before You Schedule Prep'}
+                </button>
+              )}
             </div>
 
             {/* Screen 6: Before You Schedule 2x2 Prep Grid */}
-            {selectedItem.checklist && (
+            {selectedItem.checklist && showPrepGrid && (
               <div
                 className={`rounded-2xl border p-6 ${
                   isDark ? 'bg-[#17171A] border-[#27272A]' : 'bg-white border-[#E4E4E7]'
