@@ -410,6 +410,7 @@ export default function App() {
           /* MASTER LEDGER VIEW (Screen 2) */
           <div className="space-y-4">
             <div
+              data-snow-surface="true"
               className={`rounded-2xl border p-5 ${
                 isDark ? 'bg-[#17171A] border-[#27272A]' : 'bg-white border-[#E4E4E7]'
               }`}

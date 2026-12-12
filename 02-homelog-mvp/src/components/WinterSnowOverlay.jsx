@@ -4,120 +4,146 @@ export function WinterSnowOverlay({ showSnow, theme }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
-    if (!showSnow) return undefined;
     const canvas = canvasRef.current;
     if (!canvas) return undefined;
     const ctx = canvas.getContext('2d');
     if (!ctx) return undefined;
 
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!showSnow || prefersReducedMotion) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      return undefined;
+    }
+
     let animationId = 0;
     let width = window.innerWidth;
     let height = window.innerHeight;
+    let surfaceRect = null;
+    let heightMap = new Float32Array(0);
+
+    const updateSurface = () => {
+      const el = document.querySelector('[data-snow-surface]');
+      if (!el) {
+        surfaceRect = null;
+        return;
+      }
+      const rect = el.getBoundingClientRect();
+      const targetLen = Math.max(1, Math.round(rect.width));
+      if (heightMap.length !== targetLen) {
+        heightMap = new Float32Array(targetLen);
+      }
+      surfaceRect = rect;
+    };
 
     const configureCanvas = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = window.innerWidth;
       height = window.innerHeight;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      updateSurface();
     };
 
     configureCanvas();
-    window.addEventListener('resize', configureCanvas);
 
-    const flakeCount = 40;
-    const flakes = Array.from({ length: flakeCount }, (_, idx) => ({
+    const flakeCount = 42;
+    const flakes = Array.from({ length: flakeCount }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      radius: 1.2 + (idx % 5) * 0.45 + Math.random() * 0.4,
-      speedY: 0.35 + (idx % 4) * 0.18 + Math.random() * 0.2,
-      swayAmp: 0.2 + Math.random() * 0.45,
-      swayFreq: 0.008 + Math.random() * 0.012,
-      phase: Math.random() * Math.PI * 2,
-      alpha: 0.35 + Math.random() * 0.45,
+      r: 1.4 + Math.random() * 2.1,
+      vy: 0.55 + Math.random() * 0.9,
+      vx: (Math.random() - 0.5) * 0.35,
+      alpha: 0.45 + Math.random() * 0.45,
     }));
 
-    let tick = 0;
-    const isDark = theme === 'dark';
+    const color = theme === 'dark' ? '#F8FAFC' : '#CBD5E1';
 
-    const renderFrame = () => {
-      tick += 1;
+    const tick = () => {
       ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = color;
 
-      for (const f of flakes) {
-        f.y += f.speedY;
-        f.x += Math.sin(tick * f.swayFreq + f.phase) * f.swayAmp;
+      for (let i = 0; i < flakes.length; i += 1) {
+        const f = flakes[i];
+        f.x += f.vx;
+        f.y += f.vy;
 
-        if (f.y > height + 8) {
-          f.y = -8;
+        if (f.x < 0) f.x = width;
+        if (f.x > width) f.x = 0;
+
+        if (surfaceRect && f.x >= surfaceRect.left && f.x <= surfaceRect.right) {
+          const idx = Math.min(
+            heightMap.length - 1,
+            Math.max(0, Math.floor(f.x - surfaceRect.left))
+          );
+          const pileY = surfaceRect.top - heightMap[idx];
+          if (f.y >= pileY && f.y <= surfaceRect.top + 8) {
+            for (let k = -2; k <= 2; k += 1) {
+              const j = idx + k;
+              if (j >= 0 && j < heightMap.length) {
+                const weight = 1 - Math.abs(k) * 0.25;
+                heightMap[j] = Math.min(6, heightMap[j] + 0.55 * weight);
+              }
+            }
+            f.y = 0;
+            f.x = Math.random() * width;
+          }
+        }
+
+        if (f.y > height) {
+          f.y = 0;
           f.x = Math.random() * width;
         }
-        if (f.x > width + 8) f.x = -8;
-        if (f.x < -8) f.x = width + 8;
 
+        ctx.globalAlpha = f.alpha;
         ctx.beginPath();
-        ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
-        if (isDark) {
-          ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
-        } else {
-          // Subtle frosty slate-indigo particle visibility on crisp white
-          ctx.fillStyle = `rgba(110, 66, 229, ${(f.alpha * 0.28).toFixed(2)})`;
-        }
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
         ctx.fill();
-
-        if (!isDark) {
-          ctx.strokeStyle = `rgba(255, 255, 255, ${(f.alpha * 0.85).toFixed(2)})`;
-          ctx.lineWidth = 0.7;
-          ctx.stroke();
-        }
       }
 
-      animationId = window.requestAnimationFrame(renderFrame);
+      if (surfaceRect && heightMap.length > 1) {
+        ctx.globalAlpha = theme === 'dark' ? 0.9 : 0.85;
+        ctx.strokeStyle = color;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(surfaceRect.left + 12, surfaceRect.top);
+        for (let x = 12; x < heightMap.length - 12; x += 2) {
+          ctx.lineTo(surfaceRect.left + x, surfaceRect.top - heightMap[x]);
+        }
+        ctx.lineTo(surfaceRect.right - 12, surfaceRect.top);
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+      }
+
+      ctx.globalAlpha = 1;
+      animationId = window.requestAnimationFrame(tick);
     };
 
-    animationId = window.requestAnimationFrame(renderFrame);
+    animationId = window.requestAnimationFrame(tick);
+    window.addEventListener('resize', configureCanvas);
+    window.addEventListener('scroll', updateSurface, { passive: true });
 
     return () => {
       window.cancelAnimationFrame(animationId);
       window.removeEventListener('resize', configureCanvas);
+      window.removeEventListener('scroll', updateSurface);
+      ctx.clearRect(0, 0, width, height);
+      heightMap = new Float32Array(0);
     };
   }, [showSnow, theme]);
-
-  if (!showSnow) return null;
 
   return (
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-40 h-full w-full"
+      className="pointer-events-none fixed inset-0 z-30"
     />
-  );
-}
-
-export function SnowRidgeCap({ showSnow, theme }) {
-  if (!showSnow) return null;
-  const isDark = theme === 'dark';
-
-  return (
-    <div
-      aria-hidden="true"
-      className="snow-ridge-cap pointer-events-none absolute -top-[10px] left-3 right-3 z-10 h-3.5 overflow-visible"
-    >
-      <svg
-        viewBox="0 0 600 18"
-        preserveAspectRatio="none"
-        className="h-full w-full"
-      >
-        <path
-          d="M0 16 C 36 8, 72 13, 114 9 C 165 4, 210 13, 268 8 C 325 3, 378 13, 438 8 C 495 4, 548 12, 600 15 L 600 18 L 0 18 Z"
-          fill={isDark ? 'rgba(248, 250, 252, 0.92)' : 'rgba(241, 245, 249, 0.96)'}
-          stroke={isDark ? 'rgba(255, 255, 255, 0.45)' : 'rgba(203, 213, 225, 0.9)'}
-          strokeWidth="1"
-        />
-      </svg>
-    </div>
   );
 }
