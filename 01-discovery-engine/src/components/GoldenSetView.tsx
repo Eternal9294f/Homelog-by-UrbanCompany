@@ -7,6 +7,19 @@ import type { AnalysisResponse, GoldenSetItem, ThemeLabel } from '../engine/type
 type EvaluatorBackend = 'builtin' | 'n8n';
 const PAGE_SIZE = 5;
 
+const LABEL_DISPLAY: Record<string, string> = {
+  POST_SERVICE_MEMORY_GAP: 'Post-Service Memory Gap',
+  PREVENTIVE_UPKEEP_BLIND_SPOT: 'Preventive Upkeep Blind Spot',
+  CATEGORY_AMNESIA: 'Category Amnesia',
+  LOCAL_PROVIDER_LOCK_IN: 'Local Provider Lock-In',
+  OUT_OF_SCOPE_SUPPLY_OR_PRICING: 'Out of Scope',
+  OUT_OF_SCOPE: 'Out of Scope',
+};
+
+function formatThemeLabel(label: string): string {
+  return LABEL_DISPLAY[label] ?? label;
+}
+
 interface AuditRow {
   item: GoldenSetItem;
   predictedLabel: ThemeLabel;
@@ -265,8 +278,8 @@ export function GoldenSetView() {
               {exactMatches} / {totalCount} = {agreementPct}%
             </div>
             <p className="mt-2 text-xs leading-relaxed text-[#FFFFFF]/80">
-              Exact 5-class agreement between human ground-truth labels and classifier output across
-              all 20 benchmark items.
+              Boundary agreement between human ground truth and deterministic classifier across 20
+              hand-labelled reviews.
             </p>
           </div>
 
@@ -299,21 +312,21 @@ export function GoldenSetView() {
         </div>
 
         <div className="hidden overflow-x-auto md:block">
-          <table className="w-full border-collapse text-left text-xs">
+          <table className="w-full table-fixed border-collapse text-left text-xs">
             <thead>
               <tr className="border-b border-uchairline bg-surface text-[11px] font-semibold uppercase tracking-wider text-mutedink">
-                <th className="px-4 py-3">Item # &amp; Snippet</th>
-                <th className="px-4 py-3">Source</th>
-                <th className="px-4 py-3">Human Ground Truth</th>
-                <th className="px-4 py-3">Engine Prediction</th>
-                <th className="px-4 py-3">Match</th>
-                <th className="px-4 py-3">Failure Reason</th>
+                <th className="w-[42%] px-4 py-3">Item # &amp; Snippet</th>
+                <th className="w-[13%] whitespace-nowrap px-4 py-3">Source</th>
+                <th className="w-[16%] px-4 py-3">Human Ground Truth</th>
+                <th className="w-[16%] px-4 py-3">Engine Prediction</th>
+                <th className="w-[6%] px-2 py-3 text-center">Match</th>
+                <th className="w-[7%] px-2 py-3 text-center">Failure Reason</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-uchairline">
               {paginatedRows.map(({ item, predictedLabel, match, failureReason, confidence }) => (
                 <tr key={item.id} className="align-top hover:bg-surface/60">
-                  <td className="max-w-md px-4 py-4">
+                  <td className="px-4 py-4">
                     <div className="mb-1 flex items-center gap-2 font-mono text-[11px]">
                       <span className="font-semibold text-jet">#{item.id}</span>
                       <span className="rounded-full border border-uchairline bg-surface px-2 py-0.5 text-mutedink">
@@ -323,31 +336,31 @@ export function GoldenSetView() {
                         <span className="tabular-nums text-mutedink">{item.rating}★</span>
                       )}
                     </div>
-                    <p className="leading-relaxed text-jet/85">{item.text}</p>
+                    <p className="line-clamp-4 leading-relaxed text-jet/85">{item.text}</p>
                   </td>
                   <td className="whitespace-nowrap px-4 py-4 font-mono text-[11px] text-mutedink">
                     {item.source}
                   </td>
                   <td className="px-4 py-4">
-                    <span className="inline-block rounded-full border border-uchairline bg-surface px-2.5 py-0.5 font-mono text-[11px] font-medium text-jet">
-                      {item.human_label}
+                    <span className="inline-block rounded-full border border-uchairline bg-surface px-2.5 py-0.5 text-[11px] font-medium text-jet">
+                      {formatThemeLabel(item.human_label)}
                     </span>
                   </td>
                   <td className="px-4 py-4">
                     <span
-                      className={`inline-block rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium ${
+                      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
                         predictedLabel === 'OUT_OF_SCOPE_SUPPLY_OR_PRICING'
                           ? 'border-alertcoral/35 bg-alertcoral/10 text-alertcoral'
                           : 'border-ucindigo/30 bg-ucindigo/10 text-ucindigo'
                       }`}
                     >
-                      {predictedLabel}
+                      <span>{formatThemeLabel(predictedLabel)}</span>
+                      <span className="font-mono text-[10px] tabular-nums opacity-80">
+                        {Math.round(confidence * 100)}%
+                      </span>
                     </span>
-                    <div className="mt-1 font-mono text-[10px] tabular-nums text-mutedink">
-                      {Math.round(confidence * 100)}%
-                    </div>
                   </td>
-                  <td className="whitespace-nowrap px-4 py-4 font-mono text-xs font-semibold">
+                  <td className="whitespace-nowrap px-2 py-4 text-center font-mono text-xs font-semibold">
                     {match ? (
                       <span className="inline-flex items-center gap-1 rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-2.5 py-0.5 text-emeraldmatch dark:border-[#16A34A] dark:bg-[#052E16]">
                         <CheckCircle2 className="h-3.5 w-3.5" />
@@ -360,7 +373,7 @@ export function GoldenSetView() {
                       </span>
                     )}
                   </td>
-                  <td className="max-w-xs px-4 py-4 leading-relaxed text-mutedink">
+                  <td className="px-2 py-4 text-center leading-relaxed text-mutedink">
                     {failureReason}
                   </td>
                 </tr>
