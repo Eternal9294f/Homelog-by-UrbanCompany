@@ -1,12 +1,11 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import DispatchHeader from './components/DispatchHeader.jsx';
-import PresetAndLoggerPanel from './components/PresetAndLoggerPanel.jsx';
-import UpkeepRecallLedger from './components/UpkeepRecallLedger.jsx';
-import PreVisitPreparationCard from './components/PreVisitPreparationCard.jsx';
 import AgentToolLogDrawer from './components/AgentToolLogDrawer.jsx';
 import { WinterSnowOverlay } from './components/WinterSnowOverlay.jsx';
 import {
+  CITIES,
   DEMO_PRESETS,
+  HOUSEHOLD_SETUPS,
   SERVICE_NAMES,
   evaluateHouseholdDeterministic,
   normalizeHouseholdSetup,
@@ -14,19 +13,14 @@ import {
   resolveCityTier,
 } from './engine/lifecycleEngine.js';
 
+const LEDGER_STORAGE_KEY = 'homelog-ledger-state-v1';
+const REMINDERS_STORAGE_KEY = 'homelog-reminders-v1';
+
 function cloneServices(services) {
   return services.map((s) => ({
     ...s,
     serviceName: normalizeServiceName(s.serviceName),
   }));
-}
-
-function escapeCsvCell(value) {
-  const str = String(value ?? '');
-  if (/[",\n]/.test(str)) {
-    return `"${str.replace(/"/g, '""')}"`;
-  }
-  return str;
 }
 
 function readInitialTheme() {
@@ -46,9 +40,6 @@ function readInitialSnow() {
   }
 }
 
-const LEDGER_STORAGE_KEY = 'homelog-ledger-state-v1';
-const REMINDERS_STORAGE_KEY = 'homelog-reminders-v1';
-
 function readInitialLedgerState(initialPreset) {
   try {
     const raw = localStorage.getItem(LEDGER_STORAGE_KEY);
@@ -61,7 +52,6 @@ function readInitialLedgerState(initialPreset) {
           householdSetup: normalizeHouseholdSetup(parsed.householdSetup),
           city,
           cityTier: resolveCityTier(parsed.cityTier || city),
-          householdTag: parsed.householdTag || `${city} (${normalizeHouseholdSetup(parsed.householdSetup)})`,
           services: cloneServices(parsed.services),
         };
       }
@@ -74,7 +64,6 @@ function readInitialLedgerState(initialPreset) {
     householdSetup: initialPreset.householdSetup,
     city: initialPreset.city,
     cityTier: initialPreset.cityTier,
-    householdTag: initialPreset.householdTag,
     services: cloneServices(initialPreset.services),
   };
 }
@@ -86,6 +75,39 @@ function readInitialReminders() {
   } catch {
     return {};
   }
+}
+
+function downloadIcsFile(item) {
+  const daysUntilDue = Math.max(1, (item.weeksUntilDue || 1) * 7);
+  const dueDate = new Date(Date.now() + daysUntilDue * 86400000);
+  const pad = (n) => String(n).padStart(2, '0');
+  const ymd = `${dueDate.getUTCFullYear()}${pad(dueDate.getUTCMonth() + 1)}${pad(dueDate.getUTCDate())}`;
+  const summary = `HomeLog Check: ${item.serviceName}`;
+  const desc = `Routine upkeep check for ${item.serviceName}. Self-check: ${item.checklist?.selfCheck || 'Inspect before scheduling.'} (Planning aid only, no auto-booking.)`;
+
+  const ics = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//HomeLog by UC//EN',
+    'BEGIN:VEVENT',
+    `UID:homelog-${item.id || Date.now()}@urbancompany.local`,
+    `DTSTAMP:${ymd}T090000Z`,
+    `DTSTART;VALUE=DATE:${ymd}`,
+    `SUMMARY:${summary}`,
+    `DESCRIPTION:${desc.replace(/\n/g, ' ')}`,
+    'END:VEVENT',
+    'END:VCALENDAR',
+  ].join('\r\n');
+
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `homelog-${item.serviceName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.ics`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
 }
 
 export default function App() {
@@ -100,329 +122,547 @@ export default function App() {
   const [householdSetup, setHouseholdSetup] = useState(savedInitial.householdSetup);
   const [city, setCity] = useState(savedInitial.city);
   const [cityTier, setCityTier] = useState(savedInitial.cityTier);
-  const [householdTag, setHouseholdTag] = useState(savedInitial.householdTag);
   const [services, setServices] = useState(savedInitial.services);
 
-  const [isRunning, setIsRunning] = useState(false);
-  const [latestResult, setLatestResult] = useState(() =>
-    evaluateHouseholdDeterministic({
-      householdSetup: savedInitial.householdSetup,
-      city: savedInitial.city,
-      cityTier: savedInitial.cityTier,
-      householdTag: savedInitial.householdTag,
-      services: savedInitial.services,
-    })
-  );
-  const [sessionRuns, setSessionRuns] = useState([]);
-  const [selectedUpcomingItem, setSelectedUpcomingItem] = useState(null);
-  const didAutoInit = useRef(false);
+  const [selectedItemId, setSelectedItemId] = useState(null);
+  const [showLogSheet, setShowLogSheet] = useState(false);
+
+  // Log a Service form state
+  const [formSetup, setFormSetup] = useState(savedInitial.householdSetup);
+  const [formCity, setFormCity] = useState(savedInitial.city);
+  const [formServiceName, setFormServiceName] = useState(SERVICE_NAMES[0]);
+  const [formElapsedValue, setFormElapsedValue] = useState(2);
+  const [formElapsedUnit, setFormElapsedUnit] = useState('weeks');
+  const [formNotes, setFormNotes] = useState('');
+
+  const isDark = theme === 'dark';
+
+  const latestResult = evaluateHouseholdDeterministic({
+    householdSetup,
+    city,
+    cityTier,
+    householdTag: `${city} (${householdSetup})`,
+    services,
+  });
+
+  const allItems = [
+    ...(latestResult.healthyItems || []).map((item) => ({ ...item, statusType: 'healthy' })),
+    ...(latestResult.upcomingItems || []).map((item) => ({ ...item, statusType: 'upcoming' })),
+  ];
+
+  const selectedItem = allItems.find((item) => item.id === selectedItemId) || null;
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', theme === 'dark');
     try {
       localStorage.setItem('homelog-theme', theme);
-    } catch {
-      // ignore storage errors
-    }
-  }, [theme]);
-
-  useEffect(() => {
-    try {
       localStorage.setItem('homelog-show-snow', String(showSnow));
-    } catch {
-      // ignore storage errors
-    }
-  }, [showSnow]);
-
-  useEffect(() => {
-    try {
+      localStorage.setItem(
+        LEDGER_STORAGE_KEY,
+        JSON.stringify({ activePresetId, householdSetup, city, cityTier, services })
+      );
       localStorage.setItem(REMINDERS_STORAGE_KEY, JSON.stringify(remindersMap));
     } catch {
       // ignore storage errors
     }
-  }, [remindersMap]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(
-        LEDGER_STORAGE_KEY,
-        JSON.stringify({
-          activePresetId,
-          householdSetup,
-          city,
-          cityTier,
-          householdTag,
-          services,
-        })
-      );
-    } catch {
-      // ignore storage errors
-    }
-  }, [activePresetId, householdSetup, city, cityTier, householdTag, services]);
-
-  async function executeAgent(payload) {
-    setIsRunning(true);
-    let data = null;
-
-    try {
-      const response = await fetch('/api/homelog-agent', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      if (response.ok) {
-        data = await response.json();
-      }
-    } catch {
-      // Seamless local deterministic fallback if deployed strictly as static files
-    }
-
-    if (!data) {
-      data = {
-        ...evaluateHouseholdDeterministic(payload),
-        engineMode: 'client-fallback',
-      };
-    }
-
-    setLatestResult(data);
-    setSessionRuns((prev) => [data, ...prev]);
-    setSelectedUpcomingItem((prevSelected) => {
-      if (!data.upcomingItems || data.upcomingItems.length === 0) return null;
-      if (prevSelected) {
-        const stillExists = data.upcomingItems.find((i) => i.id === prevSelected.id);
-        if (stillExists) return stillExists;
-      }
-      return null;
-    });
-    setIsRunning(false);
-  }
-
-  useEffect(() => {
-    if (didAutoInit.current) return;
-    didAutoInit.current = true;
-    executeAgent({
-      householdSetup: savedInitial.householdSetup,
-      city: savedInitial.city,
-      cityTier: savedInitial.cityTier,
-      householdTag: savedInitial.householdTag,
-      services: savedInitial.services,
-    });
-  }, []);
+  }, [theme, showSnow, activePresetId, householdSetup, city, cityTier, services, remindersMap]);
 
   function handleSelectPreset(preset) {
-    const cloned = cloneServices(preset.services);
     setActivePresetId(preset.id);
     setHouseholdSetup(preset.householdSetup);
     setCity(preset.city);
     setCityTier(preset.cityTier);
-    setHouseholdTag(preset.householdTag);
-    setServices(cloned);
-    setSelectedUpcomingItem(null);
-
-    executeAgent({
-      householdSetup: preset.householdSetup,
-      city: preset.city,
-      cityTier: preset.cityTier,
-      householdTag: preset.householdTag,
-      services: cloned,
-    });
+    setServices(cloneServices(preset.services));
+    setSelectedItemId(null);
   }
 
-  function handleChangeHouseholdSetup(setup) {
+  function handleAddService(e) {
+    e.preventDefault();
+    const newEntry = {
+      id: `svc-${Date.now()}`,
+      serviceName: formServiceName,
+      elapsedValue: Number(formElapsedValue) || 1,
+      elapsedUnit: formElapsedUnit,
+      notes: formNotes.trim(),
+    };
     setActivePresetId(null);
-    setHouseholdSetup(setup);
-    setHouseholdTag(`${city} (${setup})`);
+    setHouseholdSetup(formSetup);
+    setCity(formCity);
+    setCityTier(resolveCityTier(formCity));
+    setServices((prev) => [newEntry, ...prev].slice(0, 3));
+    setShowLogSheet(false);
+    setFormNotes('');
+    setSelectedItemId(null);
   }
 
-  function handleChangeCity(nextCity) {
-    const nextTier = resolveCityTier(nextCity);
-    setActivePresetId(null);
-    setCity(nextCity);
-    setCityTier(nextTier);
-    setHouseholdTag(`${nextCity} (${householdSetup})`);
-  }
-
-  function handleUpdateService(id, patch) {
-    setActivePresetId(null);
-    setHouseholdTag(`${city} (${householdSetup})`);
-    setServices((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, ...patch } : item))
-    );
-  }
-
-  function handleAddService() {
-    if (services.length >= 3) return;
-    setActivePresetId(null);
-    setHouseholdTag(`${city} (${householdSetup})`);
-    const usedNames = new Set(services.map((s) => s.serviceName));
-    const nextServiceName =
-      SERVICE_NAMES.find((name) => !usedNames.has(name)) || SERVICE_NAMES[0];
-    setServices((prev) => [
-      ...prev,
-      {
-        id: `srv-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-        serviceName: nextServiceName,
-        elapsedValue: 3,
-        elapsedUnit: 'months',
-        notes: '',
-      },
-    ]);
-  }
-
-  function handleRemoveService(id) {
-    if (services.length <= 1) return;
-    setActivePresetId(null);
-    setServices((prev) => prev.filter((item) => item.id !== id));
-  }
-
-  function handleResetManual() {
-    const blankServices = [
-      {
-        id: `srv-${Date.now()}`,
-        serviceName: 'Split AC Service',
-        elapsedValue: 2,
-        elapsedUnit: 'weeks',
-        notes: '',
-      },
-    ];
-    setActivePresetId(null);
-    setHouseholdSetup('Solo / Flatmates');
-    setCity('Bengaluru');
-    setCityTier('Tier-1 Metro');
-    setHouseholdTag('Bengaluru (Solo / Flatmates)');
-    setServices(blankServices);
-    setSelectedUpcomingItem(null);
-    executeAgent({
-      householdSetup: 'Solo / Flatmates',
-      city: 'Bengaluru',
-      cityTier: 'Tier-1 Metro',
-      householdTag: 'Bengaluru (Solo / Flatmates)',
-      services: blankServices,
-    });
-  }
-
-  function handleRunManualAgent() {
-    executeAgent({
-      householdSetup,
-      city,
-      cityTier,
-      householdTag: householdTag || `${city} (${householdSetup})`,
-      services,
-    });
-  }
-
-  function handleSelectUpcomingItem(item) {
-    setSelectedUpcomingItem(item);
-    setTimeout(() => {
-      const el = document.getElementById('pre-visit-preparation-card');
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-    }, 50);
-  }
-
-  function handleToggleReminder(itemId) {
+  function toggleReminder(serviceName) {
     setRemindersMap((prev) => ({
       ...prev,
-      [itemId]: !prev[itemId],
+      [serviceName]: !prev[serviceName],
     }));
   }
 
-  function handleExportCsv() {
-    const header = [
-      'Run_Timestamp',
-      'Engine_Mode',
-      'Household_Context',
-      'Tool_Invoked',
-      'Target_Service',
-      'Decision_Status',
-      'Execution_Detail',
-    ];
-    const rows = [header.join(',')];
-
-    for (const run of sessionRuns) {
-      for (const exec of run.toolExecutions || []) {
-        rows.push(
-          [
-            escapeCsvCell(exec.timestamp || run.generatedAt),
-            escapeCsvCell(run.engineMode),
-            escapeCsvCell(run.householdContext?.householdTag),
-            escapeCsvCell(exec.tool),
-            escapeCsvCell(exec.target),
-            escapeCsvCell(exec.status),
-            escapeCsvCell(exec.detail),
-          ].join(',')
-        );
-      }
-    }
-
-    const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.setAttribute('download', 'homelog-agent-tool-log.csv');
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-  }
-
   return (
-    <div className="min-h-screen bg-[#F4F4F6] text-[#0F0F0F] dark:bg-[#09090B] dark:text-[#FFFFFF]">
-      <WinterSnowOverlay showSnow={showSnow} theme={theme} />
+    <div
+      className={`min-h-screen transition-colors duration-200 ${
+        isDark ? 'bg-[#0F0F0F] text-white' : 'bg-[#F4F4F6] text-[#0F0F0F]'
+      }`}
+    >
+      {showSnow && <WinterSnowOverlay isDark={isDark} />}
 
-      <DispatchHeader
-        theme={theme}
-        onChangeTheme={setTheme}
-        showSnow={showSnow}
-        onToggleSnow={() => setShowSnow((prev) => !prev)}
-      />
-
-      <main className="mx-auto flex w-full max-w-[720px] flex-col items-center gap-5 px-5 py-8">
-        <PresetAndLoggerPanel
-          activePresetId={activePresetId}
-          householdSetup={householdSetup}
-          city={city}
-          services={services}
-          isRunning={isRunning}
-          showSnow={showSnow}
-          theme={theme}
-          onSelectPreset={handleSelectPreset}
-          onChangeHouseholdSetup={handleChangeHouseholdSetup}
-          onChangeCity={handleChangeCity}
-          onUpdateService={handleUpdateService}
-          onAddService={handleAddService}
-          onRemoveService={handleRemoveService}
-          onRunAgent={handleRunManualAgent}
-          onResetManual={handleResetManual}
-        />
-
-        <UpkeepRecallLedger
-          result={latestResult}
-          selectedItemId={selectedUpcomingItem?.id || null}
-          remindersMap={remindersMap}
-          onToggleReminder={handleToggleReminder}
-          onSelectUpcomingItem={handleSelectUpcomingItem}
-        />
-
-        <PreVisitPreparationCard
-          selectedItem={selectedUpcomingItem}
-          hasUpcomingItems={(latestResult?.upcomingItems?.length || 0) > 0}
-          onClose={() => setSelectedUpcomingItem(null)}
-        />
-
-        <AgentToolLogDrawer
-          sessionRuns={sessionRuns}
-          latestResult={latestResult}
-          onExportCsv={handleExportCsv}
-        />
-      </main>
-
-      <footer className="border-t border-[#E4E4E7] bg-[#FFFFFF] dark:border-[#27272A] dark:bg-[#16161A]">
-        <div className="mx-auto flex max-w-[720px] flex-col items-center gap-1 px-5 py-6 text-center text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
-          <span>Built for year-end hosting · No UC login, no promos, no auto-booking</span>
+      <div className="relative z-10 max-w-[560px] mx-auto px-4 py-8">
+        {/* Top Utility Controls */}
+        <div className="flex items-center justify-end gap-2 mb-4">
+          <button
+            type="button"
+            onClick={() => setShowSnow((s) => !s)}
+            className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors ${
+              isDark
+                ? 'bg-[#17171A] border-[#27272A] text-zinc-300 hover:text-white'
+                : 'bg-white border-[#E4E4E7] text-zinc-600 hover:text-[#0F0F0F]'
+            }`}
+          >
+            {showSnow ? 'hide snow ×' : 'show snow ❄'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setTheme(isDark ? 'light' : 'dark')}
+            className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors ${
+              isDark
+                ? 'bg-[#17171A] border-[#27272A] text-zinc-300 hover:text-white'
+                : 'bg-white border-[#E4E4E7] text-zinc-600 hover:text-[#0F0F0F]'
+            }`}
+          >
+            {isDark ? 'Light' : 'Dark'}
+          </button>
         </div>
-      </footer>
+
+        <DispatchHeader isDark={isDark} />
+
+        {/* DETAIL VIEW (Screens 4, 5, 6) */}
+        {selectedItem ? (
+          <div className="space-y-4">
+            <button
+              type="button"
+              onClick={() => setSelectedItemId(null)}
+              className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border ${
+                isDark
+                  ? 'bg-[#17171A] border-[#27272A] text-zinc-200 hover:bg-[#27272A]'
+                  : 'bg-white border-[#E4E4E7] text-[#0F0F0F] hover:bg-zinc-50'
+              }`}
+            >
+              ← Back to HomeLog Ledger
+            </button>
+
+            <div
+              className={`rounded-2xl border p-6 ${
+                isDark ? 'bg-[#17171A] border-[#27272A]' : 'bg-white border-[#E4E4E7]'
+              }`}
+            >
+              <div className="flex items-start justify-between gap-3 mb-4">
+                <div>
+                  <h2 className="text-lg font-extrabold tracking-tight">{selectedItem.serviceName}</h2>
+                  <p className={`text-xs mt-0.5 ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
+                    {city} • {householdSetup}
+                  </p>
+                </div>
+                {selectedItem.statusType === 'healthy' ? (
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#ECFDF5] text-[#15803D] border border-[#BBF7D0]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" />
+                    Healthy
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#F3EFFE] text-[#5B21B6] border border-[#DDD6FE]">
+                    Follow-Up Open
+                  </span>
+                )}
+              </div>
+
+              {selectedItem.statusType === 'healthy' ? (
+                <div className="p-4 rounded-xl bg-[#ECFDF5] border border-[#BBF7D0] text-[#15803D] text-sm font-medium mb-4">
+                  Healthy: No Service Needed Yet (~{selectedItem.weeksRemaining} weeks remaining before next routine check).
+                </div>
+              ) : (
+                <div className="p-4 rounded-xl bg-[#F3EFFE] border border-[#DDD6FE] text-[#5B21B6] text-sm font-medium mb-4">
+                  Routine upkeep window is open. {selectedItem.preventiveReason}
+                </div>
+              )}
+
+              <div className="grid grid-cols-2 gap-3 mb-4">
+                <div
+                  className={`p-3 rounded-xl border ${
+                    isDark ? 'bg-[#0F0F0F] border-[#27272A]' : 'bg-[#F4F4F6] border-[#E4E4E7]'
+                  }`}
+                >
+                  <div className={`text-[11px] font-semibold uppercase ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
+                    Last Serviced
+                  </div>
+                  <div className="text-sm font-bold mt-0.5 tabular-nums">
+                    {selectedItem.elapsedWeeks} weeks ago
+                  </div>
+                </div>
+                <div
+                  className={`p-3 rounded-xl border ${
+                    isDark ? 'bg-[#0F0F0F] border-[#27272A]' : 'bg-[#F4F4F6] border-[#E4E4E7]'
+                  }`}
+                >
+                  <div className={`text-[11px] font-semibold uppercase ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
+                    {selectedItem.statusType === 'healthy' ? 'Next Routine Check' : 'Cycle Target'}
+                  </div>
+                  <div className="text-sm font-bold mt-0.5 tabular-nums">
+                    {selectedItem.statusType === 'healthy'
+                      ? `In ~${selectedItem.weeksRemaining} weeks`
+                      : `Every ${selectedItem.cycleWeeks} weeks`}
+                  </div>
+                </div>
+              </div>
+
+              {selectedItem.notes && (
+                <div
+                  className={`p-3.5 rounded-xl border mb-4 ${
+                    isDark ? 'bg-[#0F0F0F] border-[#27272A]' : 'bg-[#F4F4F6] border-[#E4E4E7]'
+                  }`}
+                >
+                  <div className={`text-[11px] font-semibold uppercase mb-1 ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
+                    Your Visit Notes
+                  </div>
+                  <p className="text-sm">{selectedItem.notes}</p>
+                </div>
+              )}
+
+              {/* Opt-in Reminder & Calendar Export */}
+              <div
+                className={`p-4 rounded-xl border space-y-3 ${
+                  isDark ? 'bg-[#0F0F0F] border-[#27272A]' : 'bg-[#F4F4F6] border-[#E4E4E7]'
+                }`}
+              >
+                <label className="flex items-center justify-between gap-3 cursor-pointer">
+                  <span className="text-xs font-semibold">
+                    Remind me 1 week before due (no promos)
+                  </span>
+                  <input
+                    type="checkbox"
+                    checked={Boolean(remindersMap[selectedItem.serviceName])}
+                    onChange={() => toggleReminder(selectedItem.serviceName)}
+                    className="h-4 w-4 accent-[#6E42E5]"
+                  />
+                </label>
+
+                <button
+                  type="button"
+                  onClick={() => downloadIcsFile(selectedItem)}
+                  className={`w-full py-2 px-3 rounded-lg text-xs font-semibold border transition-colors ${
+                    isDark
+                      ? 'bg-[#17171A] border-[#27272A] text-white hover:bg-[#27272A]'
+                      : 'bg-white border-[#E4E4E7] text-[#0F0F0F] hover:bg-zinc-50'
+                  }`}
+                >
+                  Add Calendar Check (.ics)
+                </button>
+              </div>
+            </div>
+
+            {/* Screen 6: Before You Schedule 2x2 Prep Grid */}
+            {selectedItem.checklist && (
+              <div
+                className={`rounded-2xl border p-6 ${
+                  isDark ? 'bg-[#17171A] border-[#27272A]' : 'bg-white border-[#E4E4E7]'
+                }`}
+              >
+                <h3 className="text-base font-extrabold mb-3">Before You Schedule</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div
+                    className={`p-3.5 rounded-xl border ${
+                      isDark ? 'bg-[#0F0F0F] border-[#27272A]' : 'bg-[#F4F4F6] border-[#E4E4E7]'
+                    }`}
+                  >
+                    <div className="text-xs font-bold text-[#6E42E5] mb-1">1. Quick DIY Check</div>
+                    <p className="text-xs leading-relaxed">{selectedItem.checklist.selfCheck}</p>
+                  </div>
+                  <div
+                    className={`p-3.5 rounded-xl border ${
+                      isDark ? 'bg-[#0F0F0F] border-[#27272A]' : 'bg-[#F4F4F6] border-[#E4E4E7]'
+                    }`}
+                  >
+                    <div className="text-xs font-bold text-[#6E42E5] mb-1">2. Realistic Duration</div>
+                    <p className="text-xs leading-relaxed">{selectedItem.checklist.duration}</p>
+                  </div>
+                  <div
+                    className={`p-3.5 rounded-xl border ${
+                      isDark ? 'bg-[#0F0F0F] border-[#27272A]' : 'bg-[#F4F4F6] border-[#E4E4E7]'
+                    }`}
+                  >
+                    <div className="text-xs font-bold text-[#6E42E5] mb-1">3. Parts to Verify</div>
+                    <p className="text-xs leading-relaxed">{selectedItem.checklist.partsToVerify}</p>
+                  </div>
+                  <div
+                    className={`p-3.5 rounded-xl border ${
+                      isDark ? 'bg-[#0F0F0F] border-[#27272A]' : 'bg-[#F4F4F6] border-[#E4E4E7]'
+                    }`}
+                  >
+                    <div className="text-xs font-bold text-[#6E42E5] mb-1">4. Planning Only</div>
+                    <p className="text-xs leading-relaxed">
+                      Zero auto-booking, zero promos. Open Urban Company only when you decide to book.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        ) : (
+          /* MASTER LEDGER VIEW (Screen 2) */
+          <div className="space-y-4">
+            <div
+              className={`rounded-2xl border p-5 ${
+                isDark ? 'bg-[#17171A] border-[#27272A]' : 'bg-white border-[#E4E4E7]'
+              }`}
+            >
+              <div className="flex items-center justify-between gap-3 flex-wrap mb-4">
+                <span
+                  className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border ${
+                    isDark
+                      ? 'bg-[#0F0F0F] border-[#27272A] text-zinc-300'
+                      : 'bg-[#F4F4F6] border-[#E4E4E7] text-zinc-700'
+                  }`}
+                >
+                  {city} • {householdSetup}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setShowLogSheet(true)}
+                  className={`px-4 py-2 rounded-full text-xs font-bold transition-colors ${
+                    isDark
+                      ? 'bg-white text-[#0F0F0F] hover:bg-zinc-200'
+                      : 'bg-[#0F0F0F] text-white hover:bg-zinc-800'
+                  }`}
+                >
+                  + Log a Service
+                </button>
+              </div>
+
+              {/* 1-Click Sample Household Switcher */}
+              <div className="grid grid-cols-2 gap-2 mb-4">
+                {DEMO_PRESETS.map((preset) => {
+                  const active = activePresetId === preset.id;
+                  return (
+                    <button
+                      key={preset.id}
+                      type="button"
+                      onClick={() => handleSelectPreset(preset)}
+                      className={`px-3 py-2 rounded-xl text-xs font-semibold border text-left transition-colors ${
+                        active
+                          ? 'border-[#6E42E5] bg-[#F3EFFE] text-[#5B21B6]'
+                          : isDark
+                          ? 'border-[#27272A] bg-[#0F0F0F] text-zinc-300 hover:border-zinc-600'
+                          : 'border-[#E4E4E7] bg-[#F4F4F6] text-zinc-700 hover:border-zinc-300'
+                      }`}
+                    >
+                      {preset.shortLabel || preset.title}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Logged Services List */}
+              <div className="space-y-2.5">
+                {allItems.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setSelectedItemId(item.id)}
+                    className={`w-full text-left p-4 rounded-xl border transition-colors flex items-center justify-between gap-3 ${
+                      isDark
+                        ? 'bg-[#0F0F0F] border-[#27272A] hover:border-zinc-600'
+                        : 'bg-[#F4F4F6] border-[#E4E4E7] hover:border-zinc-300'
+                    }`}
+                  >
+                    <div>
+                      <div className="text-sm font-bold">{item.serviceName}</div>
+                      <div className={`text-xs mt-0.5 tabular-nums ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
+                        Serviced {item.elapsedWeeks} weeks ago
+                      </div>
+                      <div className="mt-2">
+                        {item.statusType === 'healthy' ? (
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#ECFDF5] text-[#15803D] border border-[#BBF7D0]">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" />
+                            Healthy (~{item.weeksRemaining}w left)
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F3EFFE] text-[#5B21B6] border border-[#DDD6FE]">
+                            Follow-Up Window Open
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    <span className={`text-sm font-bold ${isDark ? 'text-zinc-400' : 'text-zinc-400'}`}>›</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Compact What's Next Summary */}
+            <div
+              className={`rounded-2xl border p-4 text-xs leading-relaxed ${
+                isDark ? 'bg-[#17171A] border-[#27272A] text-zinc-300' : 'bg-white border-[#E4E4E7] text-zinc-600'
+              }`}
+            >
+              <span className="font-bold text-[#6E42E5]">What's Next: </span>
+              {latestResult.healthyItems?.length || 0} healthy, {latestResult.upcomingItems?.length || 0} upcoming. Tap any logged service above to view DIY self-checks, opt-in reminders, or calendar export.
+            </div>
+          </div>
+        )}
+
+        {/* Collapsed Guardrail Log */}
+        <div className="mt-4">
+          <AgentToolLogDrawer
+            toolExecutions={latestResult.toolExecutions || []}
+            blockedNudgeCount={latestResult.metrics?.blockedNudgeCount || 0}
+            accuracy={latestResult.metrics?.toolSelectionAccuracy || 100}
+            isDark={isDark}
+          />
+        </div>
+      </div>
+
+      {/* Screen 3: Log a Service Modal Sheet */}
+      {showLogSheet && (
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+          <div
+            className={`w-full max-w-[520px] rounded-t-2xl sm:rounded-2xl border p-6 ${
+              isDark ? 'bg-[#17171A] border-[#27272A] text-white' : 'bg-white border-[#E4E4E7] text-[#0F0F0F]'
+            }`}
+          >
+            <div className="flex items-center justify-between mb-3">
+              <h2 className="text-lg font-extrabold">Log a Service</h2>
+              <button
+                type="button"
+                onClick={() => setShowLogSheet(false)}
+                className="text-sm font-bold px-2 py-1 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div
+              className={`p-3 rounded-xl border text-xs mb-4 ${
+                isDark ? 'bg-[#0F0F0F] border-[#27272A] text-zinc-300' : 'bg-[#F4F4F6] border-[#E4E4E7] text-zinc-600'
+              }`}
+            >
+              Private to your home diary. Zero auto-booking, zero promo spam.
+            </div>
+
+            <form onSubmit={handleAddService} className="space-y-4">
+              <div>
+                <label className="block text-xs font-bold mb-1.5">Household Type</label>
+                <div className="grid grid-cols-3 gap-2">
+                  {HOUSEHOLD_SETUPS.map((setup) => {
+                    const active = formSetup === setup;
+                    return (
+                      <button
+                        key={setup}
+                        type="button"
+                        onClick={() => setFormSetup(setup)}
+                        className={`px-2 py-2 rounded-xl text-[11px] font-semibold border text-center transition-colors ${
+                          active
+                            ? isDark
+                              ? 'bg-white text-[#0F0F0F] border-white'
+                              : 'bg-[#0F0F0F] text-white border-[#0F0F0F]'
+                            : isDark
+                            ? 'bg-[#0F0F0F] border-[#27272A] text-zinc-300'
+                            : 'bg-[#F4F4F6] border-[#E4E4E7] text-zinc-700'
+                        }`}
+                      >
+                        {setup}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold mb-1">City</label>
+                  <select
+                    value={formCity}
+                    onChange={(e) => setFormCity(e.target.value)}
+                    className={`w-full px-3 py-2 rounded-xl border text-xs font-medium ${
+                      isDark ? 'bg-[#0F0F0F] border-[#27272A] text-white' : 'bg-[#F4F4F6] border-[#E4E4E7] text-[#0F0F0F]'
+                    }`}
+                  >
+                    {CITIES.map((c) => (
+                      <option key={c} value={c}>
+                        {c}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold mb-1">Completed</label>
+                  <div className="flex gap-1.5">
+                    <input
+                      type="number"
+                      min="1"
+                      max="52"
+                      value={formElapsedValue}
+                      onChange={(e) => setFormElapsedValue(e.target.value)}
+                      className={`w-16 px-2.5 py-2 rounded-xl border text-xs font-medium ${
+                        isDark ? 'bg-[#0F0F0F] border-[#27272A] text-white' : 'bg-[#F4F4F6] border-[#E4E4E7] text-[#0F0F0F]'
+                      }`}
+                    />
+                    <select
+                      value={formElapsedUnit}
+                      onChange={(e) => setFormElapsedUnit(e.target.value)}
+                      className={`flex-1 px-2 py-2 rounded-xl border text-xs font-medium ${
+                        isDark ? 'bg-[#0F0F0F] border-[#27272A] text-white' : 'bg-[#F4F4F6] border-[#E4E4E7] text-[#0F0F0F]'
+                      }`}
+                    >
+                      <option value="weeks">weeks ago</option>
+                      <option value="months">months ago</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold mb-1">UC Service Category (12 Core Services)</label>
+                <select
+                  value={formServiceName}
+                  onChange={(e) => setFormServiceName(e.target.value)}
+                  className={`w-full px-3 py-2 rounded-xl border text-xs font-medium ${
+                    isDark ? 'bg-[#0F0F0F] border-[#27272A] text-white' : 'bg-[#F4F4F6] border-[#E4E4E7] text-[#0F0F0F]'
+                  }`}
+                >
+                  {SERVICE_NAMES.map((name) => (
+                    <option key={name} value={name}>
+                      {name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold mb-1">Visit Notes (Optional)</label>
+                <textarea
+                  rows={2}
+                  value={formNotes}
+                  onChange={(e) => setFormNotes(e.target.value)}
+                  placeholder="e.g., Indoor coil cleaned, cooling verified at 24C"
+                  className={`w-full px-3 py-2 rounded-xl border text-xs ${
+                    isDark ? 'bg-[#0F0F0F] border-[#27272A] text-white' : 'bg-[#F4F4F6] border-[#E4E4E7] text-[#0F0F0F]'
+                  }`}
+                />
+              </div>
+
+              <button
+                type="submit"
+                className={`w-full py-2.5 rounded-full text-xs font-bold transition-colors ${
+                  isDark ? 'bg-white text-[#0F0F0F] hover:bg-zinc-200' : 'bg-[#0F0F0F] text-white hover:bg-zinc-800'
+                }`}
+              >
+                Save &amp; Check Home
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
