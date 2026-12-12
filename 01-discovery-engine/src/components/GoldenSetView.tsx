@@ -138,7 +138,7 @@ export function GoldenSetView() {
       `- **Engine Mode:** ${analysis?.engine_mode ?? 'deterministic-fallback'}`,
       `- **Scope Gate Accuracy (In-Scope vs. Out-of-Scope):** ${scopeMatches} / ${totalCount} (${Math.round((scopeMatches / totalCount) * 100)}%)`,
       '',
-      '| Item # & Snippet | Source | Human Ground Truth | Engine Prediction | Match (Yes/No) | Failure Reason |',
+      '| Customer Review | Source | Human Ground Truth | Engine Prediction | Match (Yes/No) | Failure Reason |',
       '| --- | --- | --- | --- | --- | --- |',
     ];
 
@@ -315,7 +315,7 @@ export function GoldenSetView() {
           <table className="w-full table-fixed border-collapse text-left text-xs">
             <thead>
               <tr className="border-b border-uchairline bg-surface text-[11px] font-semibold uppercase tracking-wider text-mutedink">
-                <th className="w-[36%] px-4 py-3">Item # &amp; Snippet</th>
+                <th className="w-[36%] px-4 py-3">Customer Review</th>
                 <th className="w-[13%] whitespace-nowrap px-4 py-3">Source</th>
                 <th className="w-[15%] px-4 py-3">Human Ground Truth</th>
                 <th className="w-[22%] px-4 py-3">Engine Prediction</th>
