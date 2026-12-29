@@ -126,7 +126,8 @@ export default function App() {
 
   const [selectedItemId, setSelectedItemId] = useState(null);
   const [showLogSheet, setShowLogSheet] = useState(false);
-  const [showPrepGrid, setShowPrepGrid] = useState(false);
+  const [showReceiptModal, setShowReceiptModal] = useState(false);
+  const [receiptNotes, setReceiptNotes] = useState('Indoor coil cleaned, cooling verified at 24C');
 
   // Log a Service form state
   const [formSetup, setFormSetup] = useState(savedInitial.householdSetup);
@@ -151,7 +152,8 @@ export default function App() {
     ...(latestResult.upcomingItems || []).map((item) => ({ ...item, statusType: 'upcoming' })),
   ];
 
-  const selectedItem = allItems.find((item) => item.id === selectedItemId) || null;
+  const selectedItem =
+    allItems.find((item) => item.id === selectedItemId) || allItems[0] || null;
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark);
@@ -233,76 +235,197 @@ export default function App() {
     >
       <WinterSnowOverlay showSnow={showSnow} theme={theme} />
 
-      <div className="relative z-10 max-w-[560px] mx-auto px-4 py-8">
-        <DispatchHeader
-          theme={theme}
-          onChangeTheme={setTheme}
-          showSnow={showSnow}
-          onToggleSnow={() => setShowSnow((s) => !s)}
-        />
-
-        {/* DETAIL VIEW (Screens 4, 5, 6) */}
-        {selectedItem ? (
-          <div className="space-y-4">
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedItemId(null);
-                setShowPrepGrid(false);
-              }}
-              className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border ${
-                isDark
-                  ? 'bg-[#17171A] border-[#27272A] text-zinc-200 hover:bg-[#27272A]'
-                  : 'bg-white border-[#E4E4E7] text-[#0F0F0F] hover:bg-zinc-50'
+      <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-[390px] flex-col sm:my-6 sm:min-h-[844px] sm:rounded-[28px] sm:border sm:border-[#E4E4E7] sm:shadow-sm dark:sm:border-[#27272A] overflow-hidden">
+        {/* Compact Host-App Header Chrome */}
+        <header
+          className={`flex items-center justify-between px-4 py-3 border-b ${
+            isDark ? 'bg-[#17171A] border-[#27272A]' : 'bg-white border-[#E4E4E7]'
+          }`}
+        >
+          <div className="flex items-center gap-2">
+            <div
+              className={`w-7 h-7 rounded-lg flex items-center justify-center text-[11px] font-extrabold ${
+                isDark ? 'bg-white text-[#0F0F0F]' : 'bg-[#0F0F0F] text-white'
               }`}
             >
-              ← Back to HomeLog Ledger
+              HL
+            </div>
+            <div>
+              <div className="text-sm font-extrabold leading-none">HomeLog</div>
+              <div className="text-[9px] font-bold tracking-[0.14em] text-[#6E42E5] uppercase mt-0.5">
+                BY URBAN COMPANY
+              </div>
+            </div>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setShowSnow((s) => !s)}
+              className={`px-2 py-1 rounded-full text-[11px] font-semibold border ${
+                isDark ? 'border-[#27272A] text-zinc-300' : 'border-[#E4E4E7] text-zinc-600'
+              }`}
+            >
+              {showSnow ? 'hide snow' : 'snow'}
             </button>
+            <button
+              type="button"
+              onClick={() => setTheme(isDark ? 'light' : 'dark')}
+              className={`px-2 py-1 rounded-full text-[11px] font-semibold border ${
+                isDark ? 'border-[#27272A] text-zinc-300' : 'border-[#E4E4E7] text-zinc-600'
+              }`}
+            >
+              {isDark ? 'Light' : 'Dark'}
+            </button>
+          </div>
+        </header>
 
+        <div className="flex-1 px-4 py-4 space-y-4">
+
+        {/* MASTER (Asset Selector Pills) -> DETAIL (Selected Asset State) */}
+        <div className="space-y-4">
+          <div
+            data-snow-surface="true"
+            className={`rounded-2xl border p-5 ${
+              isDark ? 'bg-[#17171A] border-[#27272A]' : 'bg-white border-[#E4E4E7]'
+            }`}
+          >
+            <div className="flex items-center justify-between gap-2 flex-wrap mb-3">
+              <span
+                className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border ${
+                  isDark
+                    ? 'bg-[#0F0F0F] border-[#27272A] text-zinc-300'
+                    : 'bg-[#F4F4F6] border-[#E4E4E7] text-zinc-700'
+                }`}
+              >
+                {city} • {householdSetup}
+              </span>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setShowReceiptModal(true)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
+                    isDark
+                      ? 'bg-[#0F0F0F] border-[#27272A] text-zinc-200 hover:border-zinc-600'
+                      : 'bg-[#F4F4F6] border-[#E4E4E7] text-[#0F0F0F] hover:border-zinc-300'
+                  }`}
+                >
+                  Post-Booking
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowLogSheet(true)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors ${
+                    isDark
+                      ? 'bg-white text-[#0F0F0F] hover:bg-zinc-200'
+                      : 'bg-[#0F0F0F] text-white hover:bg-zinc-800'
+                  }`}
+                >
+                  + Log a Service
+                </button>
+              </div>
+            </div>
+
+            {/* 1-Click Sample Household Switcher */}
+            <div className="grid grid-cols-2 gap-2 mb-3">
+              {DEMO_PRESETS.map((preset) => {
+                const active = activePresetId === preset.id;
+                return (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    onClick={() => handleSelectPreset(preset)}
+                    className={`px-3 py-2 rounded-xl text-xs font-semibold border text-left transition-colors ${
+                      active
+                        ? 'border-[#6E42E5] bg-[#F3EFFE] text-[#5B21B6]'
+                        : isDark
+                        ? 'border-[#27272A] bg-[#0F0F0F] text-zinc-300 hover:border-zinc-600'
+                        : 'border-[#E4E4E7] bg-[#F4F4F6] text-zinc-700 hover:border-zinc-300'
+                    }`}
+                  >
+                    {preset.shortLabel || preset.title}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Master Asset Selector Pills */}
+            <div className="flex flex-wrap gap-2">
+              {allItems.map((item) => {
+                const isSelected = selectedItem?.id === item.id;
+                const isHealthy = item.statusType === 'healthy';
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setSelectedItemId(item.id)}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
+                      isSelected
+                        ? isDark
+                          ? 'bg-white text-[#0F0F0F] border-white'
+                          : 'bg-[#0F0F0F] text-white border-[#0F0F0F]'
+                        : isDark
+                        ? 'bg-[#0F0F0F] border-[#27272A] text-zinc-300 hover:border-zinc-600'
+                        : 'bg-[#F4F4F6] border-[#E4E4E7] text-zinc-700 hover:border-zinc-300'
+                    }`}
+                  >
+                    <span
+                      className={`w-1.5 h-1.5 rounded-full ${
+                        isHealthy ? 'bg-[#16A34A]' : 'bg-[#6E42E5]'
+                      }`}
+                    />
+                    {item.serviceName}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Selected Asset Detail Card */}
+          {selectedItem && (
             <div
-              className={`rounded-2xl border p-6 ${
+              className={`rounded-2xl border p-5 ${
                 isDark ? 'bg-[#17171A] border-[#27272A]' : 'bg-white border-[#E4E4E7]'
               }`}
             >
-              <div className="flex items-start justify-between gap-3 mb-4">
+              <div className="flex items-start justify-between gap-3 mb-3">
                 <div>
-                  <h2 className="text-lg font-extrabold tracking-tight">{selectedItem.serviceName}</h2>
+                  <h2 className="text-base font-extrabold tracking-tight">{selectedItem.serviceName}</h2>
                   <p className={`text-xs mt-0.5 ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
                     {city} • {householdSetup}
                   </p>
                 </div>
                 {selectedItem.statusType === 'healthy' ? (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#ECFDF5] text-[#15803D] border border-[#BBF7D0]">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#ECFDF5] text-[#15803D] border border-[#BBF7D0]">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" />
                     Healthy
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#F3EFFE] text-[#5B21B6] border border-[#DDD6FE]">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F3EFFE] text-[#5B21B6] border border-[#DDD6FE]">
                     Follow-Up Open
                   </span>
                 )}
               </div>
 
               {selectedItem.statusType === 'healthy' ? (
-                <div className="p-4 rounded-xl bg-[#ECFDF5] border border-[#BBF7D0] text-[#15803D] text-sm font-medium mb-4">
+                <div className="p-3.5 rounded-xl bg-[#ECFDF5] border border-[#BBF7D0] text-[#15803D] text-xs font-medium mb-3">
                   Healthy: No Service Needed Yet (~{selectedItem.remainingWeeks} weeks remaining before next routine check).
                 </div>
               ) : (
-                <div className="p-4 rounded-xl bg-[#F3EFFE] border border-[#DDD6FE] text-[#5B21B6] text-sm font-medium mb-4">
+                <div className="p-3.5 rounded-xl bg-[#F3EFFE] border border-[#DDD6FE] text-[#5B21B6] text-xs font-medium mb-3">
                   Routine upkeep window is open. {selectedItem.preventiveReason}
                 </div>
               )}
 
-              <div className="grid grid-cols-2 gap-3 mb-4">
+              <div className="grid grid-cols-2 gap-2.5 mb-3">
                 <div
                   className={`p-3 rounded-xl border ${
                     isDark ? 'bg-[#0F0F0F] border-[#27272A]' : 'bg-[#F4F4F6] border-[#E4E4E7]'
                   }`}
                 >
-                  <div className={`text-[11px] font-semibold uppercase ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
+                  <div className={`text-[10px] font-semibold uppercase ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
                     Last Serviced
                   </div>
-                  <div className="text-sm font-bold mt-0.5 tabular-nums">
+                  <div className="text-xs font-bold mt-0.5 tabular-nums">
                     {selectedItem.elapsedWeeks} weeks ago
                   </div>
                 </div>
@@ -311,10 +434,10 @@ export default function App() {
                     isDark ? 'bg-[#0F0F0F] border-[#27272A]' : 'bg-[#F4F4F6] border-[#E4E4E7]'
                   }`}
                 >
-                  <div className={`text-[11px] font-semibold uppercase ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
+                  <div className={`text-[10px] font-semibold uppercase ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
                     {selectedItem.statusType === 'healthy' ? 'Next Routine Check' : 'Cycle Target'}
                   </div>
-                  <div className="text-sm font-bold mt-0.5 tabular-nums">
+                  <div className="text-xs font-bold mt-0.5 tabular-nums">
                     {selectedItem.statusType === 'healthy'
                       ? `In ~${selectedItem.remainingWeeks} weeks`
                       : `Every ${selectedItem.recommendedIntervalWeeks} weeks`}
@@ -324,20 +447,20 @@ export default function App() {
 
               {selectedItem.notes && (
                 <div
-                  className={`p-3.5 rounded-xl border mb-4 ${
+                  className={`p-3 rounded-xl border mb-3 ${
                     isDark ? 'bg-[#0F0F0F] border-[#27272A]' : 'bg-[#F4F4F6] border-[#E4E4E7]'
                   }`}
                 >
-                  <div className={`text-[11px] font-semibold uppercase mb-1 ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
+                  <div className={`text-[10px] font-semibold uppercase mb-1 ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
                     Your Visit Notes
                   </div>
-                  <p className="text-sm">{selectedItem.notes}</p>
+                  <p className="text-xs">{selectedItem.notes}</p>
                 </div>
               )}
 
               {/* Opt-in Reminder & Calendar Export */}
               <div
-                className={`p-4 rounded-xl border space-y-3 ${
+                className={`p-3.5 rounded-xl border space-y-2.5 ${
                   isDark ? 'bg-[#0F0F0F] border-[#27272A]' : 'bg-[#F4F4F6] border-[#E4E4E7]'
                 }`}
               >
@@ -366,171 +489,51 @@ export default function App() {
                 </button>
               </div>
 
-              {selectedItem.checklist && (
-                <button
-                  type="button"
-                  onClick={() => setShowPrepGrid((p) => !p)}
-                  className={`w-full mt-4 py-2.5 px-4 rounded-full text-xs font-bold transition-colors ${
-                    isDark
-                      ? 'bg-white text-[#0F0F0F] hover:bg-zinc-200'
-                      : 'bg-[#0F0F0F] text-white hover:bg-zinc-800'
-                  }`}
-                >
-                  {showPrepGrid ? 'Hide Before You Schedule Prep' : 'View Before You Schedule Prep'}
-                </button>
-              )}
-            </div>
-
-            {/* Screen 6: Before You Schedule 2x2 Prep Grid */}
-            {selectedItem.checklist && showPrepGrid && (
-              <div
-                className={`rounded-2xl border p-6 ${
-                  isDark ? 'bg-[#17171A] border-[#27272A]' : 'bg-white border-[#E4E4E7]'
-                }`}
-              >
-                <h3 className="text-base font-extrabold mb-3">Before You Schedule</h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div
-                    className={`p-3.5 rounded-xl border ${
-                      isDark ? 'bg-[#0F0F0F] border-[#27272A]' : 'bg-[#F4F4F6] border-[#E4E4E7]'
-                    }`}
-                  >
-                    <div className="text-xs font-bold text-[#6E42E5] mb-1">1. Quick DIY Check</div>
-                    <p className="text-xs leading-relaxed">{selectedItem.checklist.selfCheck}</p>
-                  </div>
-                  <div
-                    className={`p-3.5 rounded-xl border ${
-                      isDark ? 'bg-[#0F0F0F] border-[#27272A]' : 'bg-[#F4F4F6] border-[#E4E4E7]'
-                    }`}
-                  >
-                    <div className="text-xs font-bold text-[#6E42E5] mb-1">2. Realistic Duration</div>
-                    <p className="text-xs leading-relaxed">{selectedItem.checklist.duration}</p>
-                  </div>
-                  <div
-                    className={`p-3.5 rounded-xl border ${
-                      isDark ? 'bg-[#0F0F0F] border-[#27272A]' : 'bg-[#F4F4F6] border-[#E4E4E7]'
-                    }`}
-                  >
-                    <div className="text-xs font-bold text-[#6E42E5] mb-1">3. Parts to Verify</div>
-                    <p className="text-xs leading-relaxed">{selectedItem.checklist.partsToVerify}</p>
-                  </div>
-                  <div
-                    className={`p-3.5 rounded-xl border ${
-                      isDark ? 'bg-[#0F0F0F] border-[#27272A]' : 'bg-[#F4F4F6] border-[#E4E4E7]'
-                    }`}
-                  >
-                    <div className="text-xs font-bold text-[#6E42E5] mb-1">4. Planning Only</div>
-                    <p className="text-xs leading-relaxed">
-                      Zero auto-booking, zero promos. Open Urban Company only when you decide to book.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-        ) : (
-          /* MASTER LEDGER VIEW (Screen 2) */
-          <div className="space-y-4">
-            <div
-              data-snow-surface="true"
-              className={`rounded-2xl border p-5 ${
-                isDark ? 'bg-[#17171A] border-[#27272A]' : 'bg-white border-[#E4E4E7]'
-              }`}
-            >
-              <div className="flex items-center justify-between gap-3 flex-wrap mb-4">
-                <span
-                  className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border ${
-                    isDark
-                      ? 'bg-[#0F0F0F] border-[#27272A] text-zinc-300'
-                      : 'bg-[#F4F4F6] border-[#E4E4E7] text-zinc-700'
-                  }`}
-                >
-                  {city} • {householdSetup}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setShowLogSheet(true)}
-                  className={`px-4 py-2 rounded-full text-xs font-bold transition-colors ${
-                    isDark
-                      ? 'bg-white text-[#0F0F0F] hover:bg-zinc-200'
-                      : 'bg-[#0F0F0F] text-white hover:bg-zinc-800'
-                  }`}
-                >
-                  + Log a Service
-                </button>
-              </div>
-
-              {/* 1-Click Sample Household Switcher */}
-              <div className="grid grid-cols-2 gap-2 mb-4">
-                {DEMO_PRESETS.map((preset) => {
-                  const active = activePresetId === preset.id;
-                  return (
-                    <button
-                      key={preset.id}
-                      type="button"
-                      onClick={() => handleSelectPreset(preset)}
-                      className={`px-3 py-2 rounded-xl text-xs font-semibold border text-left transition-colors ${
-                        active
-                          ? 'border-[#6E42E5] bg-[#F3EFFE] text-[#5B21B6]'
-                          : isDark
-                          ? 'border-[#27272A] bg-[#0F0F0F] text-zinc-300 hover:border-zinc-600'
-                          : 'border-[#E4E4E7] bg-[#F4F4F6] text-zinc-700 hover:border-zinc-300'
+              {/* 4-Point Pre-Visit Checklist attached directly inside the due/upkeep state */}
+              {selectedItem.statusType === 'upcoming' && selectedItem.checklist && (
+                <div className="mt-4 pt-4 border-t border-[#E4E4E7] dark:border-[#27272A]">
+                  <h3 className="text-sm font-extrabold mb-2.5">Before You Schedule</h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div
+                      className={`p-3 rounded-xl border ${
+                        isDark ? 'bg-[#0F0F0F] border-[#27272A]' : 'bg-[#F4F4F6] border-[#E4E4E7]'
                       }`}
                     >
-                      {preset.shortLabel || preset.title}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Logged Services List */}
-              <div className="space-y-2.5">
-                {allItems.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setSelectedItemId(item.id)}
-                    className={`w-full text-left p-4 rounded-xl border transition-colors flex items-center justify-between gap-3 ${
-                      isDark
-                        ? 'bg-[#0F0F0F] border-[#27272A] hover:border-zinc-600'
-                        : 'bg-[#F4F4F6] border-[#E4E4E7] hover:border-zinc-300'
-                    }`}
-                  >
-                    <div>
-                      <div className="text-sm font-bold">{item.serviceName}</div>
-                      <div className={`text-xs mt-0.5 tabular-nums ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
-                        Serviced {item.elapsedWeeks} weeks ago
-                      </div>
-                      <div className="mt-2">
-                        {item.statusType === 'healthy' ? (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#ECFDF5] text-[#15803D] border border-[#BBF7D0]">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" />
-                            Healthy (~{item.remainingWeeks}w left)
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F3EFFE] text-[#5B21B6] border border-[#DDD6FE]">
-                            Follow-Up Window Open
-                          </span>
-                        )}
-                      </div>
+                      <div className="text-[11px] font-bold text-[#6E42E5] mb-1">1. Quick DIY Check</div>
+                      <p className="text-xs leading-relaxed">{selectedItem.checklist.selfCheck}</p>
                     </div>
-                    <span className={`text-sm font-bold ${isDark ? 'text-zinc-400' : 'text-zinc-400'}`}>›</span>
-                  </button>
-                ))}
-              </div>
+                    <div
+                      className={`p-3 rounded-xl border ${
+                        isDark ? 'bg-[#0F0F0F] border-[#27272A]' : 'bg-[#F4F4F6] border-[#E4E4E7]'
+                      }`}
+                    >
+                      <div className="text-[11px] font-bold text-[#6E42E5] mb-1">2. Realistic Duration</div>
+                      <p className="text-xs leading-relaxed">{selectedItem.checklist.duration}</p>
+                    </div>
+                    <div
+                      className={`p-3 rounded-xl border ${
+                        isDark ? 'bg-[#0F0F0F] border-[#27272A]' : 'bg-[#F4F4F6] border-[#E4E4E7]'
+                      }`}
+                    >
+                      <div className="text-[11px] font-bold text-[#6E42E5] mb-1">3. Parts to Verify</div>
+                      <p className="text-xs leading-relaxed">{selectedItem.checklist.partsToVerify}</p>
+                    </div>
+                    <div
+                      className={`p-3 rounded-xl border ${
+                        isDark ? 'bg-[#0F0F0F] border-[#27272A]' : 'bg-[#F4F4F6] border-[#E4E4E7]'
+                      }`}
+                    >
+                      <div className="text-[11px] font-bold text-[#6E42E5] mb-1">4. Planning Only</div>
+                      <p className="text-xs leading-relaxed">
+                        Zero auto-booking, zero promos. Open Urban Company only when you decide to book.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
-
-            {/* Compact What's Next Summary */}
-            <div
-              className={`rounded-2xl border p-4 text-xs leading-relaxed ${
-                isDark ? 'bg-[#17171A] border-[#27272A] text-zinc-300' : 'bg-white border-[#E4E4E7] text-zinc-600'
-              }`}
-            >
-              <span className="font-bold text-[#6E42E5]">What's Next: </span>
-              {latestResult.healthyItems?.length || 0} healthy, {latestResult.upcomingItems?.length || 0} upcoming. Tap any logged service above to view DIY self-checks, opt-in reminders, or calendar export.
-            </div>
-          </div>
-        )}
+          )}
+        </div>
 
         {/* Collapsed Guardrail Log */}
         <div className="mt-4">
@@ -540,7 +543,91 @@ export default function App() {
             onExportCsv={handleExportCsv}
           />
         </div>
+        </div>
+
+        {/* Native UC Bottom Navigation */}
+        <nav
+          aria-label="Urban Company navigation"
+          className={`grid grid-cols-4 border-t py-2 text-center text-[10px] font-semibold ${
+            isDark ? 'bg-[#17171A] border-[#27272A] text-zinc-400' : 'bg-white border-[#E4E4E7] text-zinc-500'
+          }`}
+        >
+          <span className="py-1">Home</span>
+          <span className="py-1">Bookings</span>
+          <span className="py-1 font-bold text-[#6E42E5]">HomeLog</span>
+          <span className="py-1">Profile</span>
+        </nav>
       </div>
+
+      {/* Screen 1: Post-Booking Receipt Entry Modal */}
+      {showReceiptModal && (
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+          <div
+            className={`w-full max-w-[430px] rounded-t-2xl sm:rounded-2xl border p-6 ${
+              isDark ? 'bg-[#17171A] border-[#27272A] text-white' : 'bg-white border-[#E4E4E7] text-[#0F0F0F]'
+            }`}
+          >
+            <div className="flex items-center justify-between mb-3">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#ECFDF5] text-[#15803D] border border-[#BBF7D0]">
+                Service Completed
+              </span>
+              <button
+                type="button"
+                onClick={() => setShowReceiptModal(false)}
+                className="text-sm font-bold px-2 py-1 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div
+              className={`p-4 rounded-xl border mb-4 ${
+                isDark ? 'bg-[#0F0F0F] border-[#27272A]' : 'bg-[#F4F4F6] border-[#E4E4E7]'
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-bold">Split AC Foam-Jet Service</span>
+                <span className="text-xs font-bold text-[#15803D]">Paid</span>
+              </div>
+              <p className={`text-xs mt-1 ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
+                UC Booking #UC-84920 • {city}
+              </p>
+            </div>
+
+            <label className="block text-xs font-bold mb-1.5">Save to HomeLog (Visit Notes)</label>
+            <textarea
+              rows={2}
+              value={receiptNotes}
+              onChange={(e) => setReceiptNotes(e.target.value)}
+              className={`w-full px-3 py-2 rounded-xl border text-xs mb-4 ${
+                isDark ? 'bg-[#0F0F0F] border-[#27272A] text-white' : 'bg-[#F4F4F6] border-[#E4E4E7] text-[#0F0F0F]'
+              }`}
+            />
+
+            <button
+              type="button"
+              onClick={() => {
+                const newEntry = {
+                  id: `svc-${Date.now()}`,
+                  serviceName: 'Split AC Service',
+                  elapsedValue: 0,
+                  elapsedUnit: 'weeks',
+                  notes: receiptNotes.trim(),
+                };
+                setActivePresetId(null);
+                setServices((prev) => [newEntry, ...prev].slice(0, 3));
+                setSelectedItemId(newEntry.id);
+                setShowReceiptModal(false);
+              }}
+              className={`w-full py-2.5 rounded-full text-xs font-bold transition-colors ${
+                isDark ? 'bg-white text-[#0F0F0F] hover:bg-zinc-200' : 'bg-[#0F0F0F] text-white hover:bg-zinc-800'
+              }`}
+            >
+              Save Visit to HomeLog
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Screen 3: Log a Service Modal Sheet */}
       {showLogSheet && (
