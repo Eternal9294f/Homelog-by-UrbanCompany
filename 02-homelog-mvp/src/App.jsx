@@ -381,12 +381,30 @@ export default function App() {
 
         {activeTab === 'homelog' && (
         <>
-        <div className="text-center pb-1">
-          <div className="text-base font-extrabold tracking-tight">HomeLog</div>
-          <div className="text-[10px] font-bold tracking-[0.16em] text-[#6E42E5] uppercase">
-            BY URBAN COMPANY
+        {!selectedItemId ? (
+          <div className="text-center pb-1">
+            <div className="text-base font-extrabold tracking-tight">HomeLog</div>
+            <div className="text-[10px] font-bold tracking-[0.16em] text-[#6E42E5] uppercase">
+              BY URBAN COMPANY
+            </div>
+            <p className={`text-[11px] mt-0.5 ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
+              Your private home diary
+            </p>
           </div>
-        </div>
+        ) : (
+          <div className="flex items-center justify-between pb-1">
+            <button
+              type="button"
+              onClick={() => setSelectedItemId(null)}
+              className="inline-flex items-center gap-1 text-xs font-bold"
+            >
+              ← {selectedItem?.serviceName}
+            </button>
+            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F3EFFE] text-[#6E42E5]">
+              Help
+            </span>
+          </div>
+        )}
         {/* MASTER (Asset Selector Pills) -> DETAIL (Selected Asset State) */}
         <div className="space-y-4">
           <div

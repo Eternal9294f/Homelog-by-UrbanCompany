@@ -1,0 +1,196 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Healthy Anti-Nudge Detail</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F0F0F',
+        'on-primary': '#FFFFFF',
+        'accent': '#6E42E5',
+        'on-accent': '#FFFFFF',
+        'accent-soft': '#F5EEFF',
+        'on-accent-soft': '#370095',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F0F0F',
+        'on-surface-muted': '#5F5E5E',
+        'surface-band': '#F5F5F7',
+        'hairline': '#EBEBED',
+        'healthy': '#16A34A',
+        'on-healthy': '#272727',
+        'healthy-surface': '#ECFDF5',
+        'on-healthy-surface': '#166534',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'sheet': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'band': '8px',
+      },
+      fontFamily: {
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'sheet-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'sheet-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[412px] mx-auto bg-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Bar -->
+    <header class="px-lg py-sm bg-surface flex items-center justify-between border-b border-hairline">
+      <div class="flex items-center gap-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Go back" class="inline-flex items-center justify-center w-12 h-12 rounded bg-surface text-on-surface hover:bg-surface-band">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </button>
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Split AC Service</span>
+      </div>
+      <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center min-h-[40px] bg-surface text-accent border border-hairline rounded px-md py-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Help</span>
+      </button>
+    </header>
+
+    <!-- Emerald Healthy Banner -->
+    <section class="p-lg bg-surface">
+      <div class="rounded-md bg-healthy-surface p-lg flex items-start gap-md">
+        <span class="material-symbols-outlined text-[22px] text-healthy shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+        <div class="flex flex-col gap-xs">
+          <h1 data-design-text-token="title-md" class="font-headline text-title-md text-on-healthy-surface">
+            Healthy: No Service Needed Yet
+          </h1>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-healthy-surface tabular-nums">
+            ~14 weeks remaining before next routine check
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8px Divider Band -->
+    <div class="h-band bg-surface-band w-full" aria-hidden="true"></div>
+
+    <!-- Last Serviced / Next Routine Check Rows -->
+    <section class="bg-surface" aria-label="Service timing">
+      <ul data-component-id="list-single" data-component-type="list" data-component-variant="single-line" class="divide-y divide-hairline bg-surface">
+        <li class="px-lg py-md flex items-center justify-between">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Last Serviced</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">Oct 14, 2026</span>
+        </li>
+        <li class="px-lg py-md flex items-center justify-between">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Next Routine Check</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">Feb 08, 2027</span>
+        </li>
+        <li class="px-lg py-md flex items-center justify-between">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Household Profile</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Renter 2BHK</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 8px Divider Band -->
+    <div class="h-band bg-surface-band w-full" aria-hidden="true"></div>
+
+    <!-- Your Visit Notes -->
+    <section class="p-lg bg-surface flex flex-col gap-sm">
+      <h2 data-design-text-token="title-sm" class="font-headline text-title-sm text-on-surface">Your Visit Notes</h2>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+        Foam-jet indoor coil wash completed. Drain pipe cleared and outdoor condenser fins rinsed.
+      </p>
+    </section>
+
+    <!-- 8px Divider Band -->
+    <div class="h-band bg-surface-band w-full" aria-hidden="true"></div>
+
+    <!-- Opt-in Reminder & Calendar Check -->
+    <section class="bg-surface divide-y divide-hairline">
+      <div class="px-lg py-md min-h-[56px] flex items-center">
+        <label data-component-id="toggle-description" data-component-type="toggle" data-component-variant="with-description" class="w-full flex items-center justify-between gap-md cursor-pointer">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Remind me 1 week before due (no promos)</span>
+            <span data-design-text-token="body-sm" id="toggle-desc-ac" class="font-body text-body-sm text-on-surface-muted">One quiet check-in notice. Zero marketing.</span>
+          </div>
+          <button id="ac-reminder-toggle" type="button" role="switch" aria-checked="true" aria-describedby="toggle-desc-ac" onclick="toggleSwitch(this)" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-accent transition-colors duration-state-change ease-state-change">
+            <span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-surface transition-transform duration-state-change ease-state-change translate-x-5"></span>
+          </button>
+        </label>
+      </div>
+
+      <button type="button" class="w-full min-h-[56px] px-lg py-md flex items-center justify-between text-left hover:bg-surface-band transition-colors duration-state-change">
+        <div class="flex items-center gap-md">
+          <span class="material-symbols-outlined text-[20px] text-accent" aria-hidden="true">calendar_add_on</span>
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Add Calendar Check (.ics)</span>
+        </div>
+        <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">chevron_right</span>
+      </button>
+    </section>
+  </div>
+
+  <script>
+    function toggleSwitch(btn) {
+      var checked = btn.getAttribute('aria-checked') === 'true';
+      var next = !checked;
+      btn.setAttribute('aria-checked', String(next));
+      var thumb = btn.querySelector('span');
+      if (next) {
+        btn.classList.remove('bg-hairline');
+        btn.classList.add('bg-accent');
+        thumb.classList.remove('translate-x-0');
+        thumb.classList.add('translate-x-5');
+      } else {
+        btn.classList.remove('bg-accent');
+        btn.classList.add('bg-hairline');
+        thumb.classList.remove('translate-x-5');
+        thumb.classList.add('translate-x-0');
+      }
+    }
+  </script>
+
+
+</body></html>

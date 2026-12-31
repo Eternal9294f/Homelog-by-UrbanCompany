@@ -1,0 +1,178 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post-Booking Save</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F0F0F',
+        'on-primary': '#FFFFFF',
+        'accent': '#6E42E5',
+        'on-accent': '#FFFFFF',
+        'accent-soft': '#F5EEFF',
+        'on-accent-soft': '#370095',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F0F0F',
+        'on-surface-muted': '#5F5E5E',
+        'surface-band': '#F5F5F7',
+        'hairline': '#EBEBED',
+        'healthy': '#16A34A',
+        'on-healthy': '#272727',
+        'healthy-surface': '#ECFDF5',
+        'on-healthy-surface': '#166534',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'sheet': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'band': '8px',
+      },
+      fontFamily: {
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'sheet-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'sheet-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[412px] mx-auto bg-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Bar (Matches UC Booking Detail) -->
+    <header class="px-lg py-sm bg-surface flex items-center justify-between border-b border-hairline">
+      <div class="flex items-center gap-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Go back" class="inline-flex items-center justify-center w-12 h-12 rounded bg-surface text-on-surface hover:bg-surface-band">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </button>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Split AC Foam-Jet Service</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Dec 30, 4:00PM</span>
+        </div>
+      </div>
+      <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center min-h-[40px] bg-surface text-accent border border-hairline rounded px-md py-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Help</span>
+      </button>
+    </header>
+
+    <!-- Job Complete Header -->
+    <section class="px-lg pt-lg pb-md bg-surface flex flex-col gap-sm">
+      <div class="w-10 h-10 rounded bg-healthy-surface flex items-center justify-center text-healthy">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">event_available</span>
+      </div>
+      <div class="flex flex-col gap-xs">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Job complete</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Thanks for choosing Urban Company</p>
+      </div>
+    </section>
+
+    <!-- Book Again Row -->
+    <div class="border-t border-hairline bg-surface">
+      <button type="button" class="w-full min-h-[52px] px-lg py-md flex items-center justify-between text-left hover:bg-surface-band transition-colors duration-state-change">
+        <div class="flex items-center gap-md">
+          <span class="material-symbols-outlined text-[18px] text-on-surface" aria-hidden="true">receipt_long</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Book again</span>
+        </div>
+        <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">chevron_right</span>
+      </button>
+    </div>
+
+    <!-- 8px Divider Band -->
+    <div class="h-band bg-surface-band w-full" aria-hidden="true"></div>
+
+    <!-- Save Visit to HomeLog Section -->
+    <section class="p-lg bg-surface flex flex-col gap-md" aria-label="Save Visit to HomeLog">
+      <div class="flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <span class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center font-headline text-label-sm">HL</span>
+          <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Save Visit to HomeLog</h2>
+        </div>
+        <span class="px-sm py-xs rounded-full bg-surface-band text-on-surface-muted font-label text-label-sm">Private diary</span>
+      </div>
+
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">
+        Record this completed visit to track your next routine upkeep window. Zero auto-booking.
+      </p>
+
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Visit Notes (Optional)</span>
+        <input type="text" placeholder="e.g., Bedroom split AC, drain pipe cleared" class="w-full min-h-[48px] rounded border border-hairline bg-surface px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-0">
+      </label>
+
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[48px] inline-flex items-center justify-center bg-primary text-on-primary rounded-md px-lg py-md transition-colors duration-state-change ease-state-change hover:opacity-90">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Save Visit to HomeLog</span>
+      </button>
+    </section>
+
+    <!-- 8px Divider Band -->
+    <div class="h-band bg-surface-band w-full" aria-hidden="true"></div>
+
+    <!-- Booking Details -->
+    <section class="bg-surface" aria-label="Booking details">
+      <div class="px-lg pt-lg pb-sm">
+        <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Booking details</h3>
+      </div>
+      <ul data-component-id="list-single" data-component-type="list" data-component-variant="single-line" class="divide-y divide-hairline bg-surface">
+        <li class="px-lg py-md flex items-center gap-md">
+          <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">schedule</span>
+          <div class="flex flex-col">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Wed, Dec 30 at 4:00PM</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Started at 3:55PM · Ended at 4:48PM</span>
+          </div>
+        </li>
+        <li class="px-lg py-md flex items-center gap-md">
+          <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">location_on</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">100 Feet Road, Indiranagar, Bengaluru</span>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log a Service Bottom Sheet</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F0F0F',
+        'on-primary': '#FFFFFF',
+        'accent': '#6E42E5',
+        'on-accent': '#FFFFFF',
+        'accent-soft': '#F5EEFF',
+        'on-accent-soft': '#370095',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F0F0F',
+        'on-surface-muted': '#5F5E5E',
+        'surface-band': '#F5F5F7',
+        'hairline': '#EBEBED',
+        'healthy': '#16A34A',
+        'on-healthy': '#272727',
+        'healthy-surface': '#ECFDF5',
+        'on-healthy-surface': '#166534',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'sheet': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'band': '8px',
+      },
+      fontFamily: {
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'sheet-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'sheet-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[412px] mx-auto bg-surface relative flex flex-col justify-end" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Dimmed Master Home Diary Behind Sheet -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none select-none" aria-hidden="true">
+      <div class="px-lg py-md bg-surface flex items-center justify-between border-b border-hairline">
+        <div class="flex items-center gap-md">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+          <span class="font-headline text-title-md">HomeLog</span>
+        </div>
+        <span class="px-md py-xs border border-hairline rounded text-accent text-label-sm">Help</span>
+      </div>
+      <div class="px-lg py-xl flex flex-col items-center gap-md">
+        <div class="w-11 h-11 rounded bg-primary text-on-primary flex items-center justify-center">
+          <span class="font-headline text-title-md">HL</span>
+        </div>
+        <span class="font-headline text-headline-lg">HomeLog</span>
+        <button type="button" tabindex="-1" class="px-xl py-sm rounded-full bg-primary text-on-primary text-label-lg">+ Log a Service</button>
+      </div>
+      <div class="h-band bg-surface-band w-full"></div>
+      <div class="divide-y divide-hairline">
+        <div class="px-lg py-md flex items-center justify-between">
+          <span class="font-title text-title-sm">Split AC Service</span>
+          <span class="px-sm py-xs rounded-full bg-healthy-surface text-on-healthy-surface text-label-sm">Healthy</span>
+        </div>
+        <div class="px-lg py-md flex items-center justify-between">
+          <span class="font-title text-title-sm">RO Water Purifier</span>
+          <span class="px-sm py-xs rounded-full bg-accent-soft text-on-accent-soft text-label-sm">Follow-Up Open</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scrim -->
+    <div class="absolute inset-0 bg-primary/55 z-10" aria-hidden="true"></div>
+
+    <!-- Bottom Sheet -->
+    <section role="dialog" aria-modal="true" aria-labelledby="sheet-title" class="relative z-20 bg-surface rounded-t-sheet pt-sm pb-xl px-lg flex flex-col gap-md">
+      <div class="flex justify-center">
+        <div class="w-10 h-1 rounded-full bg-hairline" aria-hidden="true"></div>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <h1 id="sheet-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Log a Service</h1>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close sheet" class="inline-flex items-center justify-center w-12 h-12 rounded bg-surface text-on-surface hover:bg-surface-band">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <!-- Privacy Note -->
+      <div class="bg-surface-band rounded px-md py-sm flex items-center gap-sm">
+        <span class="material-symbols-outlined text-[16px] text-on-surface-muted shrink-0" aria-hidden="true">lock</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+          Private to your home diary. Zero auto-booking, zero promo spam.
+        </span>
+      </div>
+
+      <form class="flex flex-col gap-md">
+        <!-- 3-Column Equal-Width Household Type Pills -->
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Household Type</span>
+          <div class="grid grid-cols-3 gap-sm" role="radiogroup" aria-label="Household Type">
+            <button type="button" onclick="pickHousehold(this)" class="min-h-[48px] py-sm px-xs rounded border border-hairline bg-surface text-on-surface font-label text-label-sm text-center">
+              <span data-design-text-token="label-sm">Solo</span>
+            </button>
+            <button type="button" onclick="pickHousehold(this)" class="min-h-[48px] py-sm px-xs rounded border border-primary bg-primary text-on-primary font-label text-label-sm text-center">
+              <span data-design-text-token="label-sm">Small Family</span>
+            </button>
+            <button type="button" onclick="pickHousehold(this)" class="min-h-[48px] py-sm px-xs rounded border border-hairline bg-surface text-on-surface font-label text-label-sm text-center">
+              <span data-design-text-token="label-sm">Joint Family</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- City -->
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">City</span>
+          <select class="w-full min-h-[48px] rounded border border-hairline bg-surface px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+            <option selected>Bengaluru</option>
+            <option>Mumbai</option>
+            <option>Delhi NCR</option>
+            <option>Hyderabad</option>
+            <option>Chennai</option>
+            <option>Pune</option>
+          </select>
+        </label>
+
+        <!-- 12 Core UC Services Dropdown -->
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Core UC Service</span>
+          <select class="w-full min-h-[48px] rounded border border-hairline bg-surface px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+            <option selected>Split AC Service</option>
+            <option>RO Water Purifier</option>
+            <option>Deep Home Cleaning</option>
+            <option>Electrician &amp; Plumber</option>
+            <option>Pest Control</option>
+            <option>Chimney &amp; Hob Cleaning</option>
+            <option>Washing Machine Service</option>
+            <option>Bathroom Cleaning</option>
+            <option>Refrigerator Repair</option>
+            <option>Geyser Service</option>
+            <option>Sofa &amp; Carpet Cleaning</option>
+            <option>Painting &amp; Waterproofing</option>
+          </select>
+        </label>
+
+        <!-- Completed Timeframe -->
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Completed Timeframe</span>
+          <select class="w-full min-h-[48px] rounded border border-hairline bg-surface px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+            <option>This week</option>
+            <option selected>About 1 month ago</option>
+            <option>About 3 months ago</option>
+            <option>About 6 months ago</option>
+          </select>
+        </label>
+
+        <!-- Visit Notes (Optional) -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Visit Notes (Optional)</span>
+          <input type="text" placeholder="e.g., Filter washed, drain pipe cleared" class="w-full min-h-[48px] rounded border border-hairline bg-surface px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-0">
+        </label>
+
+        <!-- Full-width Save & Check Home button -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[48px] mt-xs inline-flex items-center justify-center bg-primary text-on-primary rounded-md px-lg py-md transition-colors duration-state-change ease-state-change hover:opacity-90">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Save &amp; Check Home</span>
+        </button>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    function pickHousehold(btn) {
+      var buttons = btn.parentElement.querySelectorAll('button');
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].className = 'py-sm px-xs rounded border border-hairline bg-surface text-on-surface font-label text-label-sm text-center';
+      }
+      btn.className = 'py-sm px-xs rounded border border-primary bg-primary text-on-primary font-label text-label-sm text-center';
+    }
+  </script>
+
+
+</body></html>

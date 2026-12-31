@@ -1,0 +1,332 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HomeLog Master Home Diary</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F0F0F',
+        'on-primary': '#FFFFFF',
+        'accent': '#6E42E5',
+        'on-accent': '#FFFFFF',
+        'accent-soft': '#F5EEFF',
+        'on-accent-soft': '#370095',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F0F0F',
+        'on-surface-muted': '#5F5E5E',
+        'surface-band': '#F5F5F7',
+        'hairline': '#EBEBED',
+        'healthy': '#16A34A',
+        'on-healthy': '#272727',
+        'healthy-surface': '#ECFDF5',
+        'on-healthy-surface': '#166534',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'sheet': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'band': '8px',
+      },
+      fontFamily: {
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'sheet-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'sheet-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[412px] mx-auto bg-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Bar -->
+    <header class="px-lg py-sm bg-surface flex items-center justify-between border-b border-hairline">
+      <div class="flex items-center gap-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Go back" class="inline-flex items-center justify-center w-12 h-12 rounded bg-surface text-on-surface hover:bg-surface-band">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </button>
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">HomeLog</span>
+      </div>
+      <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center min-h-[40px] bg-surface text-accent border border-hairline rounded px-md py-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Help</span>
+      </button>
+    </header>
+
+    <!-- Top Brand & Primary Action Section -->
+    <section class="px-lg py-lg bg-surface flex flex-col gap-md">
+      <div class="flex items-center gap-md">
+        <div class="w-11 h-11 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <span data-design-text-token="title-md" class="font-headline text-title-md">HL</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface leading-tight">HomeLog</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tracking-widest uppercase">BY URBAN COMPANY</span>
+        </div>
+      </div>
+
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center min-h-[48px] gap-sm bg-primary text-on-primary rounded px-lg py-md transition-colors duration-state-change ease-state-change hover:opacity-90">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Log a Service</span>
+      </button>
+    </section>
+
+    <!-- 8px Divider Band -->
+    <div class="h-band bg-surface-band w-full" aria-hidden="true"></div>
+
+    <!-- Household Profile Switcher Section -->
+    <section class="px-lg py-md bg-surface flex flex-col gap-sm" aria-label="Household profile selector">
+      <div class="flex items-center justify-between">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Household Diary</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Bengaluru</span>
+      </div>
+      <div class="grid grid-cols-2 gap-xs p-1 rounded bg-surface-band" role="tablist" aria-label="Household profile sample">
+        <button id="tab-renter" type="button" role="tab" aria-selected="true" onclick="switchSample(&#39;renter&#39;)" class="min-h-[44px] px-md py-xs rounded bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Renter 2BHK</span>
+        </button>
+        <button id="tab-family" type="button" role="tab" aria-selected="false" onclick="switchSample(&#39;family&#39;)" class="min-h-[44px] px-md py-xs rounded text-on-surface-muted font-label text-label-sm transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Family Home</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 8px Divider Band -->
+    <div class="h-band bg-surface-band w-full" aria-hidden="true"></div>
+
+    <!-- Logged Services: Renter 2BHK (Divided into Follow-Up Open & Healthy Sections) -->
+    <div id="panel-renter" class="flex-1 flex flex-col bg-surface" aria-label="Renter 2BHK logged services">
+      <!-- Section 1: Follow-Up Window Open -->
+      <section class="bg-surface">
+        <div class="px-lg pt-lg pb-sm flex items-center justify-between border-b border-hairline">
+          <div class="flex items-center gap-sm">
+            <span class="w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>
+            <h2 data-design-text-token="title-sm" class="font-headline text-title-sm text-on-surface">Follow-Up Window Open</h2>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent">1 service</span>
+        </div>
+        <ul data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="divide-y divide-hairline bg-surface">
+          <li class="px-lg py-md min-h-[72px] flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md min-w-0">
+              <span class="w-10 h-10 rounded bg-accent-soft flex items-center justify-center text-accent shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[20px]">water_drop</span>
+              </span>
+              <div class="flex flex-col gap-xs min-w-0">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">RO Water Purifier</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Jun 18 · Filter check window</span>
+                <div>
+                  <span data-component-id="badge-followup" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent-soft text-on-accent-soft">
+                    <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Follow-Up Open</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-on-surface-muted shrink-0" aria-hidden="true">chevron_right</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 8px Divider Band -->
+      <div class="h-band bg-surface-band w-full" aria-hidden="true"></div>
+
+      <!-- Section 2: Healthy & Up to Date -->
+      <section class="bg-surface flex-1">
+        <div class="px-lg pt-lg pb-sm flex items-center justify-between border-b border-hairline">
+          <div class="flex items-center gap-sm">
+            <span class="w-2 h-2 rounded-full bg-healthy" aria-hidden="true"></span>
+            <h2 data-design-text-token="title-sm" class="font-headline text-title-sm text-on-surface">Healthy &amp; Up to Date</h2>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-healthy-surface">2 services</span>
+        </div>
+        <ul data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="divide-y divide-hairline bg-surface">
+          <li class="px-lg py-md min-h-[72px] flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md min-w-0">
+              <span class="w-10 h-10 rounded bg-surface-band flex items-center justify-center text-on-surface shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[20px]">ac_unit</span>
+              </span>
+              <div class="flex flex-col gap-xs min-w-0">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Split AC Service</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Oct 14 · ~14 weeks remaining</span>
+                <div>
+                  <span data-component-id="badge-healthy" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-healthy-surface text-on-healthy-surface">
+                    <span class="w-1.5 h-1.5 rounded-full bg-healthy" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Healthy</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-on-surface-muted shrink-0" aria-hidden="true">chevron_right</span>
+          </li>
+
+          <li class="px-lg py-md min-h-[72px] flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md min-w-0">
+              <span class="w-10 h-10 rounded bg-surface-band flex items-center justify-center text-on-surface shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[20px]">kitchen</span>
+              </span>
+              <div class="flex flex-col gap-xs min-w-0">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Chimney &amp; Hob Cleaning</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Nov 02 · ~8 weeks remaining</span>
+                <div>
+                  <span data-component-id="badge-healthy" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-healthy-surface text-on-healthy-surface">
+                    <span class="w-1.5 h-1.5 rounded-full bg-healthy" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Healthy</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-on-surface-muted shrink-0" aria-hidden="true">chevron_right</span>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- Logged Services: Family Home (Divided into Follow-Up Open & Healthy Sections) -->
+    <div id="panel-family" hidden class="flex-1 flex flex-col bg-surface" aria-label="Family Home logged services">
+      <!-- Section 1: Follow-Up Window Open -->
+      <section class="bg-surface">
+        <div class="px-lg pt-lg pb-sm flex items-center justify-between border-b border-hairline">
+          <div class="flex items-center gap-sm">
+            <span class="w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>
+            <h2 data-design-text-token="title-sm" class="font-headline text-title-sm text-on-surface">Follow-Up Window Open</h2>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent">1 service</span>
+        </div>
+        <ul data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="divide-y divide-hairline bg-surface">
+          <li class="px-lg py-md min-h-[72px] flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md min-w-0">
+              <span class="w-10 h-10 rounded bg-accent-soft flex items-center justify-center text-accent shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[20px]">pest_control</span>
+              </span>
+              <div class="flex flex-col gap-xs min-w-0">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Kitchen Pest Control</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Jul 10 · Routine check window</span>
+                <div>
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent-soft text-on-accent-soft">
+                    <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Follow-Up Open</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-on-surface-muted shrink-0" aria-hidden="true">chevron_right</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 8px Divider Band -->
+      <div class="h-band bg-surface-band w-full" aria-hidden="true"></div>
+
+      <!-- Section 2: Healthy & Up to Date -->
+      <section class="bg-surface flex-1">
+        <div class="px-lg pt-lg pb-sm flex items-center justify-between border-b border-hairline">
+          <div class="flex items-center gap-sm">
+            <span class="w-2 h-2 rounded-full bg-healthy" aria-hidden="true"></span>
+            <h2 data-design-text-token="title-sm" class="font-headline text-title-sm text-on-surface">Healthy &amp; Up to Date</h2>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-healthy-surface">1 service</span>
+        </div>
+        <ul data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="divide-y divide-hairline bg-surface">
+          <li class="px-lg py-md min-h-[72px] flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md min-w-0">
+              <span class="w-10 h-10 rounded bg-surface-band flex items-center justify-center text-on-surface shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[20px]">local_laundry_service</span>
+              </span>
+              <div class="flex flex-col gap-xs min-w-0">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Washing Machine Descale</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Nov 19 · ~16 weeks remaining</span>
+                <div>
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-healthy-surface text-on-healthy-surface">
+                    <span class="w-1.5 h-1.5 rounded-full bg-healthy" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Healthy</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-on-surface-muted shrink-0" aria-hidden="true">chevron_right</span>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- 8px Divider Band -->
+    <div class="h-band bg-surface-band w-full" aria-hidden="true"></div>
+
+    <!-- Calm Privacy Footer -->
+    <footer class="px-lg py-lg bg-surface text-center">
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+        Private to your home diary. Zero auto-booking, zero promos.
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    function switchSample(mode) {
+      var tabRenter = document.getElementById('tab-renter');
+      var tabFamily = document.getElementById('tab-family');
+      var panelRenter = document.getElementById('panel-renter');
+      var panelFamily = document.getElementById('panel-family');
+      if (mode === 'renter') {
+        tabRenter.className = 'min-h-[44px] px-md py-xs rounded bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change';
+        tabFamily.className = 'min-h-[44px] px-md py-xs rounded text-on-surface-muted font-label text-label-sm transition-colors duration-state-change';
+        tabRenter.setAttribute('aria-selected', 'true');
+        tabFamily.setAttribute('aria-selected', 'false');
+        panelRenter.hidden = false;
+        panelFamily.hidden = true;
+      } else {
+        tabFamily.className = 'min-h-[44px] px-md py-xs rounded bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change';
+        tabRenter.className = 'min-h-[44px] px-md py-xs rounded text-on-surface-muted font-label text-label-sm transition-colors duration-state-change';
+        tabFamily.setAttribute('aria-selected', 'true');
+        tabRenter.setAttribute('aria-selected', 'false');
+        panelFamily.hidden = false;
+        panelRenter.hidden = true;
+      }
+    }
+  </script>
+
+
+</body></html>

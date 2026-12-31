@@ -1,0 +1,424 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HomeLog by UC - 16:9 Showcase (1920x1080)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F0F0F',
+        'on-primary': '#FFFFFF',
+        'accent': '#6E42E5',
+        'on-accent': '#FFFFFF',
+        'accent-soft': '#F5EEFF',
+        'on-accent-soft': '#370095',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F0F0F',
+        'on-surface-muted': '#5F5E5E',
+        'surface-band': '#F5F5F7',
+        'hairline': '#EBEBED',
+        'healthy': '#16A34A',
+        'on-healthy': '#272727',
+        'healthy-surface': '#ECFDF5',
+        'on-healthy-surface': '#166534',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'sheet': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'band': '8px',
+      },
+      fontFamily: {
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'sheet-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'sheet-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-band text-on-surface font-body antialiased m-0 p-0">
+  <div class="w-[1920px] h-[1080px] bg-surface-band px-12 py-10 flex flex-col justify-between overflow-hidden">
+    <!-- Presentation Header -->
+    <header class="flex items-center justify-between border-b border-hairline pb-5">
+      <div class="flex items-center gap-4">
+        <div class="w-11 h-11 rounded bg-primary text-on-primary flex items-center justify-center font-headline text-title-md">HL</div>
+        <div class="flex flex-col">
+          <h1 class="font-headline text-headline-lg text-on-surface">HomeLog by Urban Company</h1>
+          <p class="font-body text-body-md text-on-surface-muted">Private post-service home diary &amp; upkeep timing: iOS &amp; Android (Material 3) 6-Screen Flow</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="px-4 py-2 rounded-full bg-surface border border-hairline font-label text-label-sm text-on-surface">48dp Touch Targets</span>
+        <span class="px-4 py-2 rounded-full bg-healthy-surface font-label text-label-sm text-on-healthy-surface">Zero Auto-Booking</span>
+        <span class="px-4 py-2 rounded-full bg-accent-soft font-label text-label-sm text-on-accent-soft">1920 x 1080 Showcase</span>
+      </div>
+    </header>
+
+    <!-- 6-Screen Horizontal Showcase Grid -->
+    <main class="grid grid-cols-6 gap-5 items-start my-auto">
+      <!-- Screen 1 -->
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center justify-between px-1">
+          <span class="font-mono text-mono-sm text-on-surface-muted">01</span>
+          <span class="font-title text-title-sm text-on-surface">UC Home Entry</span>
+        </div>
+        <div class="w-full h-[760px] rounded-[24px] border-[4px] border-primary bg-surface overflow-hidden flex flex-col justify-between">
+          <div class="p-3.5 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-[14px]">location_on</span>
+                <span class="font-title text-label-sm">Indiranagar, BLR</span>
+              </div>
+              <span class="w-7 h-7 rounded border border-hairline flex items-center justify-center">
+                <span class="material-symbols-outlined text-[14px]">shopping_cart</span>
+              </span>
+            </div>
+            <div class="rounded border border-hairline px-2.5 py-2 flex items-center gap-2 text-on-surface-muted">
+              <span class="material-symbols-outlined text-[14px]">search</span>
+              <span class="font-body text-body-sm">Search for &#39;AC service&#39;</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div class="flex flex-col items-center gap-1"><div class="w-full h-11 rounded bg-surface-band flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">ac_unit</span></div><span class="text-[10px] text-center leading-tight">Split AC</span></div>
+              <div class="flex flex-col items-center gap-1"><div class="w-full h-11 rounded bg-surface-band flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">water_drop</span></div><span class="text-[10px] text-center leading-tight">RO Purifier</span></div>
+              <div class="flex flex-col items-center gap-1"><div class="w-full h-11 rounded bg-surface-band flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">cleaning_services</span></div><span class="text-[10px] text-center leading-tight">Cleaning</span></div>
+              <div class="flex flex-col items-center gap-1"><div class="w-full h-11 rounded bg-surface-band flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">plumbing</span></div><span class="text-[10px] text-center leading-tight">Electrician</span></div>
+              <div class="flex flex-col items-center gap-1"><div class="w-full h-11 rounded bg-surface-band flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">pest_control</span></div><span class="text-[10px] text-center leading-tight">Pest Control</span></div>
+              <div class="flex flex-col items-center gap-1"><div class="w-full h-11 rounded bg-surface-band flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">kitchen</span></div><span class="text-[10px] text-center leading-tight">Chimney</span></div>
+              <div class="flex flex-col items-center gap-1"><div class="w-full h-11 rounded bg-surface-band flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">local_laundry_service</span></div><span class="text-[10px] text-center leading-tight">Washer</span></div>
+              <div class="flex flex-col items-center gap-1"><div class="w-full h-11 rounded bg-surface-band flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">bathtub</span></div><span class="text-[10px] text-center leading-tight">Bathroom</span></div>
+              <div class="flex flex-col items-center gap-1"><div class="w-full h-11 rounded bg-surface-band flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">format_paint</span></div><span class="text-[10px] text-center leading-tight">Painting</span></div>
+            </div>
+          </div>
+          <div class="h-band bg-surface-band w-full"></div>
+          <div class="p-3.5">
+            <div class="border border-hairline rounded-md p-3 flex flex-col gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center font-headline text-label-sm">HL</span>
+                <span class="font-headline text-title-sm">HomeLog by UC</span>
+              </div>
+              <span class="font-body text-body-sm text-on-surface-muted">Your private post-service home diary &amp; upkeep timing</span>
+              <div class="flex items-center justify-between pt-1">
+                <span class="px-2 py-0.5 rounded-full bg-healthy-surface text-on-healthy-surface text-[10px] font-semibold">2 tracked</span>
+                <span class="px-3 py-1.5 rounded bg-primary text-on-primary text-[11px] font-semibold">Open HomeLog</span>
+              </div>
+            </div>
+          </div>
+          <div class="h-band bg-surface-band w-full"></div>
+          <div class="px-3.5 py-2.5 flex items-center justify-between">
+            <span class="font-title text-body-sm">Split AC Foam-Jet</span>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-muted">chevron_right</span>
+          </div>
+          <div class="border-t border-hairline px-4 py-2 grid grid-cols-3 text-center">
+            <span class="text-[10px] font-semibold">UC</span>
+            <span class="text-[10px] text-on-surface-muted">Rewards</span>
+            <span class="text-[10px] text-on-surface-muted">Account</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Screen 2 -->
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center justify-between px-1">
+          <span class="font-mono text-mono-sm text-on-surface-muted">02</span>
+          <span class="font-title text-title-sm text-on-surface">Master Home Diary</span>
+        </div>
+        <div class="w-full h-[760px] rounded-[24px] border-[4px] border-primary bg-surface overflow-hidden flex flex-col">
+          <div class="px-3.5 py-2.5 border-b border-hairline flex items-center justify-between">
+            <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px]">arrow_back</span><span class="font-headline text-title-sm">HomeLog</span></div>
+            <span class="px-2 py-0.5 border border-hairline rounded text-accent text-[11px] font-semibold">Help</span>
+          </div>
+          <div class="p-3.5 flex flex-col gap-2.5">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center font-headline text-label-sm shrink-0">HL</div>
+              <div class="flex flex-col leading-tight">
+                <span class="font-headline text-title-md">HomeLog</span>
+                <span class="text-[9px] tracking-widest text-on-surface-muted uppercase">BY URBAN COMPANY</span>
+              </div>
+            </div>
+            <div class="w-full py-2.5 rounded bg-primary text-on-primary text-center text-[12px] font-semibold flex items-center justify-center gap-1">
+              <span class="material-symbols-outlined text-[15px]">add</span>
+              <span>Log a Service</span>
+            </div>
+          </div>
+          <div class="h-band bg-surface-band w-full"></div>
+          <div class="px-3.5 py-2.5 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between text-[10px] text-on-surface-muted">
+              <span class="uppercase tracking-wider font-semibold">Household Diary</span>
+              <span>Bengaluru</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1 p-0.5 rounded bg-surface-band text-center text-[11px] font-semibold">
+              <span class="py-1.5 rounded bg-primary text-on-primary">Renter 2BHK</span>
+              <span class="py-1.5 rounded text-on-surface-muted">Family Home</span>
+            </div>
+          </div>
+          <div class="h-band bg-surface-band w-full"></div>
+          <div class="flex flex-col">
+            <div class="px-3.5 py-2 border-b border-hairline flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+                <span class="font-headline text-[12px]">Follow-Up Window Open</span>
+              </div>
+              <span class="text-[10px] font-semibold text-accent">1 service</span>
+            </div>
+            <div class="px-3.5 py-2.5 flex items-center justify-between">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-title text-title-sm">RO Water Purifier</span>
+                <span class="text-[11px] text-on-surface-muted">Jun 18 · Filter check</span>
+                <span class="self-start px-2 py-0.5 rounded-full bg-accent-soft text-on-accent-soft text-[10px] font-semibold">Follow-Up Open</span>
+              </div>
+              <span class="material-symbols-outlined text-[16px] text-on-surface-muted">chevron_right</span>
+            </div>
+          </div>
+          <div class="h-band bg-surface-band w-full"></div>
+          <div class="flex-1 flex flex-col">
+            <div class="px-3.5 py-2 border-b border-hairline flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-healthy"></span>
+                <span class="font-headline text-[12px]">Healthy &amp; Up to Date</span>
+              </div>
+              <span class="text-[10px] font-semibold text-on-healthy-surface">2 services</span>
+            </div>
+            <div class="divide-y divide-hairline">
+              <div class="px-3.5 py-2.5 flex items-center justify-between">
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-title text-title-sm">Split AC Service</span>
+                  <span class="text-[11px] text-on-surface-muted">Oct 14 · ~14 wks left</span>
+                  <span class="self-start px-2 py-0.5 rounded-full bg-healthy-surface text-on-healthy-surface text-[10px] font-semibold">Healthy</span>
+                </div>
+                <span class="material-symbols-outlined text-[16px] text-on-surface-muted">chevron_right</span>
+              </div>
+              <div class="px-3.5 py-2.5 flex items-center justify-between">
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-title text-title-sm">Chimney &amp; Hob</span>
+                  <span class="text-[11px] text-on-surface-muted">Nov 02 · ~8 wks left</span>
+                  <span class="self-start px-2 py-0.5 rounded-full bg-healthy-surface text-on-healthy-surface text-[10px] font-semibold">Healthy</span>
+                </div>
+                <span class="material-symbols-outlined text-[16px] text-on-surface-muted">chevron_right</span>
+              </div>
+            </div>
+          </div>
+          <div class="p-2.5 border-t border-hairline text-center text-[11px] text-on-surface-muted">Private diary. Zero auto-booking.</div>
+        </div>
+      </div>
+
+      <!-- Screen 3 -->
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center justify-between px-1">
+          <span class="font-mono text-mono-sm text-on-surface-muted">03</span>
+          <span class="font-title text-title-sm text-on-surface">Log a Service Sheet</span>
+        </div>
+        <div class="w-full h-[760px] rounded-[24px] border-[4px] border-primary bg-primary/55 overflow-hidden flex flex-col justify-end">
+          <div class="bg-surface rounded-t-sheet p-4 flex flex-col gap-3">
+            <div class="w-8 h-1 rounded-full bg-hairline mx-auto"></div>
+            <div class="flex items-center justify-between">
+              <span class="font-headline text-title-md">Log a Service</span>
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </div>
+            <div class="bg-surface-band rounded px-2.5 py-2 text-[11px] text-on-surface-muted">
+              Private to your home diary. Zero auto-booking, zero promo spam.
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="text-[11px] font-semibold">Household Type</span>
+              <div class="grid grid-cols-3 gap-1.5 text-center text-[10px] font-semibold">
+                <span class="py-2 rounded border border-hairline">Solo</span>
+                <span class="py-2 rounded bg-primary text-on-primary">Small Family</span>
+                <span class="py-2 rounded border border-hairline">Joint Family</span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-1"><span class="text-[11px] font-semibold">City</span><div class="rounded border border-hairline px-2.5 py-2 text-[12px]">Bengaluru</div></div>
+            <div class="flex flex-col gap-1"><span class="text-[11px] font-semibold">12 Core UC Services</span><div class="rounded border border-hairline px-2.5 py-2 text-[12px]">Split AC Service</div></div>
+            <div class="flex flex-col gap-1"><span class="text-[11px] font-semibold">Completed Timeframe</span><div class="rounded border border-hairline px-2.5 py-2 text-[12px]">About 1 month ago</div></div>
+            <div class="flex flex-col gap-1"><span class="text-[11px] font-semibold">Visit Notes (Optional)</span><div class="rounded border border-hairline px-2.5 py-2 text-[12px] text-on-surface-muted">Filter washed, drain cleared</div></div>
+            <div class="w-full py-2.5 rounded-md bg-primary text-on-primary text-center text-[12px] font-semibold">Save &amp; Check Home</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Screen 4 -->
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center justify-between px-1">
+          <span class="font-mono text-mono-sm text-on-surface-muted">04</span>
+          <span class="font-title text-title-sm text-on-surface">Healthy Anti-Nudge</span>
+        </div>
+        <div class="w-full h-[760px] rounded-[24px] border-[4px] border-primary bg-surface overflow-hidden flex flex-col">
+          <div class="px-3.5 py-2.5 border-b border-hairline flex items-center justify-between">
+            <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px]">arrow_back</span><span class="font-headline text-title-sm">Split AC Service</span></div>
+            <span class="px-2 py-0.5 border border-hairline rounded text-accent text-[11px] font-semibold">Help</span>
+          </div>
+          <div class="p-3.5">
+            <div class="rounded-md bg-healthy-surface p-3 flex items-start gap-2">
+              <span class="material-symbols-outlined text-[18px] text-healthy">check_circle</span>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-headline text-title-sm text-on-healthy-surface">Healthy: No Service Needed Yet</span>
+                <span class="text-[11px] text-on-healthy-surface">~14 weeks remaining</span>
+              </div>
+            </div>
+          </div>
+          <div class="h-band bg-surface-band w-full"></div>
+          <div class="divide-y divide-hairline">
+            <div class="px-3.5 py-3 flex justify-between text-[12px]"><span class="text-on-surface-muted">Last Serviced</span><span class="font-mono">Oct 14, 2026</span></div>
+            <div class="px-3.5 py-3 flex justify-between text-[12px]"><span class="text-on-surface-muted">Next Routine Check</span><span class="font-mono">Feb 08, 2027</span></div>
+            <div class="px-3.5 py-3 flex justify-between text-[12px]"><span class="text-on-surface-muted">Household</span><span>Renter 2BHK</span></div>
+          </div>
+          <div class="h-band bg-surface-band w-full"></div>
+          <div class="p-3.5 flex flex-col gap-1">
+            <span class="font-headline text-title-sm">Your Visit Notes</span>
+            <span class="text-[12px] text-on-surface-muted">Foam-jet indoor coil wash completed. Drain pipe cleared and outdoor fins rinsed.</span>
+          </div>
+          <div class="h-band bg-surface-band w-full"></div>
+          <div class="divide-y divide-hairline">
+            <div class="px-3.5 py-3 flex items-center justify-between gap-2">
+              <span class="text-[12px] font-semibold">Remind me 1 week before due (no promos)</span>
+              <span class="w-9 h-5 rounded-full bg-accent inline-flex items-center justify-end p-0.5"><span class="w-4 h-4 rounded-full bg-surface"></span></span>
+            </div>
+            <div class="px-3.5 py-3 flex items-center justify-between text-[12px] font-semibold">
+              <span>Add Calendar Check (.ics)</span>
+              <span class="material-symbols-outlined text-[16px] text-on-surface-muted">chevron_right</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Screen 5 -->
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center justify-between px-1">
+          <span class="font-mono text-mono-sm text-on-surface-muted">05</span>
+          <span class="font-title text-title-sm text-on-surface">Upcoming Care &amp; Prep</span>
+        </div>
+        <div class="w-full h-[760px] rounded-[24px] border-[4px] border-primary bg-surface overflow-hidden flex flex-col">
+          <div class="px-3.5 py-2.5 border-b border-hairline flex items-center justify-between">
+            <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px]">arrow_back</span><span class="font-headline text-title-sm">RO Water Purifier</span></div>
+            <span class="px-2 py-0.5 border border-hairline rounded text-accent text-[11px] font-semibold">Help</span>
+          </div>
+          <div class="p-3.5 flex flex-col gap-3">
+            <div class="rounded-md bg-accent-soft p-3 flex items-start gap-2">
+              <span class="material-symbols-outlined text-[18px] text-accent">event_available</span>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-headline text-title-sm text-on-accent-soft">Follow-Up Window Open</span>
+                <span class="text-[11px] text-on-accent-soft">Logged Jun 18 · 6-mo filter check</span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-headline text-title-sm">Why It Matters</span>
+              <span class="text-[11px] text-on-surface-muted">Sediment pre-filters saturate around 6 months in hard water, slowing tank refill.</span>
+            </div>
+          </div>
+          <div class="border-t border-hairline divide-y divide-hairline">
+            <div class="px-3.5 py-2.5 flex items-center justify-between text-[11px] font-semibold">
+              <span>Remind me 1 wk before (no promos)</span>
+              <span class="w-8 h-4 rounded-full bg-hairline inline-flex items-center p-0.5"><span class="w-3 h-3 rounded-full bg-surface"></span></span>
+            </div>
+            <div class="px-3.5 py-2.5 flex items-center justify-between text-[11px] font-semibold">
+              <span>Add Calendar Check (.ics)</span>
+              <span class="material-symbols-outlined text-[15px] text-on-surface-muted">chevron_right</span>
+            </div>
+          </div>
+          <div class="h-band bg-surface-band w-full"></div>
+          <div class="p-3.5 flex flex-col gap-2">
+            <span class="font-headline text-title-sm">Before You Schedule</span>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="border border-hairline rounded p-2 flex flex-col gap-1"><span class="text-[11px] font-semibold">1. Quick DIY Check</span><span class="text-[10px] text-on-surface-muted">Check TDS &amp; tank fill speed.</span></div>
+              <div class="border border-hairline rounded p-2 flex flex-col gap-1"><span class="text-[11px] font-semibold">2. Realistic Duration</span><span class="text-[10px] text-on-surface-muted">45 to 60 mins for filter check.</span></div>
+              <div class="border border-hairline rounded p-2 flex flex-col gap-1"><span class="text-[11px] font-semibold">3. Parts to Verify</span><span class="text-[10px] text-on-surface-muted">Sediment + carbon cartridges.</span></div>
+              <div class="border border-hairline rounded p-2 flex flex-col gap-1"><span class="text-[11px] font-semibold">4. Planning Only: No Auto-Booking</span><span class="text-[10px] text-on-surface-muted">You decide when to book.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Screen 6 -->
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center justify-between px-1">
+          <span class="font-mono text-mono-sm text-on-surface-muted">06</span>
+          <span class="font-title text-title-sm text-on-surface">Post-Booking Save</span>
+        </div>
+        <div class="w-full h-[760px] rounded-[24px] border-[4px] border-primary bg-surface overflow-hidden flex flex-col">
+          <div class="px-3.5 py-2.5 border-b border-hairline flex items-center justify-between">
+            <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px]">arrow_back</span><span class="font-headline text-title-sm">Split AC Foam-Jet</span></div>
+            <span class="px-2 py-0.5 border border-hairline rounded text-accent text-[11px] font-semibold">Help</span>
+          </div>
+          <div class="p-3.5 flex flex-col gap-2">
+            <div class="w-8 h-8 rounded bg-healthy-surface text-healthy flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">event_available</span></div>
+            <span class="font-headline text-title-md">Job complete</span>
+            <span class="text-[11px] text-on-surface-muted">Thanks for choosing Urban Company</span>
+          </div>
+          <div class="border-t border-hairline px-3.5 py-2.5 flex items-center justify-between text-[12px]">
+            <span>Book again</span>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-muted">chevron_right</span>
+          </div>
+          <div class="h-band bg-surface-band w-full"></div>
+          <div class="p-3.5 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-headline text-title-sm">Save Visit to HomeLog</span>
+              <span class="px-2 py-0.5 rounded-full bg-surface-band text-[10px] text-on-surface-muted">Private</span>
+            </div>
+            <span class="text-[11px] text-on-surface-muted">Record this completed visit to track upkeep timing. Zero auto-booking.</span>
+            <div class="rounded border border-hairline px-2.5 py-2 text-[11px] text-on-surface-muted">Bedroom split AC, drain cleared</div>
+            <div class="w-full py-2.5 rounded-md bg-primary text-on-primary text-center text-[12px] font-semibold">Save Visit to HomeLog</div>
+          </div>
+          <div class="h-band bg-surface-band w-full"></div>
+          <div class="p-3.5 flex flex-col gap-2 text-[11px]">
+            <span class="font-headline text-title-sm">Booking details</span>
+            <span class="text-on-surface-muted">Wed, Dec 30 at 4:00PM</span>
+            <span class="text-on-surface-muted">100 Feet Road, Indiranagar</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Presentation Footer -->
+    <footer class="flex items-center justify-between border-t border-hairline pt-4 text-body-sm text-on-surface-muted">
+      <span>Urban Company Design Language · Pure #FFFFFF Surfaces · 8px #F5F5F7 Bands · 1px #EBEBED Hairlines</span>
+      <span>iOS (375-412px) &amp; Android Material 3 (48dp+ Touch Targets)</span>
+    </footer>
+  </div>
+
+
+</body></html>
