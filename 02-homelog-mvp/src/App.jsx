@@ -125,6 +125,7 @@ export default function App() {
   const [services, setServices] = useState(savedInitial.services);
 
   const [selectedItemId, setSelectedItemId] = useState(null);
+  const [activeTab, setActiveTab] = useState('home');
   const [showLogSheet, setShowLogSheet] = useState(false);
   const [showReceiptModal, setShowReceiptModal] = useState(false);
   const [receiptNotes, setReceiptNotes] = useState('Indoor coil cleaned, cooling verified at 24C');
@@ -281,6 +282,111 @@ export default function App() {
 
         <div className="flex-1 px-4 py-4 space-y-4">
 
+        {activeTab === 'home' && (
+          <div className="space-y-4">
+            <button
+              type="button"
+              onClick={() => setActiveTab('homelog')}
+              className={`w-full text-center rounded-2xl border p-6 transition-colors ${
+                isDark
+                  ? 'bg-[#17171A] border-[#6E42E5] hover:bg-[#1F1F24]'
+                  : 'bg-white border-[#6E42E5] hover:bg-[#F3EFFE]/40'
+              }`}
+            >
+              <div className="mx-auto mb-3 w-10 h-10 rounded-xl bg-[#0F0F0F] text-white flex items-center justify-center text-sm font-extrabold">
+                HL
+              </div>
+              <div className="text-base font-extrabold">HomeLog by Urban Company</div>
+              <p className={`text-xs mt-1 ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
+                Your private post-service home diary, upkeep timing &amp; prep checklists.
+              </p>
+              <span className="inline-block mt-3 px-4 py-1.5 rounded-full text-xs font-bold bg-[#6E42E5] text-white">
+                Open HomeLog
+              </span>
+            </button>
+
+            <div
+              className={`rounded-2xl border p-4 ${
+                isDark ? 'bg-[#17171A] border-[#27272A]' : 'bg-white border-[#E4E4E7]'
+              }`}
+            >
+              <div className="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-3">
+                Popular Services in {city}
+              </div>
+              <div className="grid grid-cols-2 gap-2.5 text-xs font-semibold">
+                {['Split AC Service', 'RO Water Purifier', 'Bathroom Deep Clean', 'Salon at Home'].map((svc) => (
+                  <button
+                    key={svc}
+                    type="button"
+                    onClick={() => setActiveTab('homelog')}
+                    className={`p-3 rounded-xl border text-left ${
+                      isDark ? 'bg-[#0F0F0F] border-[#27272A]' : 'bg-[#F4F4F6] border-[#E4E4E7]'
+                    }`}
+                  >
+                    {svc}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'bookings' && (
+          <div className="space-y-3">
+            <div
+              className={`rounded-2xl border p-5 ${
+                isDark ? 'bg-[#17171A] border-[#27272A]' : 'bg-white border-[#E4E4E7]'
+              }`}
+            >
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-sm font-extrabold">Split AC Foam-Jet Service</span>
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#ECFDF5] text-[#15803D]">
+                  Completed
+                </span>
+              </div>
+              <p className={`text-xs mb-4 ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
+                UC Booking #UC-84920 • {city}
+              </p>
+              <button
+                type="button"
+                onClick={() => setShowReceiptModal(true)}
+                className={`w-full py-2.5 rounded-full text-xs font-bold ${
+                  isDark ? 'bg-white text-[#0F0F0F]' : 'bg-[#0F0F0F] text-white'
+                }`}
+              >
+                Save Visit to HomeLog
+              </button>
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'profile' && (
+          <div
+            className={`rounded-2xl border p-5 space-y-3 ${
+              isDark ? 'bg-[#17171A] border-[#27272A]' : 'bg-white border-[#E4E4E7]'
+            }`}
+          >
+            <div className="text-base font-extrabold">Household Profile</div>
+            <div className="text-xs">
+              <span className="font-semibold">City:</span> {city}
+            </div>
+            <div className="text-xs">
+              <span className="font-semibold">Household Setup:</span> {householdSetup}
+            </div>
+            <div className="text-xs text-zinc-500">
+              Private to your home diary. Zero auto-booking, zero promo spam.
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'homelog' && (
+        <>
+        <div className="text-center pb-1">
+          <div className="text-base font-extrabold tracking-tight">HomeLog</div>
+          <div className="text-[10px] font-bold tracking-[0.16em] text-[#6E42E5] uppercase">
+            BY URBAN COMPANY
+          </div>
+        </div>
         {/* MASTER (Asset Selector Pills) -> DETAIL (Selected Asset State) */}
         <div className="space-y-4">
           <div
@@ -543,19 +649,34 @@ export default function App() {
             onExportCsv={handleExportCsv}
           />
         </div>
+        </>
+        )}
         </div>
 
-        {/* Native UC Bottom Navigation */}
+        {/* Interactive Native UC Bottom Navigation */}
         <nav
           aria-label="Urban Company navigation"
           className={`grid grid-cols-4 border-t py-2 text-center text-[10px] font-semibold ${
             isDark ? 'bg-[#17171A] border-[#27272A] text-zinc-400' : 'bg-white border-[#E4E4E7] text-zinc-500'
           }`}
         >
-          <span className="py-1">Home</span>
-          <span className="py-1">Bookings</span>
-          <span className="py-1 font-bold text-[#6E42E5]">HomeLog</span>
-          <span className="py-1">Profile</span>
+          {[
+            { id: 'home', label: 'Home' },
+            { id: 'bookings', label: 'Bookings' },
+            { id: 'homelog', label: 'HomeLog' },
+            { id: 'profile', label: 'Profile' },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              className={`py-1 transition-colors ${
+                activeTab === tab.id ? 'font-bold text-[#6E42E5]' : ''
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
         </nav>
       </div>
 
