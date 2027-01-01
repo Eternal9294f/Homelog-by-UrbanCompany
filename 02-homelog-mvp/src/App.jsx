@@ -244,36 +244,18 @@ export default function App() {
           isDark ? 'bg-[#17171A] sm:border-[#27272A]' : 'bg-white sm:border-[#E4E4E7]'
         }`}
       >
-        {/* Top Utility Bar */}
+        {/* Native UC Top Header (Location + Cart) */}
         <header className={`flex items-center justify-between px-4 py-3 border-b ${sectionClass} ${borderClass}`}>
-          <div className="flex items-center gap-2">
-            <div
-              className={`w-7 h-7 rounded-lg flex items-center justify-center text-[11px] font-extrabold ${
-                isDark ? 'bg-white text-[#0F0F0F]' : 'bg-[#0F0F0F] text-white'
-              }`}
-            >
-              UC
-            </div>
-            <div>
-              <div className="text-sm font-extrabold leading-none">Urban Company</div>
-              <div className="text-[10px] font-semibold text-zinc-500 mt-0.5">{city}</div>
-            </div>
-          </div>
           <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => setShowSnow((s) => !s)}
-              className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border ${borderClass}`}
-            >
-              {showSnow ? 'hide snow' : 'snow'}
-            </button>
-            <button
-              type="button"
-              onClick={() => setTheme(isDark ? 'light' : 'dark')}
-              className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border ${borderClass}`}
-            >
-              {isDark ? 'Light' : 'Dark'}
-            </button>
+            <span className="text-sm">📍</span>
+            <span className="text-sm font-extrabold">{city}</span>
+            <span className="text-xs text-zinc-400">▾</span>
+          </div>
+          <div
+            aria-label="Cart"
+            className={`w-8 h-8 rounded-full border flex items-center justify-center text-xs ${borderClass}`}
+          >
+            🛒
           </div>
         </header>
 
@@ -342,18 +324,52 @@ export default function App() {
                   ))}
                 </div>
               </div>
+              <div className={bandClass} />
+
+              {/* Native UC Sticky Bottom Booking Bar */}
+              <div className={`px-4 py-3 border-t flex items-center justify-between ${sectionClass} ${borderClass}`}>
+                <div className="flex items-center gap-2.5">
+                  <span className="w-6 h-6 rounded-full bg-[#ECFDF5] text-[#15803D] flex items-center justify-center text-xs font-bold">
+                    ✓
+                  </span>
+                  <div>
+                    <div className="text-xs font-bold">Split AC Service</div>
+                    <div className="text-[11px] text-zinc-500">Completed</div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowReceiptModal(true)}
+                  className="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-[#6E42E5] text-white"
+                >
+                  Save to HomeLog
+                </button>
+              </div>
             </div>
           )}
 
           {/* TAB 2: UC BOOKINGS */}
           {activeTab === 'bookings' && (
             <div>
-              <div className={`px-4 py-3 border-b ${sectionClass} ${borderClass}`}>
+              <div className={`px-4 py-3 border-b flex items-center justify-between ${sectionClass} ${borderClass}`}>
                 <div className="text-base font-extrabold">My bookings</div>
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F3EFFE] text-[#6E42E5]">
+                  Help
+                </span>
               </div>
               <div className={`px-4 py-4 ${sectionClass}`}>
-                <div className="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-3">
+                <div className="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-2.5">
                   Previous bookings
+                </div>
+                <div className="flex flex-wrap gap-1.5 mb-4">
+                  {['In warranty', 'Cancelled', 'Hide subscription'].map((chip) => (
+                    <span
+                      key={chip}
+                      className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border ${borderClass}`}
+                    >
+                      {chip}
+                    </span>
+                  ))}
                 </div>
                 <div className="flex items-center justify-between py-2">
                   <div>
@@ -583,12 +599,35 @@ export default function App() {
             </div>
           )}
 
-          {/* TAB 4: PROFILE */}
+          {/* TAB 4: ACCOUNT / SETTINGS */}
           {activeTab === 'profile' && (
             <div>
               <div className={`px-4 py-4 border-b ${sectionClass} ${borderClass}`}>
                 <div className="text-base font-extrabold">Account</div>
                 <div className="text-xs text-zinc-500 mt-0.5">{city} • {householdSetup}</div>
+              </div>
+              <div className={`px-4 py-4 space-y-3 border-b ${sectionClass} ${borderClass}`}>
+                <div className="text-xs font-bold uppercase tracking-wider text-zinc-500">Settings</div>
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-semibold">Theme</span>
+                  <button
+                    type="button"
+                    onClick={() => setTheme(isDark ? 'light' : 'dark')}
+                    className={`px-3 py-1 rounded-full text-xs font-semibold border ${borderClass}`}
+                  >
+                    {isDark ? 'Switch to Light' : 'Switch to Dark'}
+                  </button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-semibold">Winter Snow</span>
+                  <button
+                    type="button"
+                    onClick={() => setShowSnow((s) => !s)}
+                    className={`px-3 py-1 rounded-full text-xs font-semibold border ${borderClass}`}
+                  >
+                    {showSnow ? 'Hide Snow' : 'Show Snow'}
+                  </button>
+                </div>
               </div>
               <div className={`px-4 py-4 text-xs text-zinc-500 ${sectionClass}`}>
                 Private to your home diary. Zero auto-booking, zero promo spam.
@@ -603,10 +642,10 @@ export default function App() {
           className={`grid grid-cols-4 border-t py-2 text-center text-[10px] font-semibold ${sectionClass} ${borderClass}`}
         >
           {[
-            { id: 'home', label: 'Home' },
+            { id: 'home', label: 'UC' },
             { id: 'bookings', label: 'Bookings' },
             { id: 'homelog', label: 'HomeLog' },
-            { id: 'profile', label: 'Profile' },
+            { id: 'profile', label: 'Account' },
           ].map((tab) => (
             <button
               key={tab.id}
