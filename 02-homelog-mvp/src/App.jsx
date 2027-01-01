@@ -1,4 +1,20 @@
 import React, { useEffect, useState } from 'react';
+import {
+  BookOpen,
+  Bug,
+  CalendarCheck,
+  Droplets,
+  Flame,
+  HelpCircle,
+  Home,
+  Scissors,
+  Sparkles,
+  User,
+  Utensils,
+  Wind,
+  Wrench,
+  Zap,
+} from 'lucide-react';
 import AgentToolLogDrawer from './components/AgentToolLogDrawer.jsx';
 import { WinterSnowOverlay } from './components/WinterSnowOverlay.jsx';
 import {
@@ -371,19 +387,46 @@ export default function App() {
                 <div className="text-xs font-extrabold uppercase tracking-wider text-zinc-500 mb-3">
                   Popular in {city}
                 </div>
-                <div className="grid grid-cols-3 gap-2 text-center text-[11px] font-semibold">
-                  {['Split AC', 'RO Purifier', 'Deep Clean', 'Geyser', 'Chimney', 'Salon'].map((svc) => (
-                    <button
-                      key={svc}
-                      type="button"
-                      onClick={() => setActiveTab('homelog')}
-                      className={`p-3 rounded-xl border ${
-                        isDark ? 'bg-[#0F0F0F] border-[#27272A]' : 'bg-[#F5F5F7] border-[#EBEBED]'
-                      }`}
-                    >
-                      {svc}
-                    </button>
-                  ))}
+                <div className="grid grid-cols-3 gap-3 text-center">
+                  {[
+                    { name: 'Split AC', icon: Wind, color: 'text-sky-600', badge: 'New' },
+                    { name: 'RO Purifier', icon: Droplets, color: 'text-blue-600' },
+                    { name: 'Deep Clean', icon: Sparkles, color: 'text-emerald-600' },
+                    { name: 'Geyser', icon: Flame, color: 'text-orange-500' },
+                    { name: 'Chimney', icon: Utensils, color: 'text-amber-600' },
+                    { name: 'Salon', icon: Scissors, color: 'text-pink-600', badge: 'New' },
+                    { name: 'Plumbing', icon: Wrench, color: 'text-indigo-600' },
+                    { name: 'Electrical', icon: Zap, color: 'text-yellow-600' },
+                    { name: 'Pest Control', icon: Bug, color: 'text-rose-600' },
+                  ].map((svc) => {
+                    const Icon = svc.icon;
+                    return (
+                      <button
+                        key={svc.name}
+                        type="button"
+                        onClick={() => setActiveTab('homelog')}
+                        className="flex flex-col items-center group"
+                      >
+                        <div
+                          className={`relative w-full aspect-square rounded-xl flex items-center justify-center border transition-colors ${
+                            isDark
+                              ? 'bg-[#0F0F0F] border-[#27272A] group-hover:border-zinc-600'
+                              : 'bg-[#F5F5F7] border-[#EBEBED] group-hover:border-zinc-300'
+                          }`}
+                        >
+                          <Icon className={`w-6 h-6 ${svc.color}`} strokeWidth={1.75} />
+                          {svc.badge && (
+                            <span className="absolute -bottom-1.5 px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#6E42E5] text-white leading-none">
+                              {svc.badge}
+                            </span>
+                          )}
+                        </div>
+                        <span className="mt-2 text-[11px] font-semibold leading-tight">
+                          {svc.name}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
               <div className={bandClass} />
@@ -667,6 +710,29 @@ export default function App() {
               <div className={`px-4 py-4 border-b ${sectionClass} ${borderClass}`}>
                 <div className="text-base font-extrabold">Account</div>
                 <div className="text-xs text-zinc-500 mt-0.5">{city} • {householdSetup}</div>
+
+                <div className="grid grid-cols-3 gap-2 mt-4">
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('bookings')}
+                    className={`p-3 rounded-xl border flex flex-col items-center gap-1.5 text-[11px] font-semibold ${borderClass}`}
+                  >
+                    <CalendarCheck className="w-4 h-4" />
+                    <span>My bookings</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('homelog')}
+                    className={`p-3 rounded-xl border flex flex-col items-center gap-1.5 text-[11px] font-semibold ${borderClass}`}
+                  >
+                    <BookOpen className="w-4 h-4 text-[#6E42E5]" />
+                    <span>Home Diary</span>
+                  </button>
+                  <div className={`p-3 rounded-xl border flex flex-col items-center gap-1.5 text-[11px] font-semibold ${borderClass}`}>
+                    <HelpCircle className="w-4 h-4" />
+                    <span>Help &amp; support</span>
+                  </div>
+                </div>
               </div>
               <div className={`px-4 py-4 space-y-3 border-b ${sectionClass} ${borderClass}`}>
                 <div className="text-xs font-bold uppercase tracking-wider text-zinc-500">Settings</div>
@@ -704,20 +770,26 @@ export default function App() {
           className={`grid grid-cols-4 border-t py-2 text-center text-[10px] font-semibold ${sectionClass} ${borderClass}`}
         >
           {[
-            { id: 'home', label: 'UC' },
-            { id: 'bookings', label: 'Bookings' },
-            { id: 'homelog', label: 'HomeLog' },
-            { id: 'profile', label: 'Account' },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setActiveTab(tab.id)}
-              className={`py-1 ${activeTab === tab.id ? 'font-bold text-[#6E42E5]' : 'text-zinc-500'}`}
-            >
-              {tab.label}
-            </button>
-          ))}
+            { id: 'home', label: 'UC', icon: Home },
+            { id: 'bookings', label: 'Bookings', icon: CalendarCheck },
+            { id: 'homelog', label: 'HomeLog', icon: BookOpen },
+            { id: 'profile', label: 'Account', icon: User },
+          ].map((tab) => {
+            const Icon = tab.icon;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                className={`py-1 flex flex-col items-center gap-0.5 ${
+                  activeTab === tab.id ? 'font-bold text-[#6E42E5]' : 'text-zinc-500'
+                }`}
+              >
+                <Icon className="w-4 h-4" strokeWidth={activeTab === tab.id ? 2.2 : 1.75} />
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
         </nav>
           </div>
         </div>
