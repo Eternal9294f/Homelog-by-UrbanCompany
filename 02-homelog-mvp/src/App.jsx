@@ -404,7 +404,10 @@ export default function App() {
                       <button
                         key={svc.name}
                         type="button"
-                        onClick={() => setActiveTab('homelog')}
+                        onClick={() => {
+                          setFormServiceName(normalizeServiceName(svc.name));
+                          setShowLogSheet(true);
+                        }}
                         className="flex flex-col items-center group"
                       >
                         <div
@@ -457,7 +460,13 @@ export default function App() {
           {activeTab === 'bookings' && (
             <div>
               <div className={`px-4 py-3 border-b flex items-center justify-between ${sectionClass} ${borderClass}`}>
-                <div className="text-base font-extrabold">My bookings</div>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('home')}
+                  className="inline-flex items-center gap-1.5 text-base font-extrabold"
+                >
+                  ← My bookings
+                </button>
                 <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F3EFFE] text-[#6E42E5]">
                   Help
                 </span>
