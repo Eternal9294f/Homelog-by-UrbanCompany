@@ -233,17 +233,79 @@ export default function App() {
   return (
     <div
       className={`min-h-screen transition-colors duration-200 ${
-        isDark ? 'bg-[#0F0F0F] text-white' : 'bg-[#F5F5F7] text-[#0F0F0F]'
+        isDark ? 'bg-[#09090B] text-white' : 'bg-[#ECEEF2] text-[#0F0F0F]'
       }`}
     >
       <WinterSnowOverlay showSnow={showSnow} theme={theme} />
 
-      {/* Centered Mobile Viewport Shell (390x844 on desktop, full-bleed on mobile) */}
-      <div
-        className={`relative z-10 mx-auto flex min-h-screen w-full max-w-[390px] flex-col sm:my-6 sm:min-h-[844px] sm:rounded-[28px] sm:border sm:shadow-sm overflow-hidden ${
-          isDark ? 'bg-[#17171A] sm:border-[#27272A]' : 'bg-white sm:border-[#E4E4E7]'
-        }`}
-      >
+      <div className="relative z-10 mx-auto max-w-5xl lg:grid lg:grid-cols-12 lg:gap-10 lg:items-center lg:px-6 lg:py-8">
+        {/* Left Evaluator Brief (Desktop) */}
+        <aside className="hidden lg:block lg:col-span-5 space-y-5">
+          <div className="flex items-center gap-3">
+            <svg
+              width="40"
+              height="40"
+              viewBox="0 0 38 38"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-label="HomeLog by UC logo"
+              className="shrink-0"
+            >
+              <rect width="38" height="38" rx="10" fill={isDark ? '#FFFFFF' : '#0F0F0F'} />
+              <path d="M9 15.5L19 8L29 15.5" stroke={isDark ? '#0F0F0F' : '#FFFFFF'} strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M11.5 18.5V29M17.5 18.5V29M11.5 23.75H17.5" stroke={isDark ? '#0F0F0F' : '#FFFFFF'} strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M22 18.5V29H27.5" stroke={isDark ? '#0F0F0F' : '#FFFFFF'} strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <div>
+              <div className="text-xl font-extrabold leading-none tracking-tight">HomeLog</div>
+              <div className="text-[10px] font-bold tracking-[0.16em] text-[#6E42E5] uppercase mt-1">
+                BY URBAN COMPANY
+              </div>
+            </div>
+          </div>
+
+          <h1 className="text-2xl font-extrabold tracking-tight leading-snug">
+            Never forget when your AC, RO, or geyser was last serviced.
+          </h1>
+          <p className={`text-sm leading-relaxed ${isDark ? 'text-zinc-300' : 'text-zinc-600'}`}>
+            After a home service finishes, most people forget what was fixed or when routine care is due again. HomeLog keeps a simple private diary inside Urban Company.
+          </p>
+
+          <div
+            className={`rounded-2xl border p-5 space-y-3 ${
+              isDark ? 'bg-[#17171A] border-[#27272A]' : 'bg-white border-[#E4E4E7]'
+            }`}
+          >
+            <div className="text-xs font-extrabold uppercase tracking-wider text-[#6E42E5]">
+              How to Test (3 Steps)
+            </div>
+            <ol className={`space-y-2 text-xs leading-relaxed list-decimal list-inside ${isDark ? 'text-zinc-300' : 'text-zinc-700'}`}>
+              <li>
+                Tap <strong>Open Home Diary</strong> (or <strong>HomeLog</strong> at the bottom) to see your home&apos;s saved services.
+              </li>
+              <li>
+                Switch sample homes or tap <strong>+ Log a Service</strong> to add any of 12 home services.
+              </li>
+              <li>
+                Tap any service to see if it&apos;s still <strong>Healthy</strong> or due soon, set a reminder, or view <strong>Before You Schedule</strong> tips.
+              </li>
+            </ol>
+          </div>
+
+          <div className={`text-xs font-semibold ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
+            Zero discounts • Zero spam • Zero auto-booking
+          </div>
+        </aside>
+
+        {/* Right Column: Distinct Mobile Phone Frame */}
+        <div className="lg:col-span-7 flex justify-center">
+          <div
+            className={`relative z-10 flex min-h-screen w-full max-w-[390px] flex-col sm:min-h-[820px] sm:max-h-[844px] sm:rounded-[36px] sm:border-[8px] sm:shadow-2xl overflow-hidden ${
+              isDark
+                ? 'bg-[#17171A] sm:border-[#27272A]'
+                : 'bg-white sm:border-[#0F0F0F]'
+            }`}
+          >
         {/* Native UC Top Header (Location + Cart) */}
         <header className={`flex items-center justify-between px-4 py-3 border-b ${sectionClass} ${borderClass}`}>
           <div className="flex items-center gap-1.5">
@@ -657,6 +719,8 @@ export default function App() {
             </button>
           ))}
         </nav>
+          </div>
+        </div>
       </div>
 
       {/* Screen 6: Post-Booking Receipt Modal */}
