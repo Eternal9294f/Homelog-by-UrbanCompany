@@ -107,18 +107,34 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] font-sans">
       {data.meta.is_sample && (
-        <div className="bg-amber-100 border-b border-amber-300 px-4 py-2 text-center text-xs font-semibold text-amber-900">
-          Sample data. These are placeholder findings that show the layout, not real research results.
+        <div className="fixed bottom-4 left-4 z-30 rounded-full border border-slate-200 bg-white/95 px-3 py-1.5 text-[11px] font-semibold text-slate-600 shadow-sm backdrop-blur">
+          Sample data
         </div>
       )}
 
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-[1100px] flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <div className="flex items-center gap-3">
-            <span className="text-sm font-extrabold tracking-tight">{data.meta.title}</span>
-            <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">
-              {data.meta.product_in_focus}
-            </span>
+          <div className="flex items-center gap-2.5">
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 38 38"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-label="HomeLog by UC logo"
+              className="shrink-0"
+            >
+              <rect width="38" height="38" rx="10" fill="#0F0F0F" />
+              <path d="M9 15.5L19 8L29 15.5" stroke="#FFFFFF" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M11.5 18.5V29M17.5 18.5V29M11.5 23.75H17.5" stroke="#FFFFFF" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M22 18.5V29H27.5" stroke="#FFFFFF" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <div>
+              <div className="text-sm font-extrabold leading-none text-[#0F0F0F]">HomeLog</div>
+              <div className="text-[9px] font-bold tracking-[0.14em] text-[#6E42E5] uppercase mt-0.5">
+                BY URBAN COMPANY
+              </div>
+            </div>
           </div>
           <nav className="flex flex-wrap items-center gap-3 text-xs font-semibold text-slate-600">
             <a href="#hero" className="hover:text-indigo-600">In 60s</a>
@@ -468,7 +484,7 @@ export default function App() {
 
       <footer className="border-t border-slate-200 bg-white px-4 py-6">
         <div className="mx-auto flex max-w-[1100px] flex-wrap items-center justify-between gap-4 text-xs">
-          <span className="text-slate-500">Independent analysis · {data.meta.product_in_focus}</span>
+          <span className="text-slate-500">HomeLog by Urban Company · 90-Day Repeat Discovery Engine</span>
           <div>
             <label className="cursor-pointer rounded-full border border-slate-300 px-3 py-1.5 font-semibold hover:bg-slate-50">
               Load your own data (JSON)
