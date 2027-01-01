@@ -23,6 +23,7 @@ const TOUR_STEPS = [
 
 export default function App() {
   const [data, setData] = useState<DiscoveryData>(initialData);
+  const [activeNav, setActiveNav] = useState<string>('hero');
   const [tourIndex, setTourIndex] = useState<number | null>(null);
   const [activeStep, setActiveStep] = useState<number>(0);
   const [biasAdjusted, setBiasAdjusted] = useState<boolean>(true);
@@ -137,12 +138,27 @@ export default function App() {
             </div>
           </div>
           <nav className="flex flex-wrap items-center gap-3 text-xs font-semibold text-slate-600">
-            <a href="#hero" className="hover:text-indigo-600">In 60s</a>
-            <a href="#pipeline" className="hover:text-indigo-600">Engine</a>
-            <a href="#sources" className="hover:text-indigo-600">Sources</a>
-            <a href="#themes" className="hover:text-indigo-600">Themes</a>
-            <a href="#opportunities" className="hover:text-indigo-600">Opportunities</a>
-            <a href="#evidence" className="hover:text-indigo-600">Evidence Log</a>
+            {[
+              { id: 'hero', label: 'In 60s' },
+              { id: 'pipeline', label: 'Engine' },
+              { id: 'sources', label: 'Sources' },
+              { id: 'themes', label: 'Themes' },
+              { id: 'opportunities', label: 'Opportunities' },
+              { id: 'evidence', label: 'Evidence Log' },
+            ].map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={() => setActiveNav(item.id)}
+                className={`pb-0.5 border-b-2 transition-colors ${
+                  activeNav === item.id
+                    ? 'text-[#7C5DFA] border-[#7C5DFA]'
+                    : 'border-transparent hover:text-[#7C5DFA]'
+                }`}
+              >
+                {item.label}
+              </a>
+            ))}
             <button
               type="button"
               onClick={() => setTourIndex(0)}
