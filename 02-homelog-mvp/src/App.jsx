@@ -143,6 +143,7 @@ export default function App() {
   const [selectedItemId, setSelectedItemId] = useState(null);
   const [showLogSheet, setShowLogSheet] = useState(false);
   const [showReceiptModal, setShowReceiptModal] = useState(false);
+  const [tourStep, setTourStep] = useState(null);
   const [receiptNotes, setReceiptNotes] = useState('Indoor coil cleaned, cooling verified at 24C');
 
   const [formSetup, setFormSetup] = useState(savedInitial.householdSetup);
@@ -311,6 +312,87 @@ export default function App() {
           <div className="inline-flex items-center justify-center rounded-full bg-[#0F0F0F] px-5 py-2.5 text-xs font-bold text-white dark:bg-white dark:text-[#0F0F0F]">
             Zero discounts • Zero spam • Zero auto-booking
           </div>
+
+          {/* Interactive 4-Step Quick Tour */}
+          {tourStep === null ? (
+            <button
+              type="button"
+              onClick={() => {
+                setTourStep(0);
+                setActiveTab('home');
+                setSelectedItemId(null);
+                setShowLogSheet(false);
+              }}
+              className="px-5 py-2.5 rounded-full text-xs font-bold bg-[#6E42E5] text-white hover:bg-[#5B21B6] transition-colors"
+            >
+              Take a Quick Tour (4 Steps)
+            </button>
+          ) : (
+            <div
+              className={`w-full rounded-2xl border p-4 text-left space-y-3 ${
+                isDark ? 'bg-[#17171A] border-[#6E42E5]' : 'bg-white border-[#6E42E5]'
+              }`}
+            >
+              <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#6E42E5]">
+                Tour Step {tourStep + 1} of 4
+              </div>
+              <p className="text-xs leading-relaxed">
+                {[
+                  '1. Inside Urban Company: Tap "Open Home Diary" to enter HomeLog.',
+                  '2. Home Diary: See all your saved appliances and their current status.',
+                  '3. Honest Timing: Check if an appliance is still Healthy (no spam) or due soon.',
+                  '4. Log Any Service: Add any of 12 UC services in seconds.',
+                ][tourStep]}
+              </p>
+              <div className="flex items-center justify-between pt-1">
+                <button
+                  type="button"
+                  disabled={tourStep === 0}
+                  onClick={() => {
+                    const prev = Math.max(0, tourStep - 1);
+                    setTourStep(prev);
+                    setShowLogSheet(false);
+                    if (prev === 0) { setActiveTab('home'); setSelectedItemId(null); }
+                    if (prev === 1) { setActiveTab('homelog'); setSelectedItemId(null); }
+                    if (prev === 2) { setActiveTab('homelog'); setSelectedItemId(allItems[0]?.id || null); }
+                  }}
+                  className="text-xs font-semibold text-zinc-500 disabled:opacity-40"
+                >
+                  Back
+                </button>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setTourStep(null);
+                      setShowLogSheet(false);
+                    }}
+                    className="text-xs font-semibold text-zinc-500"
+                  >
+                    Exit
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (tourStep + 1 < 4) {
+                        const next = tourStep + 1;
+                        setTourStep(next);
+                        if (next === 1) { setActiveTab('homelog'); setSelectedItemId(null); setShowLogSheet(false); }
+                        if (next === 2) { setActiveTab('homelog'); setSelectedItemId(allItems[0]?.id || null); setShowLogSheet(false); }
+                        if (next === 3) { setActiveTab('homelog'); setSelectedItemId(null); setShowLogSheet(true); }
+                      } else {
+                        setTourStep(null);
+                        setShowLogSheet(false);
+                      }
+                    }}
+                    className="px-3.5 py-1 rounded-full text-xs font-bold bg-[#6E42E5] text-white"
+                  >
+                    {tourStep + 1 < 4 ? 'Next' : 'Finish'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
         </aside>
 
         {/* Right Column: Distinct Mobile Phone Frame */}
@@ -404,10 +486,7 @@ export default function App() {
                       <button
                         key={svc.name}
                         type="button"
-                        onClick={() => {
-                          setFormServiceName(normalizeServiceName(svc.name));
-                          setShowLogSheet(true);
-                        }}
+                        onClick={() => setActiveTab('homelog')}
                         className="flex flex-col items-center group"
                       >
                         <div
@@ -717,7 +796,13 @@ export default function App() {
           {activeTab === 'profile' && (
             <div>
               <div className={`px-4 py-4 border-b ${sectionClass} ${borderClass}`}>
-                <div className="text-base font-extrabold">Account</div>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('home')}
+                  className="inline-flex items-center gap-1.5 text-base font-extrabold"
+                >
+                  ← Account
+                </button>
                 <div className="text-xs text-zinc-500 mt-0.5">{city} • {householdSetup}</div>
 
                 <div className="grid grid-cols-3 gap-2 mt-4">
