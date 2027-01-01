@@ -325,7 +325,7 @@ export default function App() {
               }}
               className="px-5 py-2.5 rounded-full text-xs font-bold bg-[#6E42E5] text-white hover:bg-[#5B21B6] transition-colors"
             >
-              Take a Quick Tour (4 Steps)
+              Take a Quick Tour (5 Steps)
             </button>
           ) : (
             <div
@@ -334,14 +334,15 @@ export default function App() {
               }`}
             >
               <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#6E42E5]">
-                Tour Step {tourStep + 1} of 4
+                Tour Step {tourStep + 1} of 5
               </div>
               <p className="text-xs leading-relaxed">
                 {[
-                  '1. Inside Urban Company: Tap "Open Home Diary" to enter HomeLog.',
-                  '2. Home Diary: See all your saved appliances and their current status.',
-                  '3. Honest Timing: Check if an appliance is still Healthy (no spam) or due soon.',
-                  '4. Log Any Service: Add any of 12 UC services in seconds.',
+                  '1. Urban Company Home: Browse services and see your recent completed booking at the bottom.',
+                  '2. Home Diary: View all your saved home services and switch between sample homes.',
+                  '3. Log a Service: Pick any of 12 home services, when it was done, and add your own notes.',
+                  '4. Healthy Check: When an appliance is still fine, HomeLog tells you honestly with zero spam.',
+                  '5. When Care Is Due: Set a reminder, save to your calendar, and see quick self-checks before booking.',
                 ][tourStep]}
               </p>
               <div className="flex items-center justify-between pt-1">
@@ -354,7 +355,12 @@ export default function App() {
                     setShowLogSheet(false);
                     if (prev === 0) { setActiveTab('home'); setSelectedItemId(null); }
                     if (prev === 1) { setActiveTab('homelog'); setSelectedItemId(null); }
-                    if (prev === 2) { setActiveTab('homelog'); setSelectedItemId(allItems[0]?.id || null); }
+                    if (prev === 2) { setActiveTab('homelog'); setSelectedItemId(null); setShowLogSheet(true); }
+                    if (prev === 3) {
+                      handleSelectPreset(DEMO_PRESETS[0]);
+                      setActiveTab('homelog');
+                      setSelectedItemId(DEMO_PRESETS[0].services[0].id);
+                    }
                   }}
                   className="text-xs font-semibold text-zinc-500 disabled:opacity-40"
                 >
@@ -374,12 +380,33 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => {
-                      if (tourStep + 1 < 4) {
+                      if (tourStep + 1 < 5) {
                         const next = tourStep + 1;
                         setTourStep(next);
                         if (next === 1) { setActiveTab('homelog'); setSelectedItemId(null); setShowLogSheet(false); }
-                        if (next === 2) { setActiveTab('homelog'); setSelectedItemId(allItems[0]?.id || null); setShowLogSheet(false); }
-                        if (next === 3) { setActiveTab('homelog'); setSelectedItemId(null); setShowLogSheet(true); }
+                        if (next === 2) { setActiveTab('homelog'); setSelectedItemId(null); setShowLogSheet(true); }
+                        if (next === 3) {
+                          setShowLogSheet(false);
+                          const demoId = 'tour-pest-control';
+                          setServices((prev) => [
+                            {
+                              id: demoId,
+                              serviceName: 'Pest Control',
+                              elapsedValue: 4,
+                              elapsedUnit: 'weeks',
+                              notes: 'Kitchen & balcony gel treatment completed',
+                            },
+                            ...prev.filter((s) => s.id !== demoId),
+                          ].slice(0, 3));
+                          setActiveTab('homelog');
+                          setSelectedItemId(demoId);
+                        }
+                        if (next === 4) {
+                          setShowLogSheet(false);
+                          handleSelectPreset(DEMO_PRESETS[1]);
+                          setActiveTab('homelog');
+                          setSelectedItemId(DEMO_PRESETS[1].services[0].id);
+                        }
                       } else {
                         setTourStep(null);
                         setShowLogSheet(false);
@@ -387,7 +414,7 @@ export default function App() {
                     }}
                     className="px-3.5 py-1 rounded-full text-xs font-bold bg-[#6E42E5] text-white"
                   >
-                    {tourStep + 1 < 4 ? 'Next' : 'Finish'}
+                    {tourStep + 1 < 5 ? 'Next' : 'Finish'}
                   </button>
                 </div>
               </div>
@@ -419,12 +446,12 @@ export default function App() {
           </div>
         </header>
 
-        {/* Main Scrollable Content */}
-        <main className="flex-1 overflow-y-auto">
+        {/* Main Scrollable Content (clean hidden scrollbar) */}
+        <main className="flex-1 overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
           {/* TAB 1: UC HOME */}
           {activeTab === 'home' && (
             <div>
-              <div className={`px-4 py-4 ${sectionClass}`}>
+              <div className={`px-4 py-3 ${sectionClass}`}>
                 <div
                   className={`px-3.5 py-2.5 rounded-xl border text-xs ${
                     isDark ? 'bg-[#0F0F0F] border-[#27272A] text-zinc-400' : 'bg-[#F5F5F7] border-[#EBEBED] text-zinc-500'
@@ -432,35 +459,6 @@ export default function App() {
                 >
                   Search for AC service, cleaning, salon...
                 </div>
-              </div>
-
-              <div className={bandClass} />
-
-              {/* Centered HomeLog Entry Card */}
-              <div className={`px-4 py-5 ${sectionClass}`}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedItemId(null);
-                    setActiveTab('homelog');
-                  }}
-                  className={`w-full text-center rounded-2xl border p-5 transition-colors ${
-                    isDark
-                      ? 'bg-[#0F0F0F] border-[#6E42E5] hover:bg-[#1F1F24]'
-                      : 'bg-[#F3EFFE]/40 border-[#6E42E5] hover:bg-[#F3EFFE]'
-                  }`}
-                >
-                  <div className="mx-auto mb-2.5 w-10 h-10 rounded-xl bg-[#0F0F0F] text-white flex items-center justify-center text-sm font-extrabold">
-                    HL
-                  </div>
-                  <div className="text-base font-extrabold">HomeLog by Urban Company</div>
-                  <p className={`text-xs mt-1 ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
-                    Your private post-service home diary &amp; upkeep timing
-                  </p>
-                  <span className="inline-block mt-3 px-4 py-1.5 rounded-full text-xs font-bold bg-[#6E42E5] text-white">
-                    Open Home Diary
-                  </span>
-                </button>
               </div>
 
               <div className={bandClass} />
@@ -586,22 +584,20 @@ export default function App() {
             <div>
               {!selectedItem ? (
                 <>
-                  {/* Screen 2: Centered HomeLog Header */}
-                  <div className={`px-4 py-5 text-center border-b ${sectionClass} ${borderClass}`}>
-                    <div className="mx-auto mb-2 w-9 h-9 rounded-xl bg-[#0F0F0F] text-white dark:bg-white dark:text-[#0F0F0F] flex items-center justify-center text-xs font-extrabold">
+                  {/* Screen 2: Compact Centered HomeLog Header */}
+                  <div className={`px-4 py-3.5 text-center border-b ${sectionClass} ${borderClass}`}>
+                    <div className="mx-auto mb-1.5 w-8 h-8 rounded-xl bg-[#0F0F0F] text-white dark:bg-white dark:text-[#0F0F0F] flex items-center justify-center text-xs font-extrabold">
                       HL
                     </div>
-                    <div className="text-lg font-extrabold tracking-tight">HomeLog</div>
-                    <div className="text-[10px] font-bold tracking-[0.16em] text-[#6E42E5] uppercase">
+                    <div className="text-base font-extrabold tracking-tight">HomeLog</div>
+                    <div className="text-[9px] font-bold tracking-[0.16em] text-[#6E42E5] uppercase">
                       BY URBAN COMPANY
                     </div>
-                    <p className="text-xs text-zinc-500 mt-1">Your private home diary</p>
-
-                    <div className="mt-4 flex items-center justify-center gap-2">
+                    <div className="mt-2.5 flex items-center justify-center">
                       <button
                         type="button"
                         onClick={() => setShowLogSheet(true)}
-                        className="px-4 py-2 rounded-full text-xs font-bold bg-[#0F0F0F] text-white dark:bg-white dark:text-[#0F0F0F]"
+                        className="px-4 py-1.5 rounded-full text-xs font-bold bg-[#0F0F0F] text-white dark:bg-white dark:text-[#0F0F0F]"
                       >
                         + Log a Service
                       </button>
@@ -612,18 +608,20 @@ export default function App() {
 
                   {/* Sample Household Switcher */}
                   <div className={`px-4 py-3 ${sectionClass}`}>
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-2">
-                      Sample Households ({city} • {householdSetup})
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-2 truncate">
+                      Sample Homes · {city} ({householdSetup})
                     </div>
                     <div className="grid grid-cols-2 gap-2">
-                      {DEMO_PRESETS.map((preset) => {
+                      {DEMO_PRESETS.map((preset, idx) => {
                         const active = activePresetId === preset.id;
+                        const label = idx === 0 ? 'Bengaluru · 2BHK' : 'Delhi NCR · Family';
+                        const sub = idx === 0 ? 'Split AC · 2w ago' : 'AC & RO · 5m ago';
                         return (
                           <button
                             key={preset.id}
                             type="button"
                             onClick={() => handleSelectPreset(preset)}
-                            className={`px-3 py-2 rounded-xl text-xs font-semibold border text-left ${
+                            className={`px-3 py-2 rounded-xl text-xs border text-left ${
                               active
                                 ? 'border-[#6E42E5] bg-[#F3EFFE] text-[#5B21B6]'
                                 : isDark
@@ -631,7 +629,8 @@ export default function App() {
                                 : 'border-[#EBEBED] bg-[#F5F5F7] text-zinc-700'
                             }`}
                           >
-                            {preset.shortLabel || preset.title}
+                            <div className="font-bold">{label}</div>
+                            <div className="text-[10px] opacity-75">{sub}</div>
                           </button>
                         );
                       })}
