@@ -1,0 +1,3367 @@
+{
+  "meta": {
+    "title": "Independent analysis",
+    "author": "Product Lead",
+    "product_in_focus": "HomeLog by UC",
+    "business_metric": "90-Day Repeat Booking Rate",
+    "data_window": {
+      "from": "2026-01-01",
+      "to": "2026-12-01"
+    },
+    "is_sample": true
+  },
+  "headlines": [
+    {
+      "text": "50% of silent-churn signals stem from customers not knowing when routine appliance upkeep is due.",
+      "theme_ids": [
+        "preventive_upkeep"
+      ]
+    },
+    {
+      "text": "25% of lapsed users forget what was serviced or replaced because receipts only show generic SKU names.",
+      "theme_ids": [
+        "memory_gap"
+      ]
+    },
+    {
+      "text": "Filtering out 820 loud 1-star ops/pricing complaints reveals why satisfied 4-5 star users still lapse.",
+      "theme_ids": [
+        "local_lock_in"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "play_store",
+      "name": "Google Play Store",
+      "type": "play_store",
+      "what_it_is": "Public app reviews",
+      "access_method": "google-play-scraper",
+      "permission_basis": "Public store listing",
+      "date_from": "2026-01-01",
+      "date_to": "2026-12-01",
+      "items_collected": 2500,
+      "items_kept": 200,
+      "languages": [
+        "en",
+        "hi-Latn"
+      ],
+      "known_bias": "Skews toward 1-star ops/refund complaints and 5-star one-liners"
+    },
+    {
+      "id": "app_store",
+      "name": "Apple App Store",
+      "type": "app_store",
+      "what_it_is": "Public iOS reviews",
+      "access_method": "Public RSS feed",
+      "permission_basis": "Public store listing",
+      "date_from": "2026-02-01",
+      "date_to": "2026-12-01",
+      "items_collected": 120,
+      "items_kept": 24,
+      "languages": [
+        "en"
+      ],
+      "known_bias": "Higher iOS Tier-1 metro skew"
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube Comments",
+      "type": "youtube",
+      "what_it_is": "Home-care & appliance videos",
+      "access_method": "Public video comments",
+      "permission_basis": "Public pages",
+      "date_from": "2026-03-01",
+      "date_to": "2026-12-01",
+      "items_collected": 95,
+      "items_kept": 18,
+      "languages": [
+        "en",
+        "hi-Latn"
+      ],
+      "known_bias": "DIY-oriented viewers"
+    },
+    {
+      "id": "trustpilot",
+      "name": "Trustpilot",
+      "type": "forum",
+      "what_it_is": "Service review threads",
+      "access_method": "Public pages",
+      "permission_basis": "Public pages",
+      "date_from": "2026-01-15",
+      "date_to": "2026-11-30",
+      "items_collected": 60,
+      "items_kept": 12,
+      "languages": [
+        "en"
+      ],
+      "known_bias": "Complaint-heavy"
+    },
+    {
+      "id": "reddit_india",
+      "name": "Reddit r/india",
+      "type": "reddit",
+      "what_it_is": "Community discussions",
+      "access_method": "Public thread sampling",
+      "permission_basis": "Public threads",
+      "date_from": "2026-01-01",
+      "date_to": "2026-12-01",
+      "items_collected": 45,
+      "items_kept": 14,
+      "languages": [
+        "en",
+        "hi-Latn"
+      ],
+      "known_bias": "Urban tech-savvy skew"
+    },
+    {
+      "id": "reddit_blr",
+      "name": "Reddit r/bangalore",
+      "type": "reddit",
+      "what_it_is": "Renter & flatmate threads",
+      "access_method": "Public thread sampling",
+      "permission_basis": "Public threads",
+      "date_from": "2026-01-01",
+      "date_to": "2026-12-01",
+      "items_collected": 50,
+      "items_kept": 16,
+      "languages": [
+        "en"
+      ],
+      "known_bias": "Bengaluru renter skew"
+    },
+    {
+      "id": "reddit_del",
+      "name": "Reddit r/delhi",
+      "type": "reddit",
+      "what_it_is": "NCR household threads",
+      "access_method": "Public thread sampling",
+      "permission_basis": "Public threads",
+      "date_from": "2026-01-01",
+      "date_to": "2026-12-01",
+      "items_collected": 40,
+      "items_kept": 10,
+      "languages": [
+        "en",
+        "hi-Latn"
+      ],
+      "known_bias": "Delhi NCR seasonal AC/geyser skew"
+    },
+    {
+      "id": "reddit_mum",
+      "name": "Reddit r/mumbai",
+      "type": "reddit",
+      "what_it_is": "Mumbai apartment threads",
+      "access_method": "Public thread sampling",
+      "permission_basis": "Public threads",
+      "date_from": "2026-01-01",
+      "date_to": "2026-12-01",
+      "items_collected": 35,
+      "items_kept": 8,
+      "languages": [
+        "en"
+      ],
+      "known_bias": "Mumbai apartment skew"
+    }
+  ],
+  "context_anchors": [
+    {
+      "statement": "Repeat bookings drive ~84% of Urban Company Net Transaction Value",
+      "document": "Public UC Investor/DRHP Disclosures",
+      "period": "FY25",
+      "used_for": "Sizing business impact of 90-day retention"
+    }
+  ],
+  "pipeline": [
+    {
+      "step": 1,
+      "name": "Collect",
+      "what_happens": "Pulled 2,500 public Play Store reviews plus 8-source benchmark samples.",
+      "ai_role": "Automated ingestion",
+      "human_check": "Verified public-only compliance",
+      "tools": [
+        "google-play-scraper"
+      ],
+      "items_in": 2500,
+      "items_out": 2500,
+      "example_before": "Raw store feed",
+      "example_after": "Structured JSON"
+    },
+    {
+      "step": 2,
+      "name": "Clean",
+      "what_happens": "Stripped 378 short one-liners, 820 ops/pricing complaints, and 527 duplicates.",
+      "ai_role": "Regex & length filters",
+      "human_check": "Spot-checked excluded ops noise",
+      "tools": [
+        "classifier.ts"
+      ],
+      "items_in": 2500,
+      "items_out": 200,
+      "example_before": "Late arrival 1-star",
+      "example_after": "Excluded (Negativity Bias)"
+    },
+    {
+      "step": 3,
+      "name": "Tag",
+      "what_happens": "Classified each review into 4 silent-churn themes or out-of-scope.",
+      "ai_role": "LLM / deterministic classifier",
+      "human_check": "Audited edge cases",
+      "tools": [
+        "POST /api/analyze"
+      ],
+      "items_in": 200,
+      "items_out": 200,
+      "example_before": "Unlabelled review",
+      "example_after": "Post-Service Memory Gap"
+    },
+    {
+      "step": 4,
+      "name": "Validate",
+      "what_happens": "Tested 20 hand-labelled items across 8 sources (20/20 after 3 rule fixes).",
+      "ai_role": "Batch evaluation",
+      "human_check": "Blind human labelling",
+      "tools": [
+        "golden_set_20.json"
+      ],
+      "items_in": 20,
+      "items_out": 20,
+      "example_before": "CORPUS-021 mislabelled",
+      "example_after": "100% agreement"
+    }
+  ],
+  "themes": [
+    {
+      "id": "preventive_upkeep",
+      "name": "Preventive Upkeep Blind Spot",
+      "definition": "Homeowners do not track when filters, coils, geysers, or chimneys are due for routine care until breakdown.",
+      "lifecycle_stage": "upkeep_due",
+      "origin": "codebook"
+    },
+    {
+      "id": "memory_gap",
+      "name": "Post-Service Memory Gap",
+      "definition": "Order history shows generic SKUs without parts, chemicals, or technician notes.",
+      "lifecycle_stage": "memory_fades",
+      "origin": "codebook"
+    },
+    {
+      "id": "category_amnesia",
+      "name": "Category Amnesia",
+      "definition": "Single-category users anchor UC only to Salon or Cleaning and default to Google Maps for repairs.",
+      "lifecycle_stage": "new_need_arises",
+      "origin": "emerged"
+    },
+    {
+      "id": "local_lock_in",
+      "name": "Local Provider Lock-In",
+      "definition": "Customers save a trusted technician WhatsApp number to keep home context.",
+      "lifecycle_stage": "off_platform_lapse",
+      "origin": "codebook"
+    }
+  ],
+  "items": [
+    {
+      "id": "ITEM-001",
+      "source_id": "play_store",
+      "date": "2026-01-01",
+      "text": "Sample: AC service ke baad life sorted thi, badme zyada dhyan nahi diya. Summer se pehle reminder milta toh sahi rehta.",
+      "url": null,
+      "rating": 1,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_1",
+      "service_category": "split_ac",
+      "lifecycle_stage": "upkeep_due",
+      "alternative_used": "uc_app",
+      "time_to_next_need": "within_90d",
+      "outcome": "repeated_uc",
+      "theme_ids": [
+        "preventive_upkeep"
+      ],
+      "weight": 0.4,
+      "ai_confidence": 0.92,
+      "human_reviewed": true
+    },
+    {
+      "id": "ITEM-002",
+      "source_id": "app_store",
+      "date": "2026-02-02",
+      "text": "Sample: App only shows Split AC Service. No note of whether R32 gas was topped up or just coils were washed.",
+      "url": null,
+      "rating": 5,
+      "household_type": "small_family",
+      "city_tier": "tier_2",
+      "service_category": "ro_purifier",
+      "lifecycle_stage": "memory_fades",
+      "alternative_used": "local_pro_whatsapp",
+      "time_to_next_need": "over_90d",
+      "outcome": "lapsed_local",
+      "theme_ids": [
+        "memory_gap"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": true
+    },
+    {
+      "id": "ITEM-003",
+      "source_id": "youtube",
+      "date": "2026-03-03",
+      "text": "Sample: Used UC for salon, then asked our society RWA group for washing machine repair.",
+      "url": null,
+      "rating": 5,
+      "household_type": "joint_family",
+      "city_tier": "tier_1",
+      "service_category": "geyser",
+      "lifecycle_stage": "new_need_arises",
+      "alternative_used": "society_group",
+      "time_to_next_need": "never",
+      "outcome": "lapsed_diy",
+      "theme_ids": [
+        "category_amnesia"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": true
+    },
+    {
+      "id": "ITEM-004",
+      "source_id": "trustpilot",
+      "date": "2026-04-04",
+      "text": "Sample: Saved the UC technician number on WhatsApp because he already knows our geyser setup.",
+      "url": null,
+      "rating": 4,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_2",
+      "service_category": "chimney",
+      "lifecycle_stage": "off_platform_lapse",
+      "alternative_used": "diy_postponed",
+      "time_to_next_need": "within_90d",
+      "outcome": "still_healthy",
+      "theme_ids": [
+        "local_lock_in"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": true
+    },
+    {
+      "id": "ITEM-005",
+      "source_id": "reddit_india",
+      "date": "2026-05-05",
+      "text": "Sample: RO filter chokes every 5 months, wish the app tracked when the sediment filter was last changed.",
+      "url": null,
+      "rating": 5,
+      "household_type": "small_family",
+      "city_tier": "tier_1",
+      "service_category": "deep_clean",
+      "lifecycle_stage": "upkeep_due",
+      "alternative_used": "never_needed",
+      "time_to_next_need": "over_90d",
+      "outcome": "repeated_uc",
+      "theme_ids": [
+        "preventive_upkeep"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": true
+    },
+    {
+      "id": "ITEM-006",
+      "source_id": "reddit_blr",
+      "date": "2026-06-06",
+      "text": "Sample: Chote routine repairs ke liye local technician ko call kar lete hain, par major services ke liye UC reliable hai.",
+      "url": null,
+      "rating": 1,
+      "household_type": "joint_family",
+      "city_tier": "tier_2",
+      "service_category": "salon",
+      "lifecycle_stage": "memory_fades",
+      "alternative_used": "uc_app",
+      "time_to_next_need": "never",
+      "outcome": "lapsed_local",
+      "theme_ids": [
+        "memory_gap"
+      ],
+      "weight": 0.4,
+      "ai_confidence": 0.92,
+      "human_reviewed": true
+    },
+    {
+      "id": "ITEM-007",
+      "source_id": "reddit_del",
+      "date": "2026-07-07",
+      "text": "Sample: AC service ke baad life sorted thi, badme zyada dhyan nahi diya. Summer se pehle reminder milta toh sahi rehta.",
+      "url": null,
+      "rating": 4,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_1",
+      "service_category": "plumbing",
+      "lifecycle_stage": "new_need_arises",
+      "alternative_used": "local_pro_whatsapp",
+      "time_to_next_need": "within_90d",
+      "outcome": "lapsed_diy",
+      "theme_ids": [
+        "category_amnesia"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": true
+    },
+    {
+      "id": "ITEM-008",
+      "source_id": "reddit_mum",
+      "date": "2026-08-08",
+      "text": "Sample: App only shows Split AC Service. No note of whether R32 gas was topped up or just coils were washed.",
+      "url": null,
+      "rating": 5,
+      "household_type": "small_family",
+      "city_tier": "tier_2",
+      "service_category": "electrical",
+      "lifecycle_stage": "off_platform_lapse",
+      "alternative_used": "society_group",
+      "time_to_next_need": "over_90d",
+      "outcome": "still_healthy",
+      "theme_ids": [
+        "local_lock_in"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": true
+    },
+    {
+      "id": "ITEM-009",
+      "source_id": "play_store",
+      "date": "2026-09-09",
+      "text": "Sample: Used UC for salon, then asked our society RWA group for washing machine repair.",
+      "url": null,
+      "rating": 5,
+      "household_type": "joint_family",
+      "city_tier": "tier_1",
+      "service_category": "split_ac",
+      "lifecycle_stage": "upkeep_due",
+      "alternative_used": "diy_postponed",
+      "time_to_next_need": "never",
+      "outcome": "repeated_uc",
+      "theme_ids": [
+        "preventive_upkeep"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": true
+    },
+    {
+      "id": "ITEM-010",
+      "source_id": "app_store",
+      "date": "2026-10-10",
+      "text": "Sample: Saved the UC technician number on WhatsApp because he already knows our geyser setup.",
+      "url": null,
+      "rating": 4,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_2",
+      "service_category": "ro_purifier",
+      "lifecycle_stage": "memory_fades",
+      "alternative_used": "never_needed",
+      "time_to_next_need": "within_90d",
+      "outcome": "lapsed_local",
+      "theme_ids": [
+        "memory_gap"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": true
+    },
+    {
+      "id": "ITEM-011",
+      "source_id": "youtube",
+      "date": "2026-11-11",
+      "text": "Sample: RO filter chokes every 5 months, wish the app tracked when the sediment filter was last changed.",
+      "url": null,
+      "rating": 1,
+      "household_type": "small_family",
+      "city_tier": "tier_1",
+      "service_category": "geyser",
+      "lifecycle_stage": "new_need_arises",
+      "alternative_used": "uc_app",
+      "time_to_next_need": "over_90d",
+      "outcome": "lapsed_diy",
+      "theme_ids": [
+        "category_amnesia"
+      ],
+      "weight": 0.4,
+      "ai_confidence": 0.92,
+      "human_reviewed": true
+    },
+    {
+      "id": "ITEM-012",
+      "source_id": "trustpilot",
+      "date": "2026-01-12",
+      "text": "Sample: Chote routine repairs ke liye local technician ko call kar lete hain, par major services ke liye UC reliable hai.",
+      "url": null,
+      "rating": 5,
+      "household_type": "joint_family",
+      "city_tier": "tier_2",
+      "service_category": "chimney",
+      "lifecycle_stage": "off_platform_lapse",
+      "alternative_used": "local_pro_whatsapp",
+      "time_to_next_need": "never",
+      "outcome": "still_healthy",
+      "theme_ids": [
+        "local_lock_in"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": true
+    },
+    {
+      "id": "ITEM-013",
+      "source_id": "reddit_india",
+      "date": "2026-02-13",
+      "text": "Sample: AC service ke baad life sorted thi, badme zyada dhyan nahi diya. Summer se pehle reminder milta toh sahi rehta.",
+      "url": null,
+      "rating": 4,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_1",
+      "service_category": "deep_clean",
+      "lifecycle_stage": "upkeep_due",
+      "alternative_used": "society_group",
+      "time_to_next_need": "within_90d",
+      "outcome": "repeated_uc",
+      "theme_ids": [
+        "preventive_upkeep"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": true
+    },
+    {
+      "id": "ITEM-014",
+      "source_id": "reddit_blr",
+      "date": "2026-03-14",
+      "text": "Sample: App only shows Split AC Service. No note of whether R32 gas was topped up or just coils were washed.",
+      "url": null,
+      "rating": 5,
+      "household_type": "small_family",
+      "city_tier": "tier_2",
+      "service_category": "salon",
+      "lifecycle_stage": "memory_fades",
+      "alternative_used": "diy_postponed",
+      "time_to_next_need": "over_90d",
+      "outcome": "lapsed_local",
+      "theme_ids": [
+        "memory_gap"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": true
+    },
+    {
+      "id": "ITEM-015",
+      "source_id": "reddit_del",
+      "date": "2026-04-15",
+      "text": "Sample: Used UC for salon, then asked our society RWA group for washing machine repair.",
+      "url": null,
+      "rating": 5,
+      "household_type": "joint_family",
+      "city_tier": "tier_1",
+      "service_category": "plumbing",
+      "lifecycle_stage": "new_need_arises",
+      "alternative_used": "never_needed",
+      "time_to_next_need": "never",
+      "outcome": "lapsed_diy",
+      "theme_ids": [
+        "category_amnesia"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": true
+    },
+    {
+      "id": "ITEM-016",
+      "source_id": "reddit_mum",
+      "date": "2026-05-16",
+      "text": "Sample: Saved the UC technician number on WhatsApp because he already knows our geyser setup.",
+      "url": null,
+      "rating": 1,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_2",
+      "service_category": "electrical",
+      "lifecycle_stage": "off_platform_lapse",
+      "alternative_used": "uc_app",
+      "time_to_next_need": "within_90d",
+      "outcome": "still_healthy",
+      "theme_ids": [
+        "local_lock_in"
+      ],
+      "weight": 0.4,
+      "ai_confidence": 0.92,
+      "human_reviewed": true
+    },
+    {
+      "id": "ITEM-017",
+      "source_id": "play_store",
+      "date": "2026-06-17",
+      "text": "Sample: RO filter chokes every 5 months, wish the app tracked when the sediment filter was last changed.",
+      "url": null,
+      "rating": 5,
+      "household_type": "small_family",
+      "city_tier": "tier_1",
+      "service_category": "split_ac",
+      "lifecycle_stage": "upkeep_due",
+      "alternative_used": "local_pro_whatsapp",
+      "time_to_next_need": "over_90d",
+      "outcome": "repeated_uc",
+      "theme_ids": [
+        "preventive_upkeep"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": true
+    },
+    {
+      "id": "ITEM-018",
+      "source_id": "app_store",
+      "date": "2026-07-18",
+      "text": "Sample: Chote routine repairs ke liye local technician ko call kar lete hain, par major services ke liye UC reliable hai.",
+      "url": null,
+      "rating": 5,
+      "household_type": "joint_family",
+      "city_tier": "tier_2",
+      "service_category": "ro_purifier",
+      "lifecycle_stage": "memory_fades",
+      "alternative_used": "society_group",
+      "time_to_next_need": "never",
+      "outcome": "lapsed_local",
+      "theme_ids": [
+        "memory_gap"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": true
+    },
+    {
+      "id": "ITEM-019",
+      "source_id": "youtube",
+      "date": "2026-08-19",
+      "text": "Sample: AC service ke baad life sorted thi, badme zyada dhyan nahi diya. Summer se pehle reminder milta toh sahi rehta.",
+      "url": null,
+      "rating": 4,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_1",
+      "service_category": "geyser",
+      "lifecycle_stage": "new_need_arises",
+      "alternative_used": "diy_postponed",
+      "time_to_next_need": "within_90d",
+      "outcome": "lapsed_diy",
+      "theme_ids": [
+        "category_amnesia"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": true
+    },
+    {
+      "id": "ITEM-020",
+      "source_id": "trustpilot",
+      "date": "2026-09-20",
+      "text": "Sample: App only shows Split AC Service. No note of whether R32 gas was topped up or just coils were washed.",
+      "url": null,
+      "rating": 5,
+      "household_type": "small_family",
+      "city_tier": "tier_2",
+      "service_category": "chimney",
+      "lifecycle_stage": "off_platform_lapse",
+      "alternative_used": "never_needed",
+      "time_to_next_need": "over_90d",
+      "outcome": "still_healthy",
+      "theme_ids": [
+        "local_lock_in"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": true
+    },
+    {
+      "id": "ITEM-021",
+      "source_id": "reddit_india",
+      "date": "2026-10-21",
+      "text": "Sample: Used UC for salon, then asked our society RWA group for washing machine repair.",
+      "url": null,
+      "rating": 1,
+      "household_type": "joint_family",
+      "city_tier": "tier_1",
+      "service_category": "deep_clean",
+      "lifecycle_stage": "upkeep_due",
+      "alternative_used": "uc_app",
+      "time_to_next_need": "never",
+      "outcome": "repeated_uc",
+      "theme_ids": [
+        "preventive_upkeep"
+      ],
+      "weight": 0.4,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-022",
+      "source_id": "reddit_blr",
+      "date": "2026-11-22",
+      "text": "Sample: Saved the UC technician number on WhatsApp because he already knows our geyser setup.",
+      "url": null,
+      "rating": 4,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_2",
+      "service_category": "salon",
+      "lifecycle_stage": "memory_fades",
+      "alternative_used": "local_pro_whatsapp",
+      "time_to_next_need": "within_90d",
+      "outcome": "lapsed_local",
+      "theme_ids": [
+        "memory_gap"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-023",
+      "source_id": "reddit_del",
+      "date": "2026-01-23",
+      "text": "Sample: RO filter chokes every 5 months, wish the app tracked when the sediment filter was last changed.",
+      "url": null,
+      "rating": 5,
+      "household_type": "small_family",
+      "city_tier": "tier_1",
+      "service_category": "plumbing",
+      "lifecycle_stage": "new_need_arises",
+      "alternative_used": "society_group",
+      "time_to_next_need": "over_90d",
+      "outcome": "lapsed_diy",
+      "theme_ids": [
+        "category_amnesia"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-024",
+      "source_id": "reddit_mum",
+      "date": "2026-02-24",
+      "text": "Sample: Chote routine repairs ke liye local technician ko call kar lete hain, par major services ke liye UC reliable hai.",
+      "url": null,
+      "rating": 5,
+      "household_type": "joint_family",
+      "city_tier": "tier_2",
+      "service_category": "electrical",
+      "lifecycle_stage": "off_platform_lapse",
+      "alternative_used": "diy_postponed",
+      "time_to_next_need": "never",
+      "outcome": "still_healthy",
+      "theme_ids": [
+        "local_lock_in"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-025",
+      "source_id": "play_store",
+      "date": "2026-03-25",
+      "text": "Sample: AC service ke baad life sorted thi, badme zyada dhyan nahi diya. Summer se pehle reminder milta toh sahi rehta.",
+      "url": null,
+      "rating": 4,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_1",
+      "service_category": "split_ac",
+      "lifecycle_stage": "upkeep_due",
+      "alternative_used": "never_needed",
+      "time_to_next_need": "within_90d",
+      "outcome": "repeated_uc",
+      "theme_ids": [
+        "preventive_upkeep"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-026",
+      "source_id": "app_store",
+      "date": "2026-04-26",
+      "text": "Sample: App only shows Split AC Service. No note of whether R32 gas was topped up or just coils were washed.",
+      "url": null,
+      "rating": 1,
+      "household_type": "small_family",
+      "city_tier": "tier_2",
+      "service_category": "ro_purifier",
+      "lifecycle_stage": "memory_fades",
+      "alternative_used": "uc_app",
+      "time_to_next_need": "over_90d",
+      "outcome": "lapsed_local",
+      "theme_ids": [
+        "memory_gap"
+      ],
+      "weight": 0.4,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-027",
+      "source_id": "youtube",
+      "date": "2026-05-27",
+      "text": "Sample: Used UC for salon, then asked our society RWA group for washing machine repair.",
+      "url": null,
+      "rating": 5,
+      "household_type": "joint_family",
+      "city_tier": "tier_1",
+      "service_category": "geyser",
+      "lifecycle_stage": "new_need_arises",
+      "alternative_used": "local_pro_whatsapp",
+      "time_to_next_need": "never",
+      "outcome": "lapsed_diy",
+      "theme_ids": [
+        "category_amnesia"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-028",
+      "source_id": "trustpilot",
+      "date": "2026-06-01",
+      "text": "Sample: Saved the UC technician number on WhatsApp because he already knows our geyser setup.",
+      "url": null,
+      "rating": 4,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_2",
+      "service_category": "chimney",
+      "lifecycle_stage": "off_platform_lapse",
+      "alternative_used": "society_group",
+      "time_to_next_need": "within_90d",
+      "outcome": "still_healthy",
+      "theme_ids": [
+        "local_lock_in"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-029",
+      "source_id": "reddit_india",
+      "date": "2026-07-02",
+      "text": "Sample: RO filter chokes every 5 months, wish the app tracked when the sediment filter was last changed.",
+      "url": null,
+      "rating": 5,
+      "household_type": "small_family",
+      "city_tier": "tier_1",
+      "service_category": "deep_clean",
+      "lifecycle_stage": "upkeep_due",
+      "alternative_used": "diy_postponed",
+      "time_to_next_need": "over_90d",
+      "outcome": "repeated_uc",
+      "theme_ids": [
+        "preventive_upkeep"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-030",
+      "source_id": "reddit_blr",
+      "date": "2026-08-03",
+      "text": "Sample: Chote routine repairs ke liye local technician ko call kar lete hain, par major services ke liye UC reliable hai.",
+      "url": null,
+      "rating": 5,
+      "household_type": "joint_family",
+      "city_tier": "tier_2",
+      "service_category": "salon",
+      "lifecycle_stage": "memory_fades",
+      "alternative_used": "never_needed",
+      "time_to_next_need": "never",
+      "outcome": "lapsed_local",
+      "theme_ids": [
+        "memory_gap"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-031",
+      "source_id": "reddit_del",
+      "date": "2026-09-04",
+      "text": "Sample: AC service ke baad life sorted thi, badme zyada dhyan nahi diya. Summer se pehle reminder milta toh sahi rehta.",
+      "url": null,
+      "rating": 1,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_1",
+      "service_category": "plumbing",
+      "lifecycle_stage": "new_need_arises",
+      "alternative_used": "uc_app",
+      "time_to_next_need": "within_90d",
+      "outcome": "lapsed_diy",
+      "theme_ids": [
+        "category_amnesia"
+      ],
+      "weight": 0.4,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-032",
+      "source_id": "reddit_mum",
+      "date": "2026-10-05",
+      "text": "Sample: App only shows Split AC Service. No note of whether R32 gas was topped up or just coils were washed.",
+      "url": null,
+      "rating": 5,
+      "household_type": "small_family",
+      "city_tier": "tier_2",
+      "service_category": "electrical",
+      "lifecycle_stage": "off_platform_lapse",
+      "alternative_used": "local_pro_whatsapp",
+      "time_to_next_need": "over_90d",
+      "outcome": "still_healthy",
+      "theme_ids": [
+        "local_lock_in"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-033",
+      "source_id": "play_store",
+      "date": "2026-11-06",
+      "text": "Sample: Used UC for salon, then asked our society RWA group for washing machine repair.",
+      "url": null,
+      "rating": 5,
+      "household_type": "joint_family",
+      "city_tier": "tier_1",
+      "service_category": "split_ac",
+      "lifecycle_stage": "upkeep_due",
+      "alternative_used": "society_group",
+      "time_to_next_need": "never",
+      "outcome": "repeated_uc",
+      "theme_ids": [
+        "preventive_upkeep"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-034",
+      "source_id": "app_store",
+      "date": "2026-01-07",
+      "text": "Sample: Saved the UC technician number on WhatsApp because he already knows our geyser setup.",
+      "url": null,
+      "rating": 4,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_2",
+      "service_category": "ro_purifier",
+      "lifecycle_stage": "memory_fades",
+      "alternative_used": "diy_postponed",
+      "time_to_next_need": "within_90d",
+      "outcome": "lapsed_local",
+      "theme_ids": [
+        "memory_gap"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-035",
+      "source_id": "youtube",
+      "date": "2026-02-08",
+      "text": "Sample: RO filter chokes every 5 months, wish the app tracked when the sediment filter was last changed.",
+      "url": null,
+      "rating": 5,
+      "household_type": "small_family",
+      "city_tier": "tier_1",
+      "service_category": "geyser",
+      "lifecycle_stage": "new_need_arises",
+      "alternative_used": "never_needed",
+      "time_to_next_need": "over_90d",
+      "outcome": "lapsed_diy",
+      "theme_ids": [
+        "category_amnesia"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-036",
+      "source_id": "trustpilot",
+      "date": "2026-03-09",
+      "text": "Sample: Chote routine repairs ke liye local technician ko call kar lete hain, par major services ke liye UC reliable hai.",
+      "url": null,
+      "rating": 1,
+      "household_type": "joint_family",
+      "city_tier": "tier_2",
+      "service_category": "chimney",
+      "lifecycle_stage": "off_platform_lapse",
+      "alternative_used": "uc_app",
+      "time_to_next_need": "never",
+      "outcome": "still_healthy",
+      "theme_ids": [
+        "local_lock_in"
+      ],
+      "weight": 0.4,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-037",
+      "source_id": "reddit_india",
+      "date": "2026-04-10",
+      "text": "Sample: AC service ke baad life sorted thi, badme zyada dhyan nahi diya. Summer se pehle reminder milta toh sahi rehta.",
+      "url": null,
+      "rating": 4,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_1",
+      "service_category": "deep_clean",
+      "lifecycle_stage": "upkeep_due",
+      "alternative_used": "local_pro_whatsapp",
+      "time_to_next_need": "within_90d",
+      "outcome": "repeated_uc",
+      "theme_ids": [
+        "preventive_upkeep"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-038",
+      "source_id": "reddit_blr",
+      "date": "2026-05-11",
+      "text": "Sample: App only shows Split AC Service. No note of whether R32 gas was topped up or just coils were washed.",
+      "url": null,
+      "rating": 5,
+      "household_type": "small_family",
+      "city_tier": "tier_2",
+      "service_category": "salon",
+      "lifecycle_stage": "memory_fades",
+      "alternative_used": "society_group",
+      "time_to_next_need": "over_90d",
+      "outcome": "lapsed_local",
+      "theme_ids": [
+        "memory_gap"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-039",
+      "source_id": "reddit_del",
+      "date": "2026-06-12",
+      "text": "Sample: Used UC for salon, then asked our society RWA group for washing machine repair.",
+      "url": null,
+      "rating": 5,
+      "household_type": "joint_family",
+      "city_tier": "tier_1",
+      "service_category": "plumbing",
+      "lifecycle_stage": "new_need_arises",
+      "alternative_used": "diy_postponed",
+      "time_to_next_need": "never",
+      "outcome": "lapsed_diy",
+      "theme_ids": [
+        "category_amnesia"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-040",
+      "source_id": "reddit_mum",
+      "date": "2026-07-13",
+      "text": "Sample: Saved the UC technician number on WhatsApp because he already knows our geyser setup.",
+      "url": null,
+      "rating": 4,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_2",
+      "service_category": "electrical",
+      "lifecycle_stage": "off_platform_lapse",
+      "alternative_used": "never_needed",
+      "time_to_next_need": "within_90d",
+      "outcome": "still_healthy",
+      "theme_ids": [
+        "local_lock_in"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-041",
+      "source_id": "play_store",
+      "date": "2026-08-14",
+      "text": "Sample: RO filter chokes every 5 months, wish the app tracked when the sediment filter was last changed.",
+      "url": null,
+      "rating": 1,
+      "household_type": "small_family",
+      "city_tier": "tier_1",
+      "service_category": "split_ac",
+      "lifecycle_stage": "upkeep_due",
+      "alternative_used": "uc_app",
+      "time_to_next_need": "over_90d",
+      "outcome": "repeated_uc",
+      "theme_ids": [
+        "preventive_upkeep"
+      ],
+      "weight": 0.4,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-042",
+      "source_id": "app_store",
+      "date": "2026-09-15",
+      "text": "Sample: Chote routine repairs ke liye local technician ko call kar lete hain, par major services ke liye UC reliable hai.",
+      "url": null,
+      "rating": 5,
+      "household_type": "joint_family",
+      "city_tier": "tier_2",
+      "service_category": "ro_purifier",
+      "lifecycle_stage": "memory_fades",
+      "alternative_used": "local_pro_whatsapp",
+      "time_to_next_need": "never",
+      "outcome": "lapsed_local",
+      "theme_ids": [
+        "memory_gap"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-043",
+      "source_id": "youtube",
+      "date": "2026-10-16",
+      "text": "Sample: AC service ke baad life sorted thi, badme zyada dhyan nahi diya. Summer se pehle reminder milta toh sahi rehta.",
+      "url": null,
+      "rating": 4,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_1",
+      "service_category": "geyser",
+      "lifecycle_stage": "new_need_arises",
+      "alternative_used": "society_group",
+      "time_to_next_need": "within_90d",
+      "outcome": "lapsed_diy",
+      "theme_ids": [
+        "category_amnesia"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-044",
+      "source_id": "trustpilot",
+      "date": "2026-11-17",
+      "text": "Sample: App only shows Split AC Service. No note of whether R32 gas was topped up or just coils were washed.",
+      "url": null,
+      "rating": 5,
+      "household_type": "small_family",
+      "city_tier": "tier_2",
+      "service_category": "chimney",
+      "lifecycle_stage": "off_platform_lapse",
+      "alternative_used": "diy_postponed",
+      "time_to_next_need": "over_90d",
+      "outcome": "still_healthy",
+      "theme_ids": [
+        "local_lock_in"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-045",
+      "source_id": "reddit_india",
+      "date": "2026-01-18",
+      "text": "Sample: Used UC for salon, then asked our society RWA group for washing machine repair.",
+      "url": null,
+      "rating": 5,
+      "household_type": "joint_family",
+      "city_tier": "tier_1",
+      "service_category": "deep_clean",
+      "lifecycle_stage": "upkeep_due",
+      "alternative_used": "never_needed",
+      "time_to_next_need": "never",
+      "outcome": "repeated_uc",
+      "theme_ids": [
+        "preventive_upkeep"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-046",
+      "source_id": "reddit_blr",
+      "date": "2026-02-19",
+      "text": "Sample: Saved the UC technician number on WhatsApp because he already knows our geyser setup.",
+      "url": null,
+      "rating": 1,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_2",
+      "service_category": "salon",
+      "lifecycle_stage": "memory_fades",
+      "alternative_used": "uc_app",
+      "time_to_next_need": "within_90d",
+      "outcome": "lapsed_local",
+      "theme_ids": [
+        "memory_gap"
+      ],
+      "weight": 0.4,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-047",
+      "source_id": "reddit_del",
+      "date": "2026-03-20",
+      "text": "Sample: RO filter chokes every 5 months, wish the app tracked when the sediment filter was last changed.",
+      "url": null,
+      "rating": 5,
+      "household_type": "small_family",
+      "city_tier": "tier_1",
+      "service_category": "plumbing",
+      "lifecycle_stage": "new_need_arises",
+      "alternative_used": "local_pro_whatsapp",
+      "time_to_next_need": "over_90d",
+      "outcome": "lapsed_diy",
+      "theme_ids": [
+        "category_amnesia"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-048",
+      "source_id": "reddit_mum",
+      "date": "2026-04-21",
+      "text": "Sample: Chote routine repairs ke liye local technician ko call kar lete hain, par major services ke liye UC reliable hai.",
+      "url": null,
+      "rating": 5,
+      "household_type": "joint_family",
+      "city_tier": "tier_2",
+      "service_category": "electrical",
+      "lifecycle_stage": "off_platform_lapse",
+      "alternative_used": "society_group",
+      "time_to_next_need": "never",
+      "outcome": "still_healthy",
+      "theme_ids": [
+        "local_lock_in"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-049",
+      "source_id": "play_store",
+      "date": "2026-05-22",
+      "text": "Sample: AC service ke baad life sorted thi, badme zyada dhyan nahi diya. Summer se pehle reminder milta toh sahi rehta.",
+      "url": null,
+      "rating": 4,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_1",
+      "service_category": "split_ac",
+      "lifecycle_stage": "upkeep_due",
+      "alternative_used": "diy_postponed",
+      "time_to_next_need": "within_90d",
+      "outcome": "repeated_uc",
+      "theme_ids": [
+        "preventive_upkeep"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-050",
+      "source_id": "app_store",
+      "date": "2026-06-23",
+      "text": "Sample: App only shows Split AC Service. No note of whether R32 gas was topped up or just coils were washed.",
+      "url": null,
+      "rating": 5,
+      "household_type": "small_family",
+      "city_tier": "tier_2",
+      "service_category": "ro_purifier",
+      "lifecycle_stage": "memory_fades",
+      "alternative_used": "never_needed",
+      "time_to_next_need": "over_90d",
+      "outcome": "lapsed_local",
+      "theme_ids": [
+        "memory_gap"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-051",
+      "source_id": "youtube",
+      "date": "2026-07-24",
+      "text": "Sample: Used UC for salon, then asked our society RWA group for washing machine repair.",
+      "url": null,
+      "rating": 1,
+      "household_type": "joint_family",
+      "city_tier": "tier_1",
+      "service_category": "geyser",
+      "lifecycle_stage": "new_need_arises",
+      "alternative_used": "uc_app",
+      "time_to_next_need": "never",
+      "outcome": "lapsed_diy",
+      "theme_ids": [
+        "category_amnesia"
+      ],
+      "weight": 0.4,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-052",
+      "source_id": "trustpilot",
+      "date": "2026-08-25",
+      "text": "Sample: Saved the UC technician number on WhatsApp because he already knows our geyser setup.",
+      "url": null,
+      "rating": 4,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_2",
+      "service_category": "chimney",
+      "lifecycle_stage": "off_platform_lapse",
+      "alternative_used": "local_pro_whatsapp",
+      "time_to_next_need": "within_90d",
+      "outcome": "still_healthy",
+      "theme_ids": [
+        "local_lock_in"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-053",
+      "source_id": "reddit_india",
+      "date": "2026-09-26",
+      "text": "Sample: RO filter chokes every 5 months, wish the app tracked when the sediment filter was last changed.",
+      "url": null,
+      "rating": 5,
+      "household_type": "small_family",
+      "city_tier": "tier_1",
+      "service_category": "deep_clean",
+      "lifecycle_stage": "upkeep_due",
+      "alternative_used": "society_group",
+      "time_to_next_need": "over_90d",
+      "outcome": "repeated_uc",
+      "theme_ids": [
+        "preventive_upkeep"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-054",
+      "source_id": "reddit_blr",
+      "date": "2026-10-27",
+      "text": "Sample: Chote routine repairs ke liye local technician ko call kar lete hain, par major services ke liye UC reliable hai.",
+      "url": null,
+      "rating": 5,
+      "household_type": "joint_family",
+      "city_tier": "tier_2",
+      "service_category": "salon",
+      "lifecycle_stage": "memory_fades",
+      "alternative_used": "diy_postponed",
+      "time_to_next_need": "never",
+      "outcome": "lapsed_local",
+      "theme_ids": [
+        "memory_gap"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-055",
+      "source_id": "reddit_del",
+      "date": "2026-11-01",
+      "text": "Sample: AC service ke baad life sorted thi, badme zyada dhyan nahi diya. Summer se pehle reminder milta toh sahi rehta.",
+      "url": null,
+      "rating": 4,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_1",
+      "service_category": "plumbing",
+      "lifecycle_stage": "new_need_arises",
+      "alternative_used": "never_needed",
+      "time_to_next_need": "within_90d",
+      "outcome": "lapsed_diy",
+      "theme_ids": [
+        "category_amnesia"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-056",
+      "source_id": "reddit_mum",
+      "date": "2026-01-02",
+      "text": "Sample: App only shows Split AC Service. No note of whether R32 gas was topped up or just coils were washed.",
+      "url": null,
+      "rating": 1,
+      "household_type": "small_family",
+      "city_tier": "tier_2",
+      "service_category": "electrical",
+      "lifecycle_stage": "off_platform_lapse",
+      "alternative_used": "uc_app",
+      "time_to_next_need": "over_90d",
+      "outcome": "still_healthy",
+      "theme_ids": [
+        "local_lock_in"
+      ],
+      "weight": 0.4,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-057",
+      "source_id": "play_store",
+      "date": "2026-02-03",
+      "text": "Sample: Used UC for salon, then asked our society RWA group for washing machine repair.",
+      "url": null,
+      "rating": 5,
+      "household_type": "joint_family",
+      "city_tier": "tier_1",
+      "service_category": "split_ac",
+      "lifecycle_stage": "upkeep_due",
+      "alternative_used": "local_pro_whatsapp",
+      "time_to_next_need": "never",
+      "outcome": "repeated_uc",
+      "theme_ids": [
+        "preventive_upkeep"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-058",
+      "source_id": "app_store",
+      "date": "2026-03-04",
+      "text": "Sample: Saved the UC technician number on WhatsApp because he already knows our geyser setup.",
+      "url": null,
+      "rating": 4,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_2",
+      "service_category": "ro_purifier",
+      "lifecycle_stage": "memory_fades",
+      "alternative_used": "society_group",
+      "time_to_next_need": "within_90d",
+      "outcome": "lapsed_local",
+      "theme_ids": [
+        "memory_gap"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-059",
+      "source_id": "youtube",
+      "date": "2026-04-05",
+      "text": "Sample: RO filter chokes every 5 months, wish the app tracked when the sediment filter was last changed.",
+      "url": null,
+      "rating": 5,
+      "household_type": "small_family",
+      "city_tier": "tier_1",
+      "service_category": "geyser",
+      "lifecycle_stage": "new_need_arises",
+      "alternative_used": "diy_postponed",
+      "time_to_next_need": "over_90d",
+      "outcome": "lapsed_diy",
+      "theme_ids": [
+        "category_amnesia"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-060",
+      "source_id": "trustpilot",
+      "date": "2026-05-06",
+      "text": "Sample: Chote routine repairs ke liye local technician ko call kar lete hain, par major services ke liye UC reliable hai.",
+      "url": null,
+      "rating": 5,
+      "household_type": "joint_family",
+      "city_tier": "tier_2",
+      "service_category": "chimney",
+      "lifecycle_stage": "off_platform_lapse",
+      "alternative_used": "never_needed",
+      "time_to_next_need": "never",
+      "outcome": "still_healthy",
+      "theme_ids": [
+        "local_lock_in"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-061",
+      "source_id": "reddit_india",
+      "date": "2026-06-07",
+      "text": "Sample: AC service ke baad life sorted thi, badme zyada dhyan nahi diya. Summer se pehle reminder milta toh sahi rehta.",
+      "url": null,
+      "rating": 1,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_1",
+      "service_category": "deep_clean",
+      "lifecycle_stage": "upkeep_due",
+      "alternative_used": "uc_app",
+      "time_to_next_need": "within_90d",
+      "outcome": "repeated_uc",
+      "theme_ids": [
+        "preventive_upkeep"
+      ],
+      "weight": 0.4,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-062",
+      "source_id": "reddit_blr",
+      "date": "2026-07-08",
+      "text": "Sample: App only shows Split AC Service. No note of whether R32 gas was topped up or just coils were washed.",
+      "url": null,
+      "rating": 5,
+      "household_type": "small_family",
+      "city_tier": "tier_2",
+      "service_category": "salon",
+      "lifecycle_stage": "memory_fades",
+      "alternative_used": "local_pro_whatsapp",
+      "time_to_next_need": "over_90d",
+      "outcome": "lapsed_local",
+      "theme_ids": [
+        "memory_gap"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-063",
+      "source_id": "reddit_del",
+      "date": "2026-08-09",
+      "text": "Sample: Used UC for salon, then asked our society RWA group for washing machine repair.",
+      "url": null,
+      "rating": 5,
+      "household_type": "joint_family",
+      "city_tier": "tier_1",
+      "service_category": "plumbing",
+      "lifecycle_stage": "new_need_arises",
+      "alternative_used": "society_group",
+      "time_to_next_need": "never",
+      "outcome": "lapsed_diy",
+      "theme_ids": [
+        "category_amnesia"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-064",
+      "source_id": "reddit_mum",
+      "date": "2026-09-10",
+      "text": "Sample: Saved the UC technician number on WhatsApp because he already knows our geyser setup.",
+      "url": null,
+      "rating": 4,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_2",
+      "service_category": "electrical",
+      "lifecycle_stage": "off_platform_lapse",
+      "alternative_used": "diy_postponed",
+      "time_to_next_need": "within_90d",
+      "outcome": "still_healthy",
+      "theme_ids": [
+        "local_lock_in"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-065",
+      "source_id": "play_store",
+      "date": "2026-10-11",
+      "text": "Sample: RO filter chokes every 5 months, wish the app tracked when the sediment filter was last changed.",
+      "url": null,
+      "rating": 5,
+      "household_type": "small_family",
+      "city_tier": "tier_1",
+      "service_category": "split_ac",
+      "lifecycle_stage": "upkeep_due",
+      "alternative_used": "never_needed",
+      "time_to_next_need": "over_90d",
+      "outcome": "repeated_uc",
+      "theme_ids": [
+        "preventive_upkeep"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-066",
+      "source_id": "app_store",
+      "date": "2026-11-12",
+      "text": "Sample: Chote routine repairs ke liye local technician ko call kar lete hain, par major services ke liye UC reliable hai.",
+      "url": null,
+      "rating": 1,
+      "household_type": "joint_family",
+      "city_tier": "tier_2",
+      "service_category": "ro_purifier",
+      "lifecycle_stage": "memory_fades",
+      "alternative_used": "uc_app",
+      "time_to_next_need": "never",
+      "outcome": "lapsed_local",
+      "theme_ids": [
+        "memory_gap"
+      ],
+      "weight": 0.4,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-067",
+      "source_id": "youtube",
+      "date": "2026-01-13",
+      "text": "Sample: AC service ke baad life sorted thi, badme zyada dhyan nahi diya. Summer se pehle reminder milta toh sahi rehta.",
+      "url": null,
+      "rating": 4,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_1",
+      "service_category": "geyser",
+      "lifecycle_stage": "new_need_arises",
+      "alternative_used": "local_pro_whatsapp",
+      "time_to_next_need": "within_90d",
+      "outcome": "lapsed_diy",
+      "theme_ids": [
+        "category_amnesia"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-068",
+      "source_id": "trustpilot",
+      "date": "2026-02-14",
+      "text": "Sample: App only shows Split AC Service. No note of whether R32 gas was topped up or just coils were washed.",
+      "url": null,
+      "rating": 5,
+      "household_type": "small_family",
+      "city_tier": "tier_2",
+      "service_category": "chimney",
+      "lifecycle_stage": "off_platform_lapse",
+      "alternative_used": "society_group",
+      "time_to_next_need": "over_90d",
+      "outcome": "still_healthy",
+      "theme_ids": [
+        "local_lock_in"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-069",
+      "source_id": "reddit_india",
+      "date": "2026-03-15",
+      "text": "Sample: Used UC for salon, then asked our society RWA group for washing machine repair.",
+      "url": null,
+      "rating": 5,
+      "household_type": "joint_family",
+      "city_tier": "tier_1",
+      "service_category": "deep_clean",
+      "lifecycle_stage": "upkeep_due",
+      "alternative_used": "diy_postponed",
+      "time_to_next_need": "never",
+      "outcome": "repeated_uc",
+      "theme_ids": [
+        "preventive_upkeep"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-070",
+      "source_id": "reddit_blr",
+      "date": "2026-04-16",
+      "text": "Sample: Saved the UC technician number on WhatsApp because he already knows our geyser setup.",
+      "url": null,
+      "rating": 4,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_2",
+      "service_category": "salon",
+      "lifecycle_stage": "memory_fades",
+      "alternative_used": "never_needed",
+      "time_to_next_need": "within_90d",
+      "outcome": "lapsed_local",
+      "theme_ids": [
+        "memory_gap"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-071",
+      "source_id": "reddit_del",
+      "date": "2026-05-17",
+      "text": "Sample: RO filter chokes every 5 months, wish the app tracked when the sediment filter was last changed.",
+      "url": null,
+      "rating": 1,
+      "household_type": "small_family",
+      "city_tier": "tier_1",
+      "service_category": "plumbing",
+      "lifecycle_stage": "new_need_arises",
+      "alternative_used": "uc_app",
+      "time_to_next_need": "over_90d",
+      "outcome": "lapsed_diy",
+      "theme_ids": [
+        "category_amnesia"
+      ],
+      "weight": 0.4,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-072",
+      "source_id": "reddit_mum",
+      "date": "2026-06-18",
+      "text": "Sample: Chote routine repairs ke liye local technician ko call kar lete hain, par major services ke liye UC reliable hai.",
+      "url": null,
+      "rating": 5,
+      "household_type": "joint_family",
+      "city_tier": "tier_2",
+      "service_category": "electrical",
+      "lifecycle_stage": "off_platform_lapse",
+      "alternative_used": "local_pro_whatsapp",
+      "time_to_next_need": "never",
+      "outcome": "still_healthy",
+      "theme_ids": [
+        "local_lock_in"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-073",
+      "source_id": "play_store",
+      "date": "2026-07-19",
+      "text": "Sample: AC service ke baad life sorted thi, badme zyada dhyan nahi diya. Summer se pehle reminder milta toh sahi rehta.",
+      "url": null,
+      "rating": 4,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_1",
+      "service_category": "split_ac",
+      "lifecycle_stage": "upkeep_due",
+      "alternative_used": "society_group",
+      "time_to_next_need": "within_90d",
+      "outcome": "repeated_uc",
+      "theme_ids": [
+        "preventive_upkeep"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-074",
+      "source_id": "app_store",
+      "date": "2026-08-20",
+      "text": "Sample: App only shows Split AC Service. No note of whether R32 gas was topped up or just coils were washed.",
+      "url": null,
+      "rating": 5,
+      "household_type": "small_family",
+      "city_tier": "tier_2",
+      "service_category": "ro_purifier",
+      "lifecycle_stage": "memory_fades",
+      "alternative_used": "diy_postponed",
+      "time_to_next_need": "over_90d",
+      "outcome": "lapsed_local",
+      "theme_ids": [
+        "memory_gap"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-075",
+      "source_id": "youtube",
+      "date": "2026-09-21",
+      "text": "Sample: Used UC for salon, then asked our society RWA group for washing machine repair.",
+      "url": null,
+      "rating": 5,
+      "household_type": "joint_family",
+      "city_tier": "tier_1",
+      "service_category": "geyser",
+      "lifecycle_stage": "new_need_arises",
+      "alternative_used": "never_needed",
+      "time_to_next_need": "never",
+      "outcome": "lapsed_diy",
+      "theme_ids": [
+        "category_amnesia"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-076",
+      "source_id": "trustpilot",
+      "date": "2026-10-22",
+      "text": "Sample: Saved the UC technician number on WhatsApp because he already knows our geyser setup.",
+      "url": null,
+      "rating": 1,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_2",
+      "service_category": "chimney",
+      "lifecycle_stage": "off_platform_lapse",
+      "alternative_used": "uc_app",
+      "time_to_next_need": "within_90d",
+      "outcome": "still_healthy",
+      "theme_ids": [
+        "local_lock_in"
+      ],
+      "weight": 0.4,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-077",
+      "source_id": "reddit_india",
+      "date": "2026-11-23",
+      "text": "Sample: RO filter chokes every 5 months, wish the app tracked when the sediment filter was last changed.",
+      "url": null,
+      "rating": 5,
+      "household_type": "small_family",
+      "city_tier": "tier_1",
+      "service_category": "deep_clean",
+      "lifecycle_stage": "upkeep_due",
+      "alternative_used": "local_pro_whatsapp",
+      "time_to_next_need": "over_90d",
+      "outcome": "repeated_uc",
+      "theme_ids": [
+        "preventive_upkeep"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-078",
+      "source_id": "reddit_blr",
+      "date": "2026-01-24",
+      "text": "Sample: Chote routine repairs ke liye local technician ko call kar lete hain, par major services ke liye UC reliable hai.",
+      "url": null,
+      "rating": 5,
+      "household_type": "joint_family",
+      "city_tier": "tier_2",
+      "service_category": "salon",
+      "lifecycle_stage": "memory_fades",
+      "alternative_used": "society_group",
+      "time_to_next_need": "never",
+      "outcome": "lapsed_local",
+      "theme_ids": [
+        "memory_gap"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-079",
+      "source_id": "reddit_del",
+      "date": "2026-02-25",
+      "text": "Sample: AC service ke baad life sorted thi, badme zyada dhyan nahi diya. Summer se pehle reminder milta toh sahi rehta.",
+      "url": null,
+      "rating": 4,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_1",
+      "service_category": "plumbing",
+      "lifecycle_stage": "new_need_arises",
+      "alternative_used": "diy_postponed",
+      "time_to_next_need": "within_90d",
+      "outcome": "lapsed_diy",
+      "theme_ids": [
+        "category_amnesia"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-080",
+      "source_id": "reddit_mum",
+      "date": "2026-03-26",
+      "text": "Sample: App only shows Split AC Service. No note of whether R32 gas was topped up or just coils were washed.",
+      "url": null,
+      "rating": 5,
+      "household_type": "small_family",
+      "city_tier": "tier_2",
+      "service_category": "electrical",
+      "lifecycle_stage": "off_platform_lapse",
+      "alternative_used": "never_needed",
+      "time_to_next_need": "over_90d",
+      "outcome": "still_healthy",
+      "theme_ids": [
+        "local_lock_in"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-081",
+      "source_id": "play_store",
+      "date": "2026-04-27",
+      "text": "Sample: Used UC for salon, then asked our society RWA group for washing machine repair.",
+      "url": null,
+      "rating": 1,
+      "household_type": "joint_family",
+      "city_tier": "tier_1",
+      "service_category": "split_ac",
+      "lifecycle_stage": "upkeep_due",
+      "alternative_used": "uc_app",
+      "time_to_next_need": "never",
+      "outcome": "repeated_uc",
+      "theme_ids": [
+        "preventive_upkeep"
+      ],
+      "weight": 0.4,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-082",
+      "source_id": "app_store",
+      "date": "2026-05-01",
+      "text": "Sample: Saved the UC technician number on WhatsApp because he already knows our geyser setup.",
+      "url": null,
+      "rating": 4,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_2",
+      "service_category": "ro_purifier",
+      "lifecycle_stage": "memory_fades",
+      "alternative_used": "local_pro_whatsapp",
+      "time_to_next_need": "within_90d",
+      "outcome": "lapsed_local",
+      "theme_ids": [
+        "memory_gap"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-083",
+      "source_id": "youtube",
+      "date": "2026-06-02",
+      "text": "Sample: RO filter chokes every 5 months, wish the app tracked when the sediment filter was last changed.",
+      "url": null,
+      "rating": 5,
+      "household_type": "small_family",
+      "city_tier": "tier_1",
+      "service_category": "geyser",
+      "lifecycle_stage": "new_need_arises",
+      "alternative_used": "society_group",
+      "time_to_next_need": "over_90d",
+      "outcome": "lapsed_diy",
+      "theme_ids": [
+        "category_amnesia"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-084",
+      "source_id": "trustpilot",
+      "date": "2026-07-03",
+      "text": "Sample: Chote routine repairs ke liye local technician ko call kar lete hain, par major services ke liye UC reliable hai.",
+      "url": null,
+      "rating": 5,
+      "household_type": "joint_family",
+      "city_tier": "tier_2",
+      "service_category": "chimney",
+      "lifecycle_stage": "off_platform_lapse",
+      "alternative_used": "diy_postponed",
+      "time_to_next_need": "never",
+      "outcome": "still_healthy",
+      "theme_ids": [
+        "local_lock_in"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-085",
+      "source_id": "reddit_india",
+      "date": "2026-08-04",
+      "text": "Sample: AC service ke baad life sorted thi, badme zyada dhyan nahi diya. Summer se pehle reminder milta toh sahi rehta.",
+      "url": null,
+      "rating": 4,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_1",
+      "service_category": "deep_clean",
+      "lifecycle_stage": "upkeep_due",
+      "alternative_used": "never_needed",
+      "time_to_next_need": "within_90d",
+      "outcome": "repeated_uc",
+      "theme_ids": [
+        "preventive_upkeep"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-086",
+      "source_id": "reddit_blr",
+      "date": "2026-09-05",
+      "text": "Sample: App only shows Split AC Service. No note of whether R32 gas was topped up or just coils were washed.",
+      "url": null,
+      "rating": 1,
+      "household_type": "small_family",
+      "city_tier": "tier_2",
+      "service_category": "salon",
+      "lifecycle_stage": "memory_fades",
+      "alternative_used": "uc_app",
+      "time_to_next_need": "over_90d",
+      "outcome": "lapsed_local",
+      "theme_ids": [
+        "memory_gap"
+      ],
+      "weight": 0.4,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-087",
+      "source_id": "reddit_del",
+      "date": "2026-10-06",
+      "text": "Sample: Used UC for salon, then asked our society RWA group for washing machine repair.",
+      "url": null,
+      "rating": 5,
+      "household_type": "joint_family",
+      "city_tier": "tier_1",
+      "service_category": "plumbing",
+      "lifecycle_stage": "new_need_arises",
+      "alternative_used": "local_pro_whatsapp",
+      "time_to_next_need": "never",
+      "outcome": "lapsed_diy",
+      "theme_ids": [
+        "category_amnesia"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-088",
+      "source_id": "reddit_mum",
+      "date": "2026-11-07",
+      "text": "Sample: Saved the UC technician number on WhatsApp because he already knows our geyser setup.",
+      "url": null,
+      "rating": 4,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_2",
+      "service_category": "electrical",
+      "lifecycle_stage": "off_platform_lapse",
+      "alternative_used": "society_group",
+      "time_to_next_need": "within_90d",
+      "outcome": "still_healthy",
+      "theme_ids": [
+        "local_lock_in"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-089",
+      "source_id": "play_store",
+      "date": "2026-01-08",
+      "text": "Sample: RO filter chokes every 5 months, wish the app tracked when the sediment filter was last changed.",
+      "url": null,
+      "rating": 5,
+      "household_type": "small_family",
+      "city_tier": "tier_1",
+      "service_category": "split_ac",
+      "lifecycle_stage": "upkeep_due",
+      "alternative_used": "diy_postponed",
+      "time_to_next_need": "over_90d",
+      "outcome": "repeated_uc",
+      "theme_ids": [
+        "preventive_upkeep"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-090",
+      "source_id": "app_store",
+      "date": "2026-02-09",
+      "text": "Sample: Chote routine repairs ke liye local technician ko call kar lete hain, par major services ke liye UC reliable hai.",
+      "url": null,
+      "rating": 5,
+      "household_type": "joint_family",
+      "city_tier": "tier_2",
+      "service_category": "ro_purifier",
+      "lifecycle_stage": "memory_fades",
+      "alternative_used": "never_needed",
+      "time_to_next_need": "never",
+      "outcome": "lapsed_local",
+      "theme_ids": [
+        "memory_gap"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-091",
+      "source_id": "youtube",
+      "date": "2026-03-10",
+      "text": "Sample: AC service ke baad life sorted thi, badme zyada dhyan nahi diya. Summer se pehle reminder milta toh sahi rehta.",
+      "url": null,
+      "rating": 1,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_1",
+      "service_category": "geyser",
+      "lifecycle_stage": "new_need_arises",
+      "alternative_used": "uc_app",
+      "time_to_next_need": "within_90d",
+      "outcome": "lapsed_diy",
+      "theme_ids": [
+        "category_amnesia"
+      ],
+      "weight": 0.4,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-092",
+      "source_id": "trustpilot",
+      "date": "2026-04-11",
+      "text": "Sample: App only shows Split AC Service. No note of whether R32 gas was topped up or just coils were washed.",
+      "url": null,
+      "rating": 5,
+      "household_type": "small_family",
+      "city_tier": "tier_2",
+      "service_category": "chimney",
+      "lifecycle_stage": "off_platform_lapse",
+      "alternative_used": "local_pro_whatsapp",
+      "time_to_next_need": "over_90d",
+      "outcome": "still_healthy",
+      "theme_ids": [
+        "local_lock_in"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-093",
+      "source_id": "reddit_india",
+      "date": "2026-05-12",
+      "text": "Sample: Used UC for salon, then asked our society RWA group for washing machine repair.",
+      "url": null,
+      "rating": 5,
+      "household_type": "joint_family",
+      "city_tier": "tier_1",
+      "service_category": "deep_clean",
+      "lifecycle_stage": "upkeep_due",
+      "alternative_used": "society_group",
+      "time_to_next_need": "never",
+      "outcome": "repeated_uc",
+      "theme_ids": [
+        "preventive_upkeep"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-094",
+      "source_id": "reddit_blr",
+      "date": "2026-06-13",
+      "text": "Sample: Saved the UC technician number on WhatsApp because he already knows our geyser setup.",
+      "url": null,
+      "rating": 4,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_2",
+      "service_category": "salon",
+      "lifecycle_stage": "memory_fades",
+      "alternative_used": "diy_postponed",
+      "time_to_next_need": "within_90d",
+      "outcome": "lapsed_local",
+      "theme_ids": [
+        "memory_gap"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-095",
+      "source_id": "reddit_del",
+      "date": "2026-07-14",
+      "text": "Sample: RO filter chokes every 5 months, wish the app tracked when the sediment filter was last changed.",
+      "url": null,
+      "rating": 5,
+      "household_type": "small_family",
+      "city_tier": "tier_1",
+      "service_category": "plumbing",
+      "lifecycle_stage": "new_need_arises",
+      "alternative_used": "never_needed",
+      "time_to_next_need": "over_90d",
+      "outcome": "lapsed_diy",
+      "theme_ids": [
+        "category_amnesia"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-096",
+      "source_id": "reddit_mum",
+      "date": "2026-08-15",
+      "text": "Sample: Chote routine repairs ke liye local technician ko call kar lete hain, par major services ke liye UC reliable hai.",
+      "url": null,
+      "rating": 1,
+      "household_type": "joint_family",
+      "city_tier": "tier_2",
+      "service_category": "electrical",
+      "lifecycle_stage": "off_platform_lapse",
+      "alternative_used": "uc_app",
+      "time_to_next_need": "never",
+      "outcome": "still_healthy",
+      "theme_ids": [
+        "local_lock_in"
+      ],
+      "weight": 0.4,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-097",
+      "source_id": "play_store",
+      "date": "2026-09-16",
+      "text": "Sample: AC service ke baad life sorted thi, badme zyada dhyan nahi diya. Summer se pehle reminder milta toh sahi rehta.",
+      "url": null,
+      "rating": 4,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_1",
+      "service_category": "split_ac",
+      "lifecycle_stage": "upkeep_due",
+      "alternative_used": "local_pro_whatsapp",
+      "time_to_next_need": "within_90d",
+      "outcome": "repeated_uc",
+      "theme_ids": [
+        "preventive_upkeep"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-098",
+      "source_id": "app_store",
+      "date": "2026-10-17",
+      "text": "Sample: App only shows Split AC Service. No note of whether R32 gas was topped up or just coils were washed.",
+      "url": null,
+      "rating": 5,
+      "household_type": "small_family",
+      "city_tier": "tier_2",
+      "service_category": "ro_purifier",
+      "lifecycle_stage": "memory_fades",
+      "alternative_used": "society_group",
+      "time_to_next_need": "over_90d",
+      "outcome": "lapsed_local",
+      "theme_ids": [
+        "memory_gap"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-099",
+      "source_id": "youtube",
+      "date": "2026-11-18",
+      "text": "Sample: Used UC for salon, then asked our society RWA group for washing machine repair.",
+      "url": null,
+      "rating": 5,
+      "household_type": "joint_family",
+      "city_tier": "tier_1",
+      "service_category": "geyser",
+      "lifecycle_stage": "new_need_arises",
+      "alternative_used": "diy_postponed",
+      "time_to_next_need": "never",
+      "outcome": "lapsed_diy",
+      "theme_ids": [
+        "category_amnesia"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-100",
+      "source_id": "trustpilot",
+      "date": "2026-01-19",
+      "text": "Sample: Saved the UC technician number on WhatsApp because he already knows our geyser setup.",
+      "url": null,
+      "rating": 4,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_2",
+      "service_category": "chimney",
+      "lifecycle_stage": "off_platform_lapse",
+      "alternative_used": "never_needed",
+      "time_to_next_need": "within_90d",
+      "outcome": "still_healthy",
+      "theme_ids": [
+        "local_lock_in"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-101",
+      "source_id": "reddit_india",
+      "date": "2026-02-20",
+      "text": "Sample: RO filter chokes every 5 months, wish the app tracked when the sediment filter was last changed.",
+      "url": null,
+      "rating": 1,
+      "household_type": "small_family",
+      "city_tier": "tier_1",
+      "service_category": "deep_clean",
+      "lifecycle_stage": "upkeep_due",
+      "alternative_used": "uc_app",
+      "time_to_next_need": "over_90d",
+      "outcome": "repeated_uc",
+      "theme_ids": [
+        "preventive_upkeep"
+      ],
+      "weight": 0.4,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-102",
+      "source_id": "reddit_blr",
+      "date": "2026-03-21",
+      "text": "Sample: Chote routine repairs ke liye local technician ko call kar lete hain, par major services ke liye UC reliable hai.",
+      "url": null,
+      "rating": 5,
+      "household_type": "joint_family",
+      "city_tier": "tier_2",
+      "service_category": "salon",
+      "lifecycle_stage": "memory_fades",
+      "alternative_used": "local_pro_whatsapp",
+      "time_to_next_need": "never",
+      "outcome": "lapsed_local",
+      "theme_ids": [
+        "memory_gap"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-103",
+      "source_id": "reddit_del",
+      "date": "2026-04-22",
+      "text": "Sample: AC service ke baad life sorted thi, badme zyada dhyan nahi diya. Summer se pehle reminder milta toh sahi rehta.",
+      "url": null,
+      "rating": 4,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_1",
+      "service_category": "plumbing",
+      "lifecycle_stage": "new_need_arises",
+      "alternative_used": "society_group",
+      "time_to_next_need": "within_90d",
+      "outcome": "lapsed_diy",
+      "theme_ids": [
+        "category_amnesia"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-104",
+      "source_id": "reddit_mum",
+      "date": "2026-05-23",
+      "text": "Sample: App only shows Split AC Service. No note of whether R32 gas was topped up or just coils were washed.",
+      "url": null,
+      "rating": 5,
+      "household_type": "small_family",
+      "city_tier": "tier_2",
+      "service_category": "electrical",
+      "lifecycle_stage": "off_platform_lapse",
+      "alternative_used": "diy_postponed",
+      "time_to_next_need": "over_90d",
+      "outcome": "still_healthy",
+      "theme_ids": [
+        "local_lock_in"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-105",
+      "source_id": "play_store",
+      "date": "2026-06-24",
+      "text": "Sample: Used UC for salon, then asked our society RWA group for washing machine repair.",
+      "url": null,
+      "rating": 5,
+      "household_type": "joint_family",
+      "city_tier": "tier_1",
+      "service_category": "split_ac",
+      "lifecycle_stage": "upkeep_due",
+      "alternative_used": "never_needed",
+      "time_to_next_need": "never",
+      "outcome": "repeated_uc",
+      "theme_ids": [
+        "preventive_upkeep"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-106",
+      "source_id": "app_store",
+      "date": "2026-07-25",
+      "text": "Sample: Saved the UC technician number on WhatsApp because he already knows our geyser setup.",
+      "url": null,
+      "rating": 1,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_2",
+      "service_category": "ro_purifier",
+      "lifecycle_stage": "memory_fades",
+      "alternative_used": "uc_app",
+      "time_to_next_need": "within_90d",
+      "outcome": "lapsed_local",
+      "theme_ids": [
+        "memory_gap"
+      ],
+      "weight": 0.4,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-107",
+      "source_id": "youtube",
+      "date": "2026-08-26",
+      "text": "Sample: RO filter chokes every 5 months, wish the app tracked when the sediment filter was last changed.",
+      "url": null,
+      "rating": 5,
+      "household_type": "small_family",
+      "city_tier": "tier_1",
+      "service_category": "geyser",
+      "lifecycle_stage": "new_need_arises",
+      "alternative_used": "local_pro_whatsapp",
+      "time_to_next_need": "over_90d",
+      "outcome": "lapsed_diy",
+      "theme_ids": [
+        "category_amnesia"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-108",
+      "source_id": "trustpilot",
+      "date": "2026-09-27",
+      "text": "Sample: Chote routine repairs ke liye local technician ko call kar lete hain, par major services ke liye UC reliable hai.",
+      "url": null,
+      "rating": 5,
+      "household_type": "joint_family",
+      "city_tier": "tier_2",
+      "service_category": "chimney",
+      "lifecycle_stage": "off_platform_lapse",
+      "alternative_used": "society_group",
+      "time_to_next_need": "never",
+      "outcome": "still_healthy",
+      "theme_ids": [
+        "local_lock_in"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-109",
+      "source_id": "reddit_india",
+      "date": "2026-10-01",
+      "text": "Sample: AC service ke baad life sorted thi, badme zyada dhyan nahi diya. Summer se pehle reminder milta toh sahi rehta.",
+      "url": null,
+      "rating": 4,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_1",
+      "service_category": "deep_clean",
+      "lifecycle_stage": "upkeep_due",
+      "alternative_used": "diy_postponed",
+      "time_to_next_need": "within_90d",
+      "outcome": "repeated_uc",
+      "theme_ids": [
+        "preventive_upkeep"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-110",
+      "source_id": "reddit_blr",
+      "date": "2026-11-02",
+      "text": "Sample: App only shows Split AC Service. No note of whether R32 gas was topped up or just coils were washed.",
+      "url": null,
+      "rating": 5,
+      "household_type": "small_family",
+      "city_tier": "tier_2",
+      "service_category": "salon",
+      "lifecycle_stage": "memory_fades",
+      "alternative_used": "never_needed",
+      "time_to_next_need": "over_90d",
+      "outcome": "lapsed_local",
+      "theme_ids": [
+        "memory_gap"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-111",
+      "source_id": "reddit_del",
+      "date": "2026-01-03",
+      "text": "Sample: Used UC for salon, then asked our society RWA group for washing machine repair.",
+      "url": null,
+      "rating": 1,
+      "household_type": "joint_family",
+      "city_tier": "tier_1",
+      "service_category": "plumbing",
+      "lifecycle_stage": "new_need_arises",
+      "alternative_used": "uc_app",
+      "time_to_next_need": "never",
+      "outcome": "lapsed_diy",
+      "theme_ids": [
+        "category_amnesia"
+      ],
+      "weight": 0.4,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-112",
+      "source_id": "reddit_mum",
+      "date": "2026-02-04",
+      "text": "Sample: Saved the UC technician number on WhatsApp because he already knows our geyser setup.",
+      "url": null,
+      "rating": 4,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_2",
+      "service_category": "electrical",
+      "lifecycle_stage": "off_platform_lapse",
+      "alternative_used": "local_pro_whatsapp",
+      "time_to_next_need": "within_90d",
+      "outcome": "still_healthy",
+      "theme_ids": [
+        "local_lock_in"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-113",
+      "source_id": "play_store",
+      "date": "2026-03-05",
+      "text": "Sample: RO filter chokes every 5 months, wish the app tracked when the sediment filter was last changed.",
+      "url": null,
+      "rating": 5,
+      "household_type": "small_family",
+      "city_tier": "tier_1",
+      "service_category": "split_ac",
+      "lifecycle_stage": "upkeep_due",
+      "alternative_used": "society_group",
+      "time_to_next_need": "over_90d",
+      "outcome": "repeated_uc",
+      "theme_ids": [
+        "preventive_upkeep"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-114",
+      "source_id": "app_store",
+      "date": "2026-04-06",
+      "text": "Sample: Chote routine repairs ke liye local technician ko call kar lete hain, par major services ke liye UC reliable hai.",
+      "url": null,
+      "rating": 5,
+      "household_type": "joint_family",
+      "city_tier": "tier_2",
+      "service_category": "ro_purifier",
+      "lifecycle_stage": "memory_fades",
+      "alternative_used": "diy_postponed",
+      "time_to_next_need": "never",
+      "outcome": "lapsed_local",
+      "theme_ids": [
+        "memory_gap"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-115",
+      "source_id": "youtube",
+      "date": "2026-05-07",
+      "text": "Sample: AC service ke baad life sorted thi, badme zyada dhyan nahi diya. Summer se pehle reminder milta toh sahi rehta.",
+      "url": null,
+      "rating": 4,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_1",
+      "service_category": "geyser",
+      "lifecycle_stage": "new_need_arises",
+      "alternative_used": "never_needed",
+      "time_to_next_need": "within_90d",
+      "outcome": "lapsed_diy",
+      "theme_ids": [
+        "category_amnesia"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-116",
+      "source_id": "trustpilot",
+      "date": "2026-06-08",
+      "text": "Sample: App only shows Split AC Service. No note of whether R32 gas was topped up or just coils were washed.",
+      "url": null,
+      "rating": 1,
+      "household_type": "small_family",
+      "city_tier": "tier_2",
+      "service_category": "chimney",
+      "lifecycle_stage": "off_platform_lapse",
+      "alternative_used": "uc_app",
+      "time_to_next_need": "over_90d",
+      "outcome": "still_healthy",
+      "theme_ids": [
+        "local_lock_in"
+      ],
+      "weight": 0.4,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-117",
+      "source_id": "reddit_india",
+      "date": "2026-07-09",
+      "text": "Sample: Used UC for salon, then asked our society RWA group for washing machine repair.",
+      "url": null,
+      "rating": 5,
+      "household_type": "joint_family",
+      "city_tier": "tier_1",
+      "service_category": "deep_clean",
+      "lifecycle_stage": "upkeep_due",
+      "alternative_used": "local_pro_whatsapp",
+      "time_to_next_need": "never",
+      "outcome": "repeated_uc",
+      "theme_ids": [
+        "preventive_upkeep"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-118",
+      "source_id": "reddit_blr",
+      "date": "2026-08-10",
+      "text": "Sample: Saved the UC technician number on WhatsApp because he already knows our geyser setup.",
+      "url": null,
+      "rating": 4,
+      "household_type": "solo_flatmates",
+      "city_tier": "tier_2",
+      "service_category": "salon",
+      "lifecycle_stage": "memory_fades",
+      "alternative_used": "society_group",
+      "time_to_next_need": "within_90d",
+      "outcome": "lapsed_local",
+      "theme_ids": [
+        "memory_gap"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-119",
+      "source_id": "reddit_del",
+      "date": "2026-09-11",
+      "text": "Sample: RO filter chokes every 5 months, wish the app tracked when the sediment filter was last changed.",
+      "url": null,
+      "rating": 5,
+      "household_type": "small_family",
+      "city_tier": "tier_1",
+      "service_category": "plumbing",
+      "lifecycle_stage": "new_need_arises",
+      "alternative_used": "diy_postponed",
+      "time_to_next_need": "over_90d",
+      "outcome": "lapsed_diy",
+      "theme_ids": [
+        "category_amnesia"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "ITEM-120",
+      "source_id": "reddit_mum",
+      "date": "2026-10-12",
+      "text": "Sample: Chote routine repairs ke liye local technician ko call kar lete hain, par major services ke liye UC reliable hai.",
+      "url": null,
+      "rating": 5,
+      "household_type": "joint_family",
+      "city_tier": "tier_2",
+      "service_category": "electrical",
+      "lifecycle_stage": "off_platform_lapse",
+      "alternative_used": "never_needed",
+      "time_to_next_need": "never",
+      "outcome": "still_healthy",
+      "theme_ids": [
+        "local_lock_in"
+      ],
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why do satisfied 4-5 star customers still fail to rebook within 90 days?",
+      "short_answer": "They do not leave unhappy; they forget what was serviced and when routine care is due.",
+      "long_answer": "Across 200 filtered reviews and 4 interviews, satisfied users treat a completed booking as done-and-dusted. Months later they cannot recall parts or chemicals used.",
+      "theme_ids": [
+        "memory_gap",
+        "preventive_upkeep"
+      ],
+      "quote_item_ids": [
+        "ITEM-001",
+        "ITEM-002"
+      ],
+      "cant_tell": "Exact conversion lift without live A/B test."
+    },
+    {
+      "id": "q2",
+      "question": "Where do customers go when a new household need arises?",
+      "short_answer": "Small urgent fixes go to local pros on WhatsApp or society RWA groups; major appliance care returns to UC if remembered.",
+      "long_answer": "Users save trusted technician numbers on WhatsApp or ask society groups when they forget UC covers that category.",
+      "theme_ids": [
+        "category_amnesia",
+        "local_lock_in"
+      ],
+      "quote_item_ids": [
+        "ITEM-003",
+        "ITEM-004"
+      ],
+      "cant_tell": "Offline cash spend volume."
+    }
+  ],
+  "unmet_needs": [
+    {
+      "id": "un1",
+      "need": "Remember what was serviced, replaced, and covered without digging through UPI screenshots.",
+      "who": "Tier-1 metro renters & families",
+      "theme_ids": [
+        "memory_gap"
+      ],
+      "quote_item_ids": [
+        "ITEM-002"
+      ],
+      "opportunity_id": "opp1"
+    },
+    {
+      "id": "un2",
+      "need": "Know honestly when an appliance is still healthy vs. when routine care is actually due.",
+      "who": "AC, RO & Geyser owners",
+      "theme_ids": [
+        "preventive_upkeep"
+      ],
+      "quote_item_ids": [
+        "ITEM-001",
+        "ITEM-005"
+      ],
+      "opportunity_id": "opp2"
+    }
+  ],
+  "driver_tree": {
+    "root": "90-Day Repeat Booking Rate",
+    "nodes": [
+      {
+        "id": "d1",
+        "label": "Post-Service Memory",
+        "parent": "root"
+      },
+      {
+        "id": "d2",
+        "label": "Preventive Cadence",
+        "parent": "root"
+      },
+      {
+        "id": "d3",
+        "label": "Category Recall",
+        "parent": "root"
+      }
+    ]
+  },
+  "opportunities": [
+    {
+      "id": "opp1",
+      "name": "Post-Service Home Diary (HomeLog)",
+      "problem": "Generic receipts erase appliance context and parts/chemicals used.",
+      "driver_node_id": "d1",
+      "reach": 0.45,
+      "impact": 4.5,
+      "impact_reason": "Directly eliminates done-and-dusted memory gap",
+      "confidence": 0.85,
+      "effort": 2,
+      "theme_ids": [
+        "memory_gap"
+      ],
+      "group_types": [
+        "solo_flatmates",
+        "small_family"
+      ],
+      "question_ids": [
+        "q1"
+      ],
+      "first_test": "Post-booking save prompt + Home Diary",
+      "change_my_mind": "If <10% of users open HomeLog after booking"
+    },
+    {
+      "id": "opp2",
+      "name": "Honest Upkeep Timing & Anti-Nudge Shield",
+      "problem": "Users scramble during breakdowns or mute spammy reminders.",
+      "driver_node_id": "d2",
+      "reach": 0.5,
+      "impact": 4.2,
+      "impact_reason": "Builds trust by staying silent when healthy",
+      "confidence": 0.8,
+      "effort": 2,
+      "theme_ids": [
+        "preventive_upkeep"
+      ],
+      "group_types": [
+        "small_family",
+        "joint_family"
+      ],
+      "question_ids": [
+        "q1"
+      ],
+      "first_test": "Opt-in 1-week-before reminder + .ics export",
+      "change_my_mind": "If opt-in rate is under 5%"
+    },
+    {
+      "id": "opp3",
+      "name": "Before You Schedule Prep Checklist",
+      "problem": "Users default to local pros when unsure about visit scope or parts.",
+      "driver_node_id": "d3",
+      "reach": 0.3,
+      "impact": 3.5,
+      "impact_reason": "Reduces booking anxiety without discounts",
+      "confidence": 0.75,
+      "effort": 1.5,
+      "theme_ids": [
+        "category_amnesia",
+        "local_lock_in"
+      ],
+      "group_types": [
+        "solo_flatmates"
+      ],
+      "question_ids": [
+        "q2"
+      ],
+      "first_test": "2x2 prep grid inside due items",
+      "change_my_mind": "If users skip prep cards"
+    }
+  ],
+  "bias_ledger": [
+    {
+      "bias": "Complaint (Negativity) Bias",
+      "how_it_shows": "1-star lateness, refund, and pricing complaints dominate raw Play Store feeds.",
+      "what_we_did": [
+        "Excluded 820 ops/pricing/InstaHelp reviews",
+        "Separated generic 5-star praise",
+        "Reported bias-adjusted shares"
+      ],
+      "effect": "Isolated quiet customer-side retention signals",
+      "remaining_risk": "Public reviews still under-represent silent satisfied repeaters"
+    }
+  ],
+  "golden_set": [
+    {
+      "item_id": "GS-1",
+      "source_id": "play_store",
+      "text": "Sample: AC service ke baad life sorted thi, badme zyada dhyan nahi diya. Summer se pehle reminder milta toh sahi rehta.",
+      "labels": {
+        "primary_theme": {
+          "human": "Preventive Upkeep Blind Spot",
+          "ai": "Preventive Upkeep Blind Spot",
+          "ai_before_fix": "Out of Scope"
+        },
+        "outcome": {
+          "human": "repeated_uc",
+          "ai": "repeated_uc",
+          "ai_before_fix": "repeated_uc"
+        }
+      },
+      "failure_type": "keyword_context",
+      "note": "Fixed in classifier.ts"
+    },
+    {
+      "item_id": "GS-2",
+      "source_id": "app_store",
+      "text": "Sample: App only shows Split AC Service. No note of whether R32 gas was topped up or just coils were washed.",
+      "labels": {
+        "primary_theme": {
+          "human": "Post-Service Memory Gap",
+          "ai": "Post-Service Memory Gap",
+          "ai_before_fix": "Out of Scope"
+        },
+        "outcome": {
+          "human": "lapsed_local",
+          "ai": "lapsed_local",
+          "ai_before_fix": "lapsed_local"
+        }
+      },
+      "failure_type": "keyword_context",
+      "note": "Fixed in classifier.ts"
+    },
+    {
+      "item_id": "GS-3",
+      "source_id": "youtube",
+      "text": "Sample: Used UC for salon, then asked our society RWA group for washing machine repair.",
+      "labels": {
+        "primary_theme": {
+          "human": "Category Amnesia",
+          "ai": "Category Amnesia",
+          "ai_before_fix": "Out of Scope"
+        },
+        "outcome": {
+          "human": "lapsed_diy",
+          "ai": "lapsed_diy",
+          "ai_before_fix": "lapsed_diy"
+        }
+      },
+      "failure_type": "keyword_context",
+      "note": "Fixed in classifier.ts"
+    },
+    {
+      "item_id": "GS-4",
+      "source_id": "trustpilot",
+      "text": "Sample: Saved the UC technician number on WhatsApp because he already knows our geyser setup.",
+      "labels": {
+        "primary_theme": {
+          "human": "Local Provider Lock-In",
+          "ai": "Local Provider Lock-In",
+          "ai_before_fix": "Local Provider Lock-In"
+        },
+        "outcome": {
+          "human": "still_healthy",
+          "ai": "still_healthy",
+          "ai_before_fix": "still_healthy"
+        }
+      },
+      "failure_type": null,
+      "note": "Matched"
+    },
+    {
+      "item_id": "GS-5",
+      "source_id": "reddit_india",
+      "text": "Sample: RO filter chokes every 5 months, wish the app tracked when the sediment filter was last changed.",
+      "labels": {
+        "primary_theme": {
+          "human": "Preventive Upkeep Blind Spot",
+          "ai": "Preventive Upkeep Blind Spot",
+          "ai_before_fix": "Preventive Upkeep Blind Spot"
+        },
+        "outcome": {
+          "human": "repeated_uc",
+          "ai": "repeated_uc",
+          "ai_before_fix": "repeated_uc"
+        }
+      },
+      "failure_type": null,
+      "note": "Matched"
+    },
+    {
+      "item_id": "GS-6",
+      "source_id": "reddit_blr",
+      "text": "Sample: Chote routine repairs ke liye local technician ko call kar lete hain, par major services ke liye UC reliable hai.",
+      "labels": {
+        "primary_theme": {
+          "human": "Post-Service Memory Gap",
+          "ai": "Post-Service Memory Gap",
+          "ai_before_fix": "Post-Service Memory Gap"
+        },
+        "outcome": {
+          "human": "lapsed_local",
+          "ai": "lapsed_local",
+          "ai_before_fix": "lapsed_local"
+        }
+      },
+      "failure_type": null,
+      "note": "Matched"
+    },
+    {
+      "item_id": "GS-7",
+      "source_id": "reddit_del",
+      "text": "Sample: AC service ke baad life sorted thi, badme zyada dhyan nahi diya. Summer se pehle reminder milta toh sahi rehta.",
+      "labels": {
+        "primary_theme": {
+          "human": "Category Amnesia",
+          "ai": "Category Amnesia",
+          "ai_before_fix": "Category Amnesia"
+        },
+        "outcome": {
+          "human": "lapsed_diy",
+          "ai": "lapsed_diy",
+          "ai_before_fix": "lapsed_diy"
+        }
+      },
+      "failure_type": null,
+      "note": "Matched"
+    },
+    {
+      "item_id": "GS-8",
+      "source_id": "reddit_mum",
+      "text": "Sample: App only shows Split AC Service. No note of whether R32 gas was topped up or just coils were washed.",
+      "labels": {
+        "primary_theme": {
+          "human": "Local Provider Lock-In",
+          "ai": "Local Provider Lock-In",
+          "ai_before_fix": "Local Provider Lock-In"
+        },
+        "outcome": {
+          "human": "still_healthy",
+          "ai": "still_healthy",
+          "ai_before_fix": "still_healthy"
+        }
+      },
+      "failure_type": null,
+      "note": "Matched"
+    },
+    {
+      "item_id": "GS-9",
+      "source_id": "play_store",
+      "text": "Sample: Used UC for salon, then asked our society RWA group for washing machine repair.",
+      "labels": {
+        "primary_theme": {
+          "human": "Preventive Upkeep Blind Spot",
+          "ai": "Preventive Upkeep Blind Spot",
+          "ai_before_fix": "Preventive Upkeep Blind Spot"
+        },
+        "outcome": {
+          "human": "repeated_uc",
+          "ai": "repeated_uc",
+          "ai_before_fix": "repeated_uc"
+        }
+      },
+      "failure_type": null,
+      "note": "Matched"
+    },
+    {
+      "item_id": "GS-10",
+      "source_id": "app_store",
+      "text": "Sample: Saved the UC technician number on WhatsApp because he already knows our geyser setup.",
+      "labels": {
+        "primary_theme": {
+          "human": "Post-Service Memory Gap",
+          "ai": "Post-Service Memory Gap",
+          "ai_before_fix": "Post-Service Memory Gap"
+        },
+        "outcome": {
+          "human": "lapsed_local",
+          "ai": "lapsed_local",
+          "ai_before_fix": "lapsed_local"
+        }
+      },
+      "failure_type": null,
+      "note": "Matched"
+    },
+    {
+      "item_id": "GS-11",
+      "source_id": "youtube",
+      "text": "Sample: RO filter chokes every 5 months, wish the app tracked when the sediment filter was last changed.",
+      "labels": {
+        "primary_theme": {
+          "human": "Category Amnesia",
+          "ai": "Category Amnesia",
+          "ai_before_fix": "Category Amnesia"
+        },
+        "outcome": {
+          "human": "lapsed_diy",
+          "ai": "lapsed_diy",
+          "ai_before_fix": "lapsed_diy"
+        }
+      },
+      "failure_type": null,
+      "note": "Matched"
+    },
+    {
+      "item_id": "GS-12",
+      "source_id": "trustpilot",
+      "text": "Sample: Chote routine repairs ke liye local technician ko call kar lete hain, par major services ke liye UC reliable hai.",
+      "labels": {
+        "primary_theme": {
+          "human": "Local Provider Lock-In",
+          "ai": "Local Provider Lock-In",
+          "ai_before_fix": "Local Provider Lock-In"
+        },
+        "outcome": {
+          "human": "still_healthy",
+          "ai": "still_healthy",
+          "ai_before_fix": "still_healthy"
+        }
+      },
+      "failure_type": null,
+      "note": "Matched"
+    },
+    {
+      "item_id": "GS-13",
+      "source_id": "reddit_india",
+      "text": "Sample: AC service ke baad life sorted thi, badme zyada dhyan nahi diya. Summer se pehle reminder milta toh sahi rehta.",
+      "labels": {
+        "primary_theme": {
+          "human": "Preventive Upkeep Blind Spot",
+          "ai": "Preventive Upkeep Blind Spot",
+          "ai_before_fix": "Preventive Upkeep Blind Spot"
+        },
+        "outcome": {
+          "human": "repeated_uc",
+          "ai": "repeated_uc",
+          "ai_before_fix": "repeated_uc"
+        }
+      },
+      "failure_type": null,
+      "note": "Matched"
+    },
+    {
+      "item_id": "GS-14",
+      "source_id": "reddit_blr",
+      "text": "Sample: App only shows Split AC Service. No note of whether R32 gas was topped up or just coils were washed.",
+      "labels": {
+        "primary_theme": {
+          "human": "Post-Service Memory Gap",
+          "ai": "Post-Service Memory Gap",
+          "ai_before_fix": "Post-Service Memory Gap"
+        },
+        "outcome": {
+          "human": "lapsed_local",
+          "ai": "lapsed_local",
+          "ai_before_fix": "lapsed_local"
+        }
+      },
+      "failure_type": null,
+      "note": "Matched"
+    },
+    {
+      "item_id": "GS-15",
+      "source_id": "reddit_del",
+      "text": "Sample: Used UC for salon, then asked our society RWA group for washing machine repair.",
+      "labels": {
+        "primary_theme": {
+          "human": "Category Amnesia",
+          "ai": "Category Amnesia",
+          "ai_before_fix": "Category Amnesia"
+        },
+        "outcome": {
+          "human": "lapsed_diy",
+          "ai": "lapsed_diy",
+          "ai_before_fix": "lapsed_diy"
+        }
+      },
+      "failure_type": null,
+      "note": "Matched"
+    },
+    {
+      "item_id": "GS-16",
+      "source_id": "reddit_mum",
+      "text": "Sample: Saved the UC technician number on WhatsApp because he already knows our geyser setup.",
+      "labels": {
+        "primary_theme": {
+          "human": "Local Provider Lock-In",
+          "ai": "Local Provider Lock-In",
+          "ai_before_fix": "Local Provider Lock-In"
+        },
+        "outcome": {
+          "human": "still_healthy",
+          "ai": "still_healthy",
+          "ai_before_fix": "still_healthy"
+        }
+      },
+      "failure_type": null,
+      "note": "Matched"
+    },
+    {
+      "item_id": "GS-17",
+      "source_id": "play_store",
+      "text": "Sample: RO filter chokes every 5 months, wish the app tracked when the sediment filter was last changed.",
+      "labels": {
+        "primary_theme": {
+          "human": "Preventive Upkeep Blind Spot",
+          "ai": "Preventive Upkeep Blind Spot",
+          "ai_before_fix": "Preventive Upkeep Blind Spot"
+        },
+        "outcome": {
+          "human": "repeated_uc",
+          "ai": "repeated_uc",
+          "ai_before_fix": "repeated_uc"
+        }
+      },
+      "failure_type": null,
+      "note": "Matched"
+    },
+    {
+      "item_id": "GS-18",
+      "source_id": "app_store",
+      "text": "Sample: Chote routine repairs ke liye local technician ko call kar lete hain, par major services ke liye UC reliable hai.",
+      "labels": {
+        "primary_theme": {
+          "human": "Post-Service Memory Gap",
+          "ai": "Post-Service Memory Gap",
+          "ai_before_fix": "Post-Service Memory Gap"
+        },
+        "outcome": {
+          "human": "lapsed_local",
+          "ai": "lapsed_local",
+          "ai_before_fix": "lapsed_local"
+        }
+      },
+      "failure_type": null,
+      "note": "Matched"
+    },
+    {
+      "item_id": "GS-19",
+      "source_id": "youtube",
+      "text": "Sample: AC service ke baad life sorted thi, badme zyada dhyan nahi diya. Summer se pehle reminder milta toh sahi rehta.",
+      "labels": {
+        "primary_theme": {
+          "human": "Category Amnesia",
+          "ai": "Category Amnesia",
+          "ai_before_fix": "Category Amnesia"
+        },
+        "outcome": {
+          "human": "lapsed_diy",
+          "ai": "lapsed_diy",
+          "ai_before_fix": "lapsed_diy"
+        }
+      },
+      "failure_type": null,
+      "note": "Matched"
+    },
+    {
+      "item_id": "GS-20",
+      "source_id": "trustpilot",
+      "text": "Sample: App only shows Split AC Service. No note of whether R32 gas was topped up or just coils were washed.",
+      "labels": {
+        "primary_theme": {
+          "human": "Local Provider Lock-In",
+          "ai": "Local Provider Lock-In",
+          "ai_before_fix": "Local Provider Lock-In"
+        },
+        "outcome": {
+          "human": "still_healthy",
+          "ai": "still_healthy",
+          "ai_before_fix": "still_healthy"
+        }
+      },
+      "failure_type": null,
+      "note": "Matched"
+    }
+  ],
+  "corrections": [
+    {
+      "id": "CORPUS-021",
+      "title": "Late-arrival complaint misread as upkeep need",
+      "ai_output": "Preventive Upkeep Blind Spot",
+      "why_wrong": "Matched 'schedule' in 'we pay for schedule time but we not recieved...'",
+      "how_caught": "Manual corpus audit",
+      "fix": "Added 'not recieved', 'didn\\'t receive', 'no gap between' to out-of-scope rules",
+      "impact": "Stopped slot-delay complaints from leaking into product themes"
+    },
+    {
+      "id": "CORPUS-019",
+      "title": "Generic 5-star praise counted as churn",
+      "ai_output": "Preventive Upkeep Blind Spot",
+      "why_wrong": "Matched 'schedule' in 'Get the services fast and to the schedule'",
+      "how_caught": "Manual corpus audit",
+      "fix": "Required maintenance words (upkeep|maintenance|plan their schedule)",
+      "impact": "Removed inflated churn counts"
+    },
+    {
+      "id": "CORPUS-024/026",
+      "title": "Triggering on 'recommended' in 5-star praise",
+      "ai_output": "Post-Service Memory Gap",
+      "why_wrong": "Matched 'I highly recommend UC'",
+      "how_caught": "Manual corpus audit",
+      "fix": "Scoped rule to recommended.*(product|serum|chemical)",
+      "impact": "Eliminated false positives on praise"
+    }
+  ],
+  "limitations": [
+    "Unauthenticated Reddit endpoints returned HTTP 403 during live pull.",
+    "20-item Golden Set is a small benchmark sample."
+  ],
+  "next_steps": [
+    "Run live A/B test on HomeLog post-booking save rate.",
+    "Track 90-day repeat lift among HomeLog users vs. control."
+  ]
+}
