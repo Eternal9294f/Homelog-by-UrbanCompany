@@ -240,11 +240,11 @@ export default function App() {
 
       <div className="relative z-10 mx-auto max-w-5xl lg:grid lg:grid-cols-12 lg:gap-10 lg:items-center lg:px-6 lg:py-8">
         {/* Left Evaluator Brief (Desktop) */}
-        <aside className="hidden lg:block lg:col-span-5 space-y-5">
-          <div className="flex items-center gap-3">
+        <aside className="hidden lg:flex lg:col-span-5 flex-col items-center text-center space-y-6">
+          <div className="flex flex-col items-center gap-2.5">
             <svg
-              width="40"
-              height="40"
+              width="48"
+              height="48"
               viewBox="0 0 38 38"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
@@ -257,29 +257,29 @@ export default function App() {
               <path d="M22 18.5V29H27.5" stroke={isDark ? '#0F0F0F' : '#FFFFFF'} strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             <div>
-              <div className="text-xl font-extrabold leading-none tracking-tight">HomeLog</div>
-              <div className="text-[10px] font-bold tracking-[0.16em] text-[#6E42E5] uppercase mt-1">
+              <div className="text-2xl font-extrabold leading-none tracking-tight">HomeLog</div>
+              <div className="text-[11px] font-bold tracking-[0.18em] text-[#6E42E5] uppercase mt-1.5">
                 BY URBAN COMPANY
               </div>
             </div>
           </div>
 
-          <h1 className="text-2xl font-extrabold tracking-tight leading-snug">
+          <h1 className="text-3xl font-extrabold tracking-tight leading-snug">
             Never forget when your AC, RO, or geyser was last serviced.
           </h1>
-          <p className={`text-sm leading-relaxed ${isDark ? 'text-zinc-300' : 'text-zinc-600'}`}>
+          <p className={`text-base leading-relaxed ${isDark ? 'text-zinc-300' : 'text-zinc-600'}`}>
             After a home service finishes, most people forget what was fixed or when routine care is due again. HomeLog keeps a simple private diary inside Urban Company.
           </p>
 
           <div
-            className={`rounded-2xl border p-5 space-y-3 ${
+            className={`w-full rounded-2xl border p-6 text-left space-y-3 ${
               isDark ? 'bg-[#17171A] border-[#27272A]' : 'bg-white border-[#E4E4E7]'
             }`}
           >
             <div className="text-xs font-extrabold uppercase tracking-wider text-[#6E42E5]">
               How to Test (3 Steps)
             </div>
-            <ol className={`space-y-2 text-xs leading-relaxed list-decimal list-inside ${isDark ? 'text-zinc-300' : 'text-zinc-700'}`}>
+            <ol className={`space-y-2.5 text-sm leading-relaxed list-decimal list-inside ${isDark ? 'text-zinc-300' : 'text-zinc-700'}`}>
               <li>
                 Tap <strong>Open Home Diary</strong> (or <strong>HomeLog</strong> at the bottom) to see your home&apos;s saved services.
               </li>
@@ -292,7 +292,7 @@ export default function App() {
             </ol>
           </div>
 
-          <div className={`text-xs font-semibold ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
+          <div className="inline-flex items-center justify-center rounded-full bg-[#0F0F0F] px-5 py-2.5 text-xs font-bold text-white dark:bg-white dark:text-[#0F0F0F]">
             Zero discounts • Zero spam • Zero auto-booking
           </div>
         </aside>
